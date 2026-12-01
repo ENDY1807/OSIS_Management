@@ -1313,97 +1313,91 @@ class _KasOsisScreenState extends State<KasOsisScreen>
   void _tambahAnggotaManual() {
     final namaCtrl = TextEditingController();
     final jabatanCtrl = TextEditingController(text: 'Anggota OSIS');
-    String kelas = 'X';
-    String bidang = 'BPH';
+    final kelasCtrl = TextEditingController();
+    final nisCtrl = TextEditingController();
+    final noHpCtrl = TextEditingController();
 
     showDialog(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setDlg) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Text('Tambah Anggota OSIS', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-          content: SizedBox(
-            width: 480,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    controller: namaCtrl,
-                    textCapitalization: TextCapitalization.words,
-                    decoration: const InputDecoration(labelText: 'Nama Lengkap *'),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: jabatanCtrl,
-                          decoration: const InputDecoration(labelText: 'Jabatan OSIS'),
-                        ),
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text('Tambah Anggota OSIS', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: namaCtrl,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: const InputDecoration(labelText: 'Nama *', hintText: 'Masukkan nama lengkap'),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: jabatanCtrl,
+                  decoration: const InputDecoration(labelText: 'Jabatan', hintText: 'Ketua, Sekretaris, Sekbid 1...'),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: kelasCtrl,
+                        decoration: const InputDecoration(labelText: 'Kelas', hintText: 'X, XI, XII...'),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: bidang,
-                          decoration: const InputDecoration(labelText: 'Bidang / Sekbid'),
-                          items: const [
-                            'BPH', 'Sekbid 1', 'Sekbid 2', 'Sekbid 3', 'Sekbid 4', 'Sekbid 5',
-                            'Sekbid 6', 'Sekbid 7', 'Sekbid 8', 'Sekbid 9', 'Sekbid 10', 'Anggota',
-                          ].map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => bidang = v);
-                          },
-                        ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextField(
+                        controller: nisCtrl,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(labelText: 'NIS', hintText: 'Nomor Induk Siswa'),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    initialValue: kelas,
-                    decoration: const InputDecoration(labelText: 'Tingkat Kelas'),
-                    items: const ['X', 'XI', 'XII']
-                        .map((k) => DropdownMenuItem(value: k, child: Text(k)))
-                        .toList(),
-                    onChanged: (v) {
-                      if (v != null) setDlg(() => kelas = v);
-                    },
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: noHpCtrl,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(labelText: 'No WhatsApp', hintText: '0812...'),
+                ),
+              ],
             ),
           ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
-            ElevatedButton(
-              onPressed: () async {
-                final nama = namaCtrl.text.trim();
-                if (nama.isEmpty) {
-                  ScaffoldMessenger.of(ctx).showSnackBar(
-                    const SnackBar(content: Text('Nama lengkap wajib diisi'), backgroundColor: Colors.orange),
-                  );
-                  return;
-                }
-
-                Navigator.pop(ctx);
-                final newAnggota = AnggotaOsis(
-                  id: 'ang-${DateTime.now().millisecondsSinceEpoch}',
-                  nama: nama,
-                  kelas: kelas,
-                  nis: '-',
-                  jabatan: jabatanCtrl.text.trim().isNotEmpty ? jabatanCtrl.text.trim() : 'Anggota OSIS',
-                  bidang: bidang,
-                  statusKeaktifan: 'Aktif',
-                  aktif: true,
-                );
-
-                await DataService.addAnggotaOsis(newAnggota);
-                await _loadData();
-              },
-              child: const Text('Simpan'),
-            ),
-          ],
         ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+          ElevatedButton(
+            onPressed: () async {
+              final nama = namaCtrl.text.trim();
+              if (nama.isEmpty) {
+                ScaffoldMessenger.of(ctx).showSnackBar(
+                  const SnackBar(content: Text('Nama wajib diisi'), backgroundColor: Colors.orange),
+                );
+                return;
+              }
+
+              Navigator.pop(ctx);
+              final newAnggota = AnggotaOsis(
+                id: 'ang-${DateTime.now().millisecondsSinceEpoch}',
+                nama: nama,
+                jabatan: jabatanCtrl.text.trim().isNotEmpty ? jabatanCtrl.text.trim() : 'Anggota OSIS',
+                kelas: kelasCtrl.text.trim(),
+                nis: nisCtrl.text.trim(),
+                noHp: noHpCtrl.text.trim(),
+                bidang: 'BPH',
+                statusKeaktifan: 'Aktif',
+                aktif: true,
+              );
+
+              await DataService.addAnggotaOsis(newAnggota);
+              await _loadData();
+            },
+            child: const Text('Simpan'),
+          ),
+        ],
       ),
     );
   }

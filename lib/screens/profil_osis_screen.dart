@@ -2272,28 +2272,9 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
   void _showAnggotaDialog({AnggotaOsis? existing}) {
     final namaCtrl = TextEditingController(text: existing?.nama ?? '');
     final jabatanCtrl = TextEditingController(text: existing?.jabatan ?? 'Anggota OSIS');
-    final jurusanCtrl = TextEditingController(text: existing?.jurusan ?? '');
+    final kelasCtrl = TextEditingController(text: existing?.kelas ?? '');
     final nisCtrl = TextEditingController(text: existing?.nis ?? '');
-    final nisnCtrl = TextEditingController(text: existing?.nisn ?? '');
     final noHpCtrl = TextEditingController(text: existing?.noHp ?? '');
-    final alamatCtrl = TextEditingController(text: existing?.alamat ?? '');
-
-    const bidangOptions = [
-      'BPH', 'Sekbid 1', 'Sekbid 2', 'Sekbid 3', 'Sekbid 4', 'Sekbid 5',
-      'Sekbid 6', 'Sekbid 7', 'Sekbid 8', 'Sekbid 9', 'Sekbid 10', 'Anggota',
-    ];
-    const kelasOptions = ['X', 'XI', 'XII'];
-    const statusOptions = ['Aktif', 'Non-aktif', 'Alumni'];
-
-    String bidang = (existing?.bidang.isNotEmpty == true && bidangOptions.contains(existing!.bidang))
-        ? existing.bidang
-        : 'BPH';
-    String kelas = (existing?.kelas.isNotEmpty == true && kelasOptions.contains(existing!.kelas))
-        ? existing.kelas
-        : 'X';
-    String status = (existing?.statusKeaktifan.isNotEmpty == true && statusOptions.contains(existing!.statusKeaktifan))
-        ? existing.statusKeaktifan
-        : 'Aktif';
     bool isSaving = false;
 
     showDialog(
@@ -2308,7 +2289,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           content: SizedBox(
-            width: 520,
+            width: 480,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -2317,8 +2298,16 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                     controller: namaCtrl,
                     textCapitalization: TextCapitalization.words,
                     decoration: InputDecoration(
-                      labelText: '${LocalizationService.txt('Nama Lengkap', 'Full Name')} *',
+                      labelText: '${LocalizationService.txt('Nama', 'Name')} *',
                       hintText: LocalizationService.txt('Masukkan nama lengkap pengurus', 'Enter member full name'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: jabatanCtrl,
+                    decoration: InputDecoration(
+                      labelText: LocalizationService.txt('Jabatan', 'Role'),
+                      hintText: 'Ketua, Sekretaris, Sekbid 1...',
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -2326,108 +2315,34 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                     children: [
                       Expanded(
                         child: TextField(
-                          controller: jabatanCtrl,
+                          controller: kelasCtrl,
                           decoration: InputDecoration(
-                            labelText: '${LocalizationService.txt('Jabatan OSIS', 'OSIS Role')} *',
-                            hintText: 'Ketua, Sekretaris, Sekbid...',
+                            labelText: LocalizationService.txt('Kelas', 'Class'),
+                            hintText: 'X, XI, XII...',
                           ),
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: bidang,
-                          decoration: InputDecoration(labelText: LocalizationService.txt('Bidang / Sekbid', 'Division')),
-                          items: bidangOptions
-                              .map((b) => DropdownMenuItem(value: b, child: Text(b)))
-                              .toList(),
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => bidang = v);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: kelas,
-                          decoration: InputDecoration(labelText: LocalizationService.txt('Tingkat Kelas', 'Grade')),
-                          items: kelasOptions
-                              .map((k) => DropdownMenuItem(value: k, child: Text(k)))
-                              .toList(),
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => kelas = v);
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextField(
-                          controller: jurusanCtrl,
-                          decoration: InputDecoration(
-                            labelText: LocalizationService.txt('Jurusan', 'Major'),
-                            hintText: 'RPL, TKJ, DKV...',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
                       Expanded(
                         child: TextField(
                           controller: nisCtrl,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(labelText: 'NIS'),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextField(
-                          controller: nisnCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(labelText: 'NISN'),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: noHpCtrl,
-                          keyboardType: TextInputType.phone,
-                          decoration: InputDecoration(
-                            labelText: LocalizationService.txt('Nomor WhatsApp', 'WhatsApp Number'),
-                            hintText: '0812...',
+                          decoration: const InputDecoration(
+                            labelText: 'NIS',
+                            hintText: 'Nomor Induk Siswa',
                           ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: status,
-                          decoration: InputDecoration(labelText: LocalizationService.txt('Status Keaktifan', 'Status')),
-                          items: statusOptions
-                              .map((s) => DropdownMenuItem(value: s, child: Text(s)))
-                              .toList(),
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => status = v);
-                          },
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
                   TextField(
-                    controller: alamatCtrl,
-                    maxLines: 2,
-                    decoration: InputDecoration(labelText: LocalizationService.txt('Alamat Domisili', 'Address')),
+                    controller: noHpCtrl,
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      labelText: LocalizationService.txt('No WhatsApp', 'WhatsApp Number'),
+                      hintText: '0812...',
+                    ),
                   ),
                 ],
               ),
@@ -2446,7 +2361,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                       if (nama.isEmpty) {
                         ScaffoldMessenger.of(ctx).showSnackBar(
                           SnackBar(
-                            content: Text(LocalizationService.txt('Nama lengkap wajib diisi', 'Full name is required')),
+                            content: Text(LocalizationService.txt('Nama wajib diisi', 'Name is required')),
                             backgroundColor: Colors.orange,
                           ),
                         );
@@ -2458,15 +2373,16 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                         id: existing?.id ?? 'ang-${DateTime.now().millisecondsSinceEpoch}',
                         nama: nama,
                         jabatan: jabatanCtrl.text.trim().isNotEmpty ? jabatanCtrl.text.trim() : 'Anggota OSIS',
-                        bidang: bidang,
-                        kelas: kelas,
-                        jurusan: jurusanCtrl.text.trim(),
+                        kelas: kelasCtrl.text.trim(),
                         nis: nisCtrl.text.trim(),
-                        nisn: nisnCtrl.text.trim(),
                         noHp: noHpCtrl.text.trim(),
-                        alamat: alamatCtrl.text.trim(),
-                        statusKeaktifan: status,
-                        aktif: status == 'Aktif',
+                        bidang: existing?.bidang ?? 'BPH',
+                        jurusan: existing?.jurusan ?? '',
+                        nisn: existing?.nisn ?? '',
+                        alamat: existing?.alamat ?? '',
+                        fotoUrl: existing?.fotoUrl ?? '',
+                        statusKeaktifan: existing?.statusKeaktifan ?? 'Aktif',
+                        aktif: existing?.aktif ?? true,
                       );
 
                       if (existing != null) {
