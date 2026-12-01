@@ -5,6 +5,8 @@ import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
 import '../services/localization_service.dart';
+import 'laporan_screen.dart';
+import 'rekap_screen.dart';
 
 class EvaluasiScreen extends StatefulWidget {
   final String username;
@@ -31,14 +33,16 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
   StreamSubscription<String>? _dataSub;
 
   bool get _canNilai => AuthService.canNilaiKinerja(widget.username);
+  bool get _canViewAllReports => AuthService.isSuperStaff(widget.username);
 
   @override
   void initState() {
     super.initState();
+    final tabCount = _canViewAllReports ? 5 : 3;
     _tabCtrl = TabController(
-      length: 3,
+      length: tabCount,
       vsync: this,
-      initialIndex: widget.initialSubTab.clamp(0, 2),
+      initialIndex: widget.initialSubTab.clamp(0, tabCount - 1),
     );
     _tabCtrl.addListener(() {
       if (!_tabCtrl.indexIsChanging) setState(() {});
@@ -91,6 +95,8 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
           color: isDark ? const Color(0xFF0F172A) : Colors.white,
           child: TabBar(
             controller: _tabCtrl,
+            isScrollable: _canViewAllReports,
+            tabAlignment: _canViewAllReports ? TabAlignment.start : TabAlignment.fill,
             indicatorColor: primary,
             indicatorWeight: 3,
             labelColor: primary,
@@ -100,6 +106,10 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
               Tab(icon: const Icon(Icons.rate_review_rounded, size: 18), text: LocalizationService.txt('Evaluasi Proker', 'Work Plan Evaluation')),
               Tab(icon: const Icon(Icons.analytics_rounded, size: 18), text: LocalizationService.txt('Penilaian & Rekap Tahunan', 'Annual Performance Recap')),
               Tab(icon: const Icon(Icons.history_edu_rounded, size: 18), text: LocalizationService.txt('Riwayat Aktivitas', 'Activity History')),
+              if (_canViewAllReports) ...[
+                Tab(icon: const Icon(Icons.assignment_turned_in_rounded, size: 18), text: LocalizationService.txt('Laporan Kegiatan', 'Activity Reports')),
+                Tab(icon: const Icon(Icons.bar_chart_rounded, size: 18), text: LocalizationService.txt('Rekap Pelanggaran', 'Violation Recap')),
+              ],
             ],
           ),
         ),
@@ -112,6 +122,10 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
                 _buildEvaluasiProkerTab(theme, isDark, primary),
                 _buildPenilaianRekapTab(theme, isDark, primary),
                 _buildAktivitasAuditTab(theme, isDark, primary),
+                if (_canViewAllReports) ...[
+                  LaporanScreen(username: widget.username),
+                  const RekapScreen(),
+                ],
               ],
             ),
     );

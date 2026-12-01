@@ -450,14 +450,11 @@ class AuthService {
     return isAdmin(u) || isKepalaSekolah(u) || isPembinaOrKesiswaan(u);
   }
 
-  /// Cek apakah pengguna adalah BPH / SuperStaff (Kepala Sekolah, Admin, Pembina, Kesiswaan, Ketua, Wakil, Sekre, Bendahara)
+  /// Cek apakah pengguna adalah 7 Inti (Ketua, Wakil 1-2, Sekretaris 1-2, Bendahara 1-2) atau Pimpinan (Kepala Sekolah, Admin, Pembina, Kesiswaan)
   static bool isSuperStaff(String username) {
     if (username.isEmpty) return false;
     if (isReadOnly(username)) return false;
-    final u = normalizeUsername(username);
-    final r = getRole(u).toUpperCase();
-    const superRoles = {'ADMIN', 'KEPALA_SEKOLAH', 'KEPSEK', 'PEMBINA', 'KESISWAAN', 'KETUA', 'WAKIL', 'SEKRETARIS', 'BENDAHARA'};
-    return isKepalaSekolah(u) || isPembinaOrKesiswaan(u) || superRoles.contains(u) || superRoles.contains(r);
+    return canEditKasAndAbsensi(username);
   }
 
   /// Cek apakah pengguna berhak mengedit / mencatat Kas OSIS & Absensi OSIS:

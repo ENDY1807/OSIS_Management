@@ -300,12 +300,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     // Desktop Top Navigation Bar
                     Container(
                       height: 56,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF0F172A) : Colors.white,
+                        color: isDark ? const Color(0xFF141415) : Colors.white,
                         border: Border(
                           bottom: BorderSide(
-                            color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                            color: isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20),
                             width: 1,
                           ),
                         ),
@@ -314,16 +314,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         children: [
                           Icon(
                             navItems[_idx].activeIcon,
-                            size: 22,
-                            color: primary,
+                            size: 18,
+                            color: isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252),
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: 12),
                           Text(
                             navItems[_idx].title,
                             style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white : const Color(0xFF0F172A),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717),
                             ),
                           ),
                           const Spacer(),
@@ -452,34 +452,34 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
         ),
         appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF0F172A) : primary,
-          foregroundColor: isDark ? Colors.white : theme.colorScheme.onPrimary,
+          backgroundColor: isDark ? const Color(0xFF141415) : Colors.white,
+          foregroundColor: isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717),
           elevation: 0,
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(1),
             child: Container(
               height: 1,
-              color: isDark ? const Color(0xFF1E293B) : primary.withAlpha(180),
+              color: isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20),
             ),
           ),
           leading: Builder(
             builder: (scaffoldCtx) => IconButton(
-              icon: Icon(Icons.menu_rounded, color: isDark ? Colors.white : theme.colorScheme.onPrimary, size: 24),
-              tooltip: 'Buka Menu Navigasi',
+              icon: Icon(Icons.menu_rounded, color: isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717), size: 22),
+              tooltip: LocalizationService.txt('Buka Menu Navigasi', 'Open Navigation Menu'),
               onPressed: () => Scaffold.of(scaffoldCtx).openDrawer(),
             ),
           ),
           title: Row(
             children: [
-              AppSettingsService.buildLogoWidget(width: 26, height: 26, fit: BoxFit.contain),
+              AppSettingsService.buildLogoWidget(width: 24, height: 24, fit: BoxFit.contain),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   navItems[_idx].title,
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : theme.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -493,15 +493,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ValueListenableBuilder<int>(
                 valueListenable: NotificationService.unreadCountNotifier,
                 builder: (context, unread, _) {
-                  final iconCol = isDark ? Colors.white70 : theme.colorScheme.onPrimary;
+                  final iconCol = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
                   return Stack(
                     alignment: Alignment.center,
                     children: [
                       IconButton(
                         icon: Icon(
                           unread > 0 ? Icons.notifications_active_rounded : Icons.notifications_outlined,
-                          color: unread > 0 ? Colors.amberAccent : iconCol,
-                          size: 22,
+                          color: unread > 0 ? primary : iconCol,
+                          size: 20,
                         ),
                         tooltip: LocalizationService.tr('notifications'),
                         onPressed: _showNotificationCenter,
@@ -513,13 +513,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           child: Container(
                             padding: const EdgeInsets.all(3),
                             decoration: const BoxDecoration(
-                              color: Colors.redAccent,
+                              color: Color(0xFFE5484D),
                               shape: BoxShape.circle,
                             ),
                             constraints: const BoxConstraints(minWidth: 14, minHeight: 14),
                             child: Text(
                               unread > 9 ? '9+' : '$unread',
-                              style: const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold),
+                              style: const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w600),
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -532,18 +532,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // 3. Tombol Manajemen
             if (_canAccessManajemen)
               IconButton(
-                icon: Icon(Icons.tune_rounded, color: isDark ? Colors.white70 : theme.colorScheme.onPrimary, size: 21),
+                icon: Icon(Icons.tune_rounded, color: isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252), size: 20),
                 onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ManajemenScreen())),
                 tooltip: LocalizationService.tr('nav_manajemen'),
               ),
 
             // 4. Settings Sheet Toggle
             IconButton(
-              icon: Icon(Icons.settings_outlined, color: isDark ? Colors.white70 : theme.colorScheme.onPrimary, size: 21),
+              icon: Icon(Icons.settings_outlined, color: isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252), size: 20),
               tooltip: LocalizationService.tr('nav_settings'),
               onPressed: () => UserSettingsSheet.show(context, username: _username),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
           ],
         ),
         body: IndexedStack(index: _idx, children: _screens),
@@ -559,90 +559,84 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     List<({String title, IconData icon, IconData activeIcon})> navItems, {
     required bool isDrawer,
   }) {
-    // Menu grouped into clear categories
+    // Menu grouped into clear categories (sentence case per unslop)
     final menuCategories = [
       (
-        title: LocalizationService.txt('MENU UTAMA', 'MAIN MENU'),
+        title: LocalizationService.txt('Menu utama', 'Main menu'),
         indices: [0, 1],
       ),
       (
-        title: LocalizationService.txt('PROGRAM & KEGIATAN', 'PROGRAMS & EVENTS'),
+        title: LocalizationService.txt('Program & kegiatan', 'Programs & events'),
         indices: [2, 3, 6],
       ),
       (
-        title: LocalizationService.txt('TATA KELOLA & KEUANGAN', 'ADMIN & TREASURY'),
+        title: LocalizationService.txt('Tata kelola & keuangan', 'Admin & treasury'),
         indices: [4, 5],
       ),
       (
-        title: LocalizationService.txt('EVALUASI & MONITORING', 'EVALUATION & DISCIPLINE'),
+        title: LocalizationService.txt('Evaluasi & monitoring', 'Evaluation & discipline'),
         indices: [7, 8],
       ),
     ];
 
+    final hairline = isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20);
+    final sidebarBg = isDark ? const Color(0xFF0F0F10) : Colors.white;
+    final raisedBg = isDark ? const Color(0xFF232325) : const Color(0xFFF4F4F5);
+    final primaryText = isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717);
+    final secondaryText = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
+    final mutedText = isDark ? const Color(0xFF85858B) : const Color(0xFF737373);
+
     return Container(
-      width: isDrawer ? double.infinity : 260,
+      width: isDrawer ? double.infinity : 256,
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F172A) : Colors.white,
+        color: sidebarBg,
         border: isDrawer
             ? null
-            : Border(
-                right: BorderSide(
-                  color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
-                  width: 1,
-                ),
-              ),
+            : Border(right: BorderSide(color: hairline, width: 1)),
       ),
       child: SafeArea(
         top: isDrawer,
         bottom: true,
         child: Column(
           children: [
-            // App Header
+            // App Header (56px height matching top bar)
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              height: 56,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xFF131C2E)
-                    : primary.withAlpha(12),
-                border: Border(
-                  bottom: BorderSide(
-                    color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                    width: 1,
-                  ),
-                ),
+                color: sidebarBg,
+                border: Border(bottom: BorderSide(color: hairline, width: 1)),
               ),
               child: Row(
                 children: [
-                  AppSettingsService.buildLogoWidget(width: 42, height: 42, fit: BoxFit.contain),
+                  AppSettingsService.buildLogoWidget(width: 32, height: 32, fit: BoxFit.contain),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         ValueListenableBuilder<String>(
                           valueListenable: AppSettingsService.appNameNotifier,
                           builder: (context, appName, _) => Text(
                             appName,
                             style: TextStyle(
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white : const Color(0xFF0F172A),
-                              letterSpacing: 0.2,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: primaryText,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(height: 2),
                         ValueListenableBuilder<String>(
                           valueListenable: AppSettingsService.appSubtitleNotifier,
                           builder: (context, sub, _) => Text(
                             sub,
                             style: TextStyle(
                               fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                              color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                              fontWeight: FontWeight.w400,
+                              color: mutedText,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -653,12 +647,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                   if (isDrawer)
                     IconButton(
-                      icon: Icon(
-                        Icons.close_rounded,
-                        size: 20,
-                        color: isDark ? Colors.white70 : const Color(0xFF64748B),
-                      ),
-                      tooltip: 'Tutup Menu',
+                      icon: Icon(Icons.close_rounded, size: 18, color: secondaryText),
+                      tooltip: LocalizationService.txt('Tutup Menu', 'Close Menu'),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                 ],
@@ -668,17 +658,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // Navigation Destination Categories
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 children: [
                   for (final group in menuCategories) ...[
                     Padding(
-                      padding: const EdgeInsets.only(left: 10, top: 12, bottom: 6),
+                      padding: const EdgeInsets.only(left: 12, top: 16, bottom: 6),
                       child: Text(
                         group.title,
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: mutedText,
                         ),
                       ),
                     ),
@@ -696,50 +686,42 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               _onTabSelected(idx);
                               DataService.notifyDataChanged('all');
                             },
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(8),
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 180),
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9.5),
+                              duration: const Duration(milliseconds: 150),
+                              curve: const Cubic(0.22, 1, 0.36, 1),
+                              height: 36,
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
                               decoration: BoxDecoration(
-                                color: isSelected
-                                    ? primary.withAlpha(isDark ? 50 : 25)
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
+                                color: isSelected ? raisedBg : Colors.transparent,
+                                borderRadius: BorderRadius.circular(8),
                                 border: isSelected
-                                    ? Border.all(color: primary.withAlpha(isDark ? 140 : 80), width: 1)
+                                    ? Border.all(color: hairline, width: 1)
                                     : Border.all(color: Colors.transparent, width: 1),
                               ),
                               child: Row(
                                 children: [
-                                  Icon(
-                                    isSelected ? item.activeIcon : item.icon,
-                                    size: 20,
-                                    color: isSelected
-                                        ? primary
-                                        : (isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B)),
+                                  SizedBox(
+                                    width: 20,
+                                    child: Icon(
+                                      isSelected ? item.activeIcon : item.icon,
+                                      size: 18,
+                                      color: isSelected ? primary : mutedText,
+                                    ),
                                   ),
-                                  const SizedBox(width: 12),
+                                  const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
                                       item.title,
                                       style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                                        color: isSelected
-                                            ? (isDark ? Colors.white : primary)
-                                            : (isDark ? const Color(0xFFCBD5E1) : const Color(0xFF334155)),
+                                        fontSize: 14,
+                                        fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
+                                        color: isSelected ? primaryText : secondaryText,
                                       ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
-                                  if (isSelected)
-                                    Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        color: primary,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
                                 ],
                               ),
                             ),
@@ -755,15 +737,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
             // Bottom Action Bar & User Profile
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF0B1120) : const Color(0xFFF8FAFC),
-                border: Border(
-                  top: BorderSide(
-                    color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
-                    width: 1,
-                  ),
-                ),
+                color: sidebarBg,
+                border: Border(top: BorderSide(color: hairline, width: 1)),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

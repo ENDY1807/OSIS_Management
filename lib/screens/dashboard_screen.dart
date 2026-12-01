@@ -99,6 +99,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
+    final isDesktop = MediaQuery.of(context).size.width >= 800;
+    final pagePad = isDesktop ? 24.0 : 16.0;
+
     return RefreshIndicator(
       onRefresh: () async {
         await SyncService.checkAndSync();
@@ -106,43 +109,48 @@ class _DashboardScreenState extends State<DashboardScreen> {
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 1. Stat Overview Cards (Clean, modern KPI grid)
-            _buildStatCards(theme, isDark, primary),
-            const SizedBox(height: 20),
+        padding: EdgeInsets.all(pagePad),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1440),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // 1. Stat Overview Cards (Clean, tabular KPI grid)
+                _buildStatCards(theme, isDark, primary),
+                const SizedBox(height: 20),
 
-            // 2. Perkembangan Proker (Modern Chart) & Kalender Agenda Terdekat
-            LayoutBuilder(
-              builder: (context, constraints) {
-                if (constraints.maxWidth >= 850) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 5, child: _buildProkerChartCard(theme, isDark, primary)),
-                      const SizedBox(width: 16),
-                      Expanded(flex: 6, child: _buildCalendarAgendaCard(theme, isDark, primary)),
-                    ],
-                  );
-                } else {
-                  return Column(
-                    children: [
-                      _buildProkerChartCard(theme, isDark, primary),
-                      const SizedBox(height: 16),
-                      _buildCalendarAgendaCard(theme, isDark, primary),
-                    ],
-                  );
-                }
-              },
+                // 2. Perkembangan Proker (Chart) & Kalender Agenda
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    if (constraints.maxWidth >= 850) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 6, child: _buildProkerChartCard(theme, isDark, primary)),
+                          const SizedBox(width: 16),
+                          Expanded(flex: 5, child: _buildCalendarAgendaCard(theme, isDark, primary)),
+                        ],
+                      );
+                    } else {
+                      return Column(
+                        children: [
+                          _buildProkerChartCard(theme, isDark, primary),
+                          const SizedBox(height: 16),
+                          _buildCalendarAgendaCard(theme, isDark, primary),
+                        ],
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: 20),
+
+                // 3. Pengumuman OSIS (jika ada)
+                _buildPengumumanSection(theme, isDark, primary),
+                const SizedBox(height: 24),
+              ],
             ),
-            const SizedBox(height: 20),
-
-            // 3. Pengumuman OSIS (jika ada)
-            _buildPengumumanSection(theme, isDark, primary),
-            const SizedBox(height: 30),
-          ],
+          ),
         ),
       ),
     );
@@ -159,36 +167,32 @@ class _DashboardScreenState extends State<DashboardScreen> {
           _buildMetricTile(
             title: LocalizationService.txt('Saldo Kas OSIS', 'Treasury Balance'),
             value: _currencyFmt.format(_saldoKas),
-            icon: Icons.account_balance_wallet_rounded,
-            color: const Color(0xFF059669),
             subtitle: LocalizationService.txt('Transparansi Keuangan', 'Financial Transparency'),
+            dotColor: isDark ? const Color(0xFF4CC38A) : const Color(0xFF16A34A),
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(5),
           ),
           _buildMetricTile(
             title: LocalizationService.txt('Total Pengurus', 'Total Members'),
-            value: '${_anggotaList.length} ${LocalizationService.txt('Anggota', 'Members')}',
-            icon: Icons.groups_rounded,
-            color: const Color(0xFF2563EB),
-            subtitle: '${_anggotaList.where((a) => a.aktif).length} ${LocalizationService.txt('Aktif', 'Active')}',
+            value: '${_anggotaList.length}',
+            subtitle: '${_anggotaList.where((a) => a.aktif).length} ${LocalizationService.txt('Anggota Aktif', 'Active Members')}',
+            dotColor: primary,
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(1),
           ),
           _buildMetricTile(
             title: LocalizationService.txt('Program Kerja', 'Work Plan'),
             value: '$_prokerSelesai / ${_prokerList.length}',
-            icon: Icons.task_alt_rounded,
-            color: const Color(0xFF7C3AED),
             subtitle: '$_prokerBerjalan ${LocalizationService.txt('Sedang Berjalan', 'In Progress')}',
+            dotColor: isDark ? const Color(0xFFA1A1A6) : const Color(0xFF737373),
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(2),
           ),
           _buildMetricTile(
             title: LocalizationService.txt('Agenda Terdekat', 'Upcoming Agenda'),
-            value: '${_agendaList.where((a) => a.status != 'Selesai').length} ${LocalizationService.txt('Kegiatan', 'Events')}',
-            icon: Icons.event_available_rounded,
-            color: const Color(0xFFD97706),
-            subtitle: LocalizationService.txt('Kalender & Rapat OSIS', 'Calendar & Meetings'),
+            value: '${_agendaList.where((a) => a.status != 'Selesai').length}',
+            subtitle: LocalizationService.txt('Kegiatan Terjadwal', 'Scheduled Events'),
+            dotColor: const Color(0xFFD97706),
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(3),
           ),
@@ -206,56 +210,72 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildMetricTile({
     required String title,
     required String value,
-    required IconData icon,
-    required Color color,
     required String subtitle,
+    required Color dotColor,
     required bool isDark,
     VoidCallback? onTap,
   }) {
+    final hairline = isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final primaryText = isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717);
+    final secondaryText = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
+    final mutedText = isDark ? const Color(0xFF85858B) : const Color(0xFF737373);
+
     return Material(
-      color: Colors.transparent,
+      color: cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: hairline, width: 1),
+      ),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: isDark
-                ? Color.alphaBlend(color.withAlpha(22), const Color(0xFF131A26))
-                : Color.alphaBlend(color.withAlpha(14), Colors.white),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: color.withAlpha(isDark ? 75 : 55),
-              width: 1,
-            ),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: color.withAlpha(isDark ? 35 : 22),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(icon, color: color, size: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: secondaryText,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Text(
-                title,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569),
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
                 value,
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  color: primaryText,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  color: mutedText,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -298,62 +318,67 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final rencanaSpots = List.generate(12, (i) => FlSpot(i + 1.0, rencanaPerBulan[i]));
     final realisasiSpots = List.generate(12, (i) => FlSpot(i + 1.0, realisasiPerBulan[i]));
 
+    final hairline = isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final primaryText = isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717);
+    final secondaryText = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
+    final mutedText = isDark ? const Color(0xFF85858B) : const Color(0xFF737373);
+    final completedColor = isDark ? const Color(0xFF4CC38A) : const Color(0xFF16A34A);
+    final plannedColor = mutedText;
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF131A26) : Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0),
-        ),
+        color: cardBg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: hairline, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Header: Judul Tengah & Tombol Menu Sisi Kanan (Sesuai Referensi Gambar)
-          Stack(
-            alignment: Alignment.center,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                LocalizationService.txt('Tren Program Kerja OSIS', 'Work Plan Progress Trend'),
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? Colors.white : const Color(0xFF1E293B),
+              Expanded(
+                child: Text(
+                  LocalizationService.txt('Tren Program Kerja OSIS', 'Work Plan Progress Trend'),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: primaryText,
+                  ),
                 ),
-                textAlign: TextAlign.center,
               ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () => widget.onNavigateTab?.call(2),
-                  child: Padding(
-                    padding: const EdgeInsets.all(4.0),
-                    child: Icon(
-                      Icons.more_horiz_rounded,
-                      size: 20,
-                      color: isDark ? Colors.white54 : Colors.grey[600],
+              InkWell(
+                borderRadius: BorderRadius.circular(6),
+                onTap: () => widget.onNavigateTab?.call(2),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  child: Text(
+                    LocalizationService.txt('Lihat semua', 'View all'),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: primary,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
 
-          // Legend: Ditengah horizontal di bawah judul (Sesuai Referensi Gambar)
+          // Legend
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 18,
-                    height: 2.2,
+                    width: 12,
+                    height: 2,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF38BDF8),
+                      color: plannedColor,
                       borderRadius: BorderRadius.circular(1),
                     ),
                   ),
@@ -362,21 +387,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     '${LocalizationService.txt('Target Rencana', 'Planned')} ($total)',
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      fontWeight: FontWeight.w400,
+                      color: secondaryText,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(width: 24),
+              const SizedBox(width: 20),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 18,
-                    height: 2.2,
+                    width: 12,
+                    height: 2,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF34D399),
+                      color: completedColor,
                       borderRadius: BorderRadius.circular(1),
                     ),
                   ),
@@ -386,18 +411,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      color: primaryText,
                     ),
                   ),
                 ],
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
 
           // Area Chart Widget
           SizedBox(
-            height: 230,
+            height: 240,
             child: LineChart(
               LineChartData(
                 lineTouchData: LineTouchData(
@@ -405,18 +430,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   touchTooltipData: LineTouchTooltipData(
                     getTooltipItems: (touchedSpots) {
                       const months = [
-                        'January', 'February', 'March', 'April', 'May', 'June',
-                        'July', 'August', 'September', 'October', 'November', 'December'
+                        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
                       ];
                       return touchedSpots.map((spot) {
                         final monthName = months[(spot.x.toInt() - 1).clamp(0, 11)];
-                        final isRencana = spot.barIndex == 0;
+                        final isCompleted = spot.barIndex == 0;
+                        final label = isCompleted
+                            ? LocalizationService.txt('Selesai', 'Completed')
+                            : LocalizationService.txt('Rencana', 'Planned');
                         return LineTooltipItem(
-                          '$monthName: ${spot.y.toInt()} ${isRencana ? 'Rencana' : 'Selesai'}',
+                          '$monthName: ${spot.y.toInt()} $label',
                           TextStyle(
-                            color: isRencana ? const Color(0xFF38BDF8) : const Color(0xFF34D399),
+                            color: isCompleted ? completedColor : secondaryText,
                             fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                           ),
                         );
                       }).toList();
@@ -428,8 +456,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   drawVerticalLine: false,
                   horizontalInterval: intervalY,
                   getDrawingHorizontalLine: (value) => FlLine(
-                    color: isDark ? const Color(0xFF334155).withAlpha(120) : const Color(0xFFE2E8F0),
-                    strokeWidth: 0.9,
+                    color: hairline,
+                    strokeWidth: 1,
                   ),
                 ),
                 titlesData: FlTitlesData(
@@ -492,8 +520,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   show: true,
                   border: Border(
                     bottom: BorderSide(
-                      color: isDark ? const Color(0xFF475569) : const Color(0xFFCBD5E1),
-                      width: 1.2,
+                      color: hairline,
+                      width: 1,
                     ),
                   ),
                 ),
@@ -502,30 +530,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 minY: 0,
                 maxY: maxY,
                 lineBarsData: [
-                  // Green Area (Realisasi Selesai / Product B)
+                  // Lead Series (Realisasi Selesai)
                   LineChartBarData(
                     spots: realisasiSpots,
-                    isCurved: false, // Garis lurus patah-patah persis referensi gambar
-                    color: const Color(0xFF34D399),
+                    isCurved: false,
+                    color: completedColor,
                     barWidth: 2.0,
                     isStrokeCapRound: true,
                     dotData: const FlDotData(show: false),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: const Color(0xFF34D399).withAlpha(isDark ? 50 : 35),
+                      color: completedColor.withAlpha(isDark ? 36 : 24),
                     ),
                   ),
-                  // Blue Area (Target Rencana / Product A)
+                  // Secondary Series (Target Rencana)
                   LineChartBarData(
                     spots: rencanaSpots,
-                    isCurved: false, // Garis lurus patah-patah persis referensi gambar
-                    color: const Color(0xFF38BDF8),
-                    barWidth: 2.0,
+                    isCurved: false,
+                    color: plannedColor,
+                    barWidth: 1.5,
                     isStrokeCapRound: true,
                     dotData: const FlDotData(show: false),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: const Color(0xFF38BDF8).withAlpha(isDark ? 50 : 35),
+                      color: plannedColor.withAlpha(isDark ? 18 : 12),
                     ),
                   ),
                 ],
@@ -555,14 +583,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
       }
     }
 
+    final hairline = isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final raisedBg = isDark ? const Color(0xFF232325) : const Color(0xFFF4F4F5);
+    final primaryText = isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717);
+    final secondaryText = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
+    final mutedText = isDark ? const Color(0xFF85858B) : const Color(0xFF737373);
+
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF131A26) : Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0),
-        ),
+        color: cardBg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: hairline, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -571,70 +604,70 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(7),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF59E0B).withAlpha(isDark ? 40 : 25),
-                      borderRadius: BorderRadius.circular(10),
+                  Text(
+                    LocalizationService.txt('Kalender Agenda', 'Agenda Calendar'),
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: primaryText,
                     ),
-                    child: const Icon(Icons.calendar_month_rounded, color: Color(0xFFF59E0B), size: 20),
                   ),
-                  const SizedBox(width: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Kalender Agenda',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: isDark ? Colors.white : const Color(0xFF0F172A),
-                        ),
-                      ),
-                      Text(
-                        DateFormat('MMMM yyyy', 'id_ID').format(_calendarMonth),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: isDark ? Colors.amberAccent : const Color(0xFFD97706),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: 2),
+                  Text(
+                    DateFormat('MMMM yyyy', LocalizationService.currentLocale.value.languageCode).format(_calendarMonth),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: secondaryText,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ],
               ),
               Row(
                 children: [
-                  IconButton(
-                    icon: const Icon(Icons.chevron_left_rounded, size: 22),
-                    tooltip: 'Bulan Sebelumnya',
-                    onPressed: () {
+                  InkWell(
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: () {
                       setState(() {
                         _calendarMonth = DateTime(_calendarMonth.year, _calendarMonth.month - 1);
                       });
                     },
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: raisedBg,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: hairline),
+                      ),
+                      child: Icon(Icons.chevron_left_rounded, size: 18, color: secondaryText),
+                    ),
                   ),
                   const SizedBox(width: 8),
-                  IconButton(
-                    icon: const Icon(Icons.chevron_right_rounded, size: 22),
-                    tooltip: 'Bulan Berikutnya',
-                    onPressed: () {
+                  InkWell(
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: () {
                       setState(() {
                         _calendarMonth = DateTime(_calendarMonth.year, _calendarMonth.month + 1);
                       });
                     },
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: raisedBg,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: hairline),
+                      ),
+                      child: Icon(Icons.chevron_right_rounded, size: 18, color: secondaryText),
+                    ),
                   ),
                 ],
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
 
           // Days of Week Header
           Row(
@@ -689,18 +722,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         },
                         borderRadius: BorderRadius.circular(8),
                         child: Container(
-                          height: 34,
-                          margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                          height: 36,
+                          margin: const EdgeInsets.all(2),
                           decoration: BoxDecoration(
                             color: isToday
-                                ? primary.withAlpha(isDark ? 80 : 35)
-                                : (hasAgenda ? const Color(0xFFF59E0B).withAlpha(isDark ? 40 : 25) : Colors.transparent),
+                                ? primary.withAlpha(isDark ? 36 : 20)
+                                : (hasAgenda ? raisedBg : Colors.transparent),
                             borderRadius: BorderRadius.circular(8),
                             border: isToday
-                                ? Border.all(color: primary, width: 1.2)
-                                : (hasAgenda
-                                    ? Border.all(color: const Color(0xFFF59E0B).withAlpha(120), width: 0.8)
-                                    : null),
+                                ? Border.all(color: primary, width: 1)
+                                : null,
                           ),
                           child: Stack(
                             alignment: Alignment.center,
@@ -709,20 +740,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 '$dayNum',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  fontWeight: (isToday || hasAgenda) ? FontWeight.bold : FontWeight.normal,
-                                  color: isToday
-                                      ? primary
-                                      : (isDark ? Colors.white : const Color(0xFF0F172A)),
+                                  fontWeight: (isToday || hasAgenda) ? FontWeight.w600 : FontWeight.w400,
+                                  fontFeatures: const [FontFeature.tabularFigures()],
+                                  color: isToday ? primary : primaryText,
                                 ),
                               ),
                               if (hasAgenda)
                                 Positioned(
-                                  bottom: 3,
+                                  bottom: 4,
                                   child: Container(
-                                    width: 5,
-                                    height: 5,
+                                    width: 4,
+                                    height: 4,
                                     decoration: const BoxDecoration(
-                                      color: Color(0xFFF59E0B),
+                                      color: Color(0xFFD97706),
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -740,27 +770,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
               return Column(children: rows);
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   Container(
-                    width: 7,
-                    height: 7,
-                    decoration: const BoxDecoration(color: Color(0xFFF59E0B), shape: BoxShape.circle),
+                    width: 6,
+                    height: 6,
+                    decoration: const BoxDecoration(color: Color(0xFFD97706), shape: BoxShape.circle),
                   ),
-                  const SizedBox(width: 5),
+                  const SizedBox(width: 6),
                   Text(
-                    'Titik kuning = Ada agenda',
-                    style: TextStyle(fontSize: 10.5, color: isDark ? Colors.white60 : Colors.black54),
+                    LocalizationService.txt('Titik kuning = Ada agenda', 'Yellow dot = Has agenda'),
+                    style: TextStyle(fontSize: 12, color: mutedText),
                   ),
                 ],
               ),
               InkWell(
-                onTap: () => widget.onNavigateTab?.call(2),
-                child: const Text('Buka Kalender Lengkap >', style: TextStyle(fontSize: 11, color: Colors.blueAccent, fontWeight: FontWeight.bold)),
+                onTap: () => widget.onNavigateTab?.call(3),
+                child: Text(
+                  LocalizationService.txt('Buka Kalender Lengkap', 'Open Full Calendar'),
+                  style: TextStyle(fontSize: 12, color: primary, fontWeight: FontWeight.w500),
+                ),
               ),
             ],
           ),
@@ -771,7 +804,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _showAgendaDialog(DateTime date, List<AgendaOsis> agendas) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final dateStr = DateFormat('EEEE, d MMMM yyyy', 'id_ID').format(date);
+    final dateStr = DateFormat('EEEE, d MMMM yyyy', LocalizationService.currentLocale.value.languageCode).format(date);
 
     showModalBottomSheet(
       context: context,
@@ -811,9 +844,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Agenda Kegiatan OSIS',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        Text(
+                          LocalizationService.txt('Agenda Kegiatan OSIS', 'OSIS Event Agenda'),
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                         ),
                         Text(
                           dateStr,
@@ -838,7 +871,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         Icon(Icons.event_busy_rounded, size: 48, color: isDark ? Colors.white30 : Colors.black26),
                         const SizedBox(height: 10),
                         Text(
-                          'Tidak ada agenda pada tanggal ini.',
+                          LocalizationService.txt('Tidak ada agenda pada tanggal ini.', 'No agenda on this date.'),
                           style: TextStyle(color: isDark ? Colors.white60 : Colors.black54, fontSize: 13),
                         ),
                       ],
@@ -903,11 +936,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    'Waktu: ${DateFormat('HH:mm').format(a.waktuMulai)}${a.waktuSelesai != null ? ' - ${DateFormat('HH:mm').format(a.waktuSelesai!)}' : ''}',
+                                    '${LocalizationService.txt('Waktu', 'Time')}: ${DateFormat('HH:mm').format(a.waktuMulai)}${a.waktuSelesai != null ? ' - ${DateFormat('HH:mm').format(a.waktuSelesai!)}' : ''}',
                                     style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                                   ),
                                   Text(
-                                    'Lokasi: ${a.lokasi}',
+                                    '${LocalizationService.txt('Lokasi', 'Location')}: ${a.lokasi}',
                                     style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white70 : const Color(0xFF475569)),
                                   ),
                                   if (a.deskripsi.isNotEmpty) ...[
@@ -933,13 +966,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: OutlinedButton.icon(
                   onPressed: () {
                     Navigator.pop(ctx);
-                    widget.onNavigateTab?.call(2);
+                    widget.onNavigateTab?.call(3);
                   },
                   icon: const Icon(Icons.calendar_month_rounded, size: 18),
-                  label: const Text('Buka Menu Agenda & Tambah Agenda'),
+                  label: Text(LocalizationService.txt('Buka Menu Agenda & Tambah Agenda', 'Open Agenda Menu & Add Event')),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                 ),
               ),
@@ -956,58 +989,64 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     if (latest == null) return const SizedBox.shrink();
 
+    final hairline = isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final primaryText = isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717);
+    final secondaryText = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
+    final mutedText = isDark ? const Color(0xFF85858B) : const Color(0xFF737373);
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: isDark
-            ? Color.alphaBlend(primary.withAlpha(22), const Color(0xFF131A26))
-            : Color.alphaBlend(primary.withAlpha(14), Colors.white),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: primary.withAlpha(isDark ? 75 : 55)),
+        color: cardBg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: hairline, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.campaign_rounded, color: primary, size: 20),
+              Icon(Icons.campaign_outlined, color: primary, size: 18),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  latest.isPinned ? 'Pengumuman Penting OSIS' : 'Pengumuman Terbaru',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: isDark ? Colors.white : const Color(0xFF0F172A)),
+                  latest.isPinned
+                      ? LocalizationService.txt('Pengumuman Penting OSIS', 'Important OSIS Announcement')
+                      : LocalizationService.txt('Pengumuman Terbaru', 'Latest Announcement'),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: primaryText),
                 ),
               ),
               Text(
-                DateFormat('d MMM yyyy').format(latest.tanggal),
-                style: TextStyle(fontSize: 11.5, color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B)),
+                DateFormat('d MMM yyyy', LocalizationService.currentLocale.value.languageCode).format(latest.tanggal),
+                style: TextStyle(fontSize: 12, color: mutedText, fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Text(
             latest.judul,
             style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white : const Color(0xFF0F172A),
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: primaryText,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             latest.isi,
-            style: TextStyle(fontSize: 12.5, color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF334155)),
+            style: TextStyle(fontSize: 13, height: 1.4, color: secondaryText),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
                 child: Text(
-                  'Dari: ${latest.pengirim} (${latest.rolePengirim})',
-                  style: TextStyle(fontSize: 11, color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B)),
+                  '${LocalizationService.txt('Dari', 'From')}: ${latest.pengirim} (${latest.rolePengirim})',
+                  style: TextStyle(fontSize: 12, color: mutedText),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -1015,7 +1054,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(width: 8),
               InkWell(
                 onTap: () => widget.onNavigateTab?.call(6),
-                child: Text('Buka Semua', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: primary)),
+                child: Text(
+                  LocalizationService.txt('Buka Semua', 'View All'),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: primary),
+                ),
               ),
             ],
           ),

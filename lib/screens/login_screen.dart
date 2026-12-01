@@ -23,10 +23,11 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   @override
   void initState() {
     super.initState();
-    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
-    _fade = CurvedAnimation(parent: _anim, curve: Curves.easeOut);
-    _slide = Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _anim, curve: Curves.easeOut));
+    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 380));
+    const curve = Cubic(0.22, 1, 0.36, 1);
+    _fade = CurvedAnimation(parent: _anim, curve: curve);
+    _slide = Tween<Offset>(begin: const Offset(0, 0.03), end: Offset.zero)
+        .animate(CurvedAnimation(parent: _anim, curve: curve));
     _anim.forward();
   }
 
@@ -91,20 +92,20 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     final size = MediaQuery.of(context).size;
     final isDesktop = size.width >= 800;
 
+    final hairline = isDark ? const Color(0xFFEDEDED).withAlpha(20) : const Color(0xFF171717).withAlpha(20);
+    final bg = isDark ? const Color(0xFF141415) : const Color(0xFFFAFAFA);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final panelBg = isDark ? const Color(0xFF0F0F10) : const Color(0xFFF4F4F5);
+    final primaryText = isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717);
+    final secondaryText = isDark ? const Color(0xFFA1A1A6) : const Color(0xFF525252);
+    final mutedText = isDark ? const Color(0xFF85858B) : const Color(0xFF737373);
+
     if (isDesktop) {
       return Scaffold(
-        body: Container(
+        backgroundColor: bg,
+        body: SizedBox(
           width: double.infinity,
           height: double.infinity,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: isDark
-                  ? [const Color(0xFF0B0F17), const Color(0xFF131A26)]
-                  : [primary.withAlpha(220), primary],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
           child: Stack(
             children: [
               Center(
@@ -115,73 +116,67 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 child: SlideTransition(
                   position: _slide,
                   child: Container(
-                    width: 860,
+                    width: 840,
                     constraints: const BoxConstraints(minHeight: 480),
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF131A26) : Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(
-                        color: isDark ? const Color(0xFF263348) : Colors.black.withAlpha(15),
-                        width: 1,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withAlpha(isDark ? 100 : 40),
-                          blurRadius: 30,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
+                      color: cardBg,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: hairline, width: 1),
+                      boxShadow: isDark
+                          ? null
+                          : [
+                              BoxShadow(
+                                color: Colors.black.withAlpha(14),
+                                blurRadius: 24,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: IntrinsicHeight(
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                        // Left Brand Panel
+                        // Left Brand Panel (quiet architectural surface)
                         Expanded(
                           flex: 5,
                           child: Container(
                             decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: isDark
-                                    ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-                                    : [primary, primary.withAlpha(200)],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
+                              color: panelBg,
+                              border: Border(right: BorderSide(color: hairline, width: 1)),
                             ),
-                            padding: const EdgeInsets.all(36),
+                            padding: const EdgeInsets.all(32),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppSettingsService.buildLogoWidget(
-                                  width: 64,
-                                  height: 64,
+                                  width: 56,
+                                  height: 56,
                                   fit: BoxFit.contain,
-                                  borderRadius: BorderRadius.circular(14),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 const SizedBox(height: 20),
                                 ValueListenableBuilder<String>(
                                   valueListenable: AppSettingsService.appNameNotifier,
                                   builder: (context, appName, _) => Text(
                                     appName,
-                                    style: const TextStyle(
-                                      fontSize: 26,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                      letterSpacing: 0.5,
+                                    style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w600,
+                                      color: primaryText,
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 6),
+                                const SizedBox(height: 8),
                                 ValueListenableBuilder<String>(
                                   valueListenable: AppSettingsService.appSubtitleNotifier,
                                   builder: (context, sub, _) => Text(
                                     sub,
                                     style: TextStyle(
                                       fontSize: 13,
-                                      color: Colors.white.withAlpha(210),
+                                      height: 1.45,
+                                      color: secondaryText,
                                     ),
                                   ),
                                 ),
@@ -194,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         Expanded(
                           flex: 6,
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 32),
+                            padding: const EdgeInsets.all(32),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -208,19 +203,20 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                         final current = LocalizationService.currentLocale.value.languageCode;
                                         LocalizationService.setLanguage(current == 'id' ? 'en' : 'id');
                                       },
-                                      borderRadius: BorderRadius.circular(20),
+                                      borderRadius: BorderRadius.circular(6),
                                       child: Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                                         decoration: BoxDecoration(
-                                          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                                          borderRadius: BorderRadius.circular(20),
+                                          color: isDark ? const Color(0xFF232325) : const Color(0xFFF4F4F5),
+                                          borderRadius: BorderRadius.circular(6),
+                                          border: Border.all(color: hairline),
                                         ),
                                         child: Text(
                                           LocalizationService.currentLocale.value.languageCode == 'id' ? 'ID' : 'EN',
                                           style: TextStyle(
-                                            color: isDark ? Colors.white70 : const Color(0xFF334155),
+                                            color: secondaryText,
                                             fontSize: 12,
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                       ),
@@ -229,10 +225,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                     IconButton(
                                       icon: Icon(
                                         isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                                        color: isDark ? Colors.amberAccent : const Color(0xFF64748B),
-                                        size: 20,
+                                        color: secondaryText,
+                                        size: 18,
                                       ),
-                                      tooltip: 'Ganti Tema',
+                                      tooltip: LocalizationService.txt('Ganti Tema', 'Switch Theme'),
                                       onPressed: () {
                                         final newMode = isDark ? ThemeMode.light : ThemeMode.dark;
                                         AppSettingsService.setThemeMode(newMode);
@@ -244,9 +240,9 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                 Text(
                                   LocalizationService.tr('btn_login'),
                                   style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: isDark ? Colors.white : const Color(0xFF0F172A),
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w600,
+                                    color: primaryText,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -254,7 +250,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                   LocalizationService.tr('login_instruction'),
                                   style: TextStyle(
                                     fontSize: 13,
-                                    color: isDark ? Colors.white60 : Colors.grey.shade600,
+                                    color: secondaryText,
                                   ),
                                 ),
                                 const SizedBox(height: 24),
@@ -274,37 +270,52 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 
                                 if (_error != null) ...[
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                                     decoration: BoxDecoration(
-                                      color: Colors.red.withAlpha(isDark ? 40 : 25),
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: Colors.red.shade300),
+                                      color: (isDark ? const Color(0xFFE5484D) : const Color(0xFFDC2626)).withAlpha(24),
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(
+                                        color: (isDark ? const Color(0xFFE5484D) : const Color(0xFFDC2626)).withAlpha(90),
+                                      ),
                                     ),
                                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      Icon(Icons.error_outline_rounded, color: Colors.red.shade400, size: 16),
+                                      Icon(
+                                        Icons.error_outline_rounded,
+                                        color: isDark ? const Color(0xFFE5484D) : const Color(0xFFDC2626),
+                                        size: 16,
+                                      ),
                                       const SizedBox(width: 8),
-                                      Expanded(child: Text(_error!,
-                                          style: TextStyle(color: isDark ? Colors.red.shade300 : Colors.red.shade700, fontSize: 12))),
+                                      Expanded(
+                                        child: Text(
+                                          _error!,
+                                          style: TextStyle(
+                                            color: isDark ? const Color(0xFFEDEDED) : const Color(0xFF991B1B),
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
                                     ]),
                                   ),
                                   const SizedBox(height: 12),
                                 ],
 
                                 SizedBox(
-                                  height: 48,
+                                  height: 44,
                                   child: ElevatedButton(
                                     onPressed: _loading ? null : _login,
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: primary,
-                                      foregroundColor: isDark ? Colors.black : Colors.white,
-                                      elevation: 2,
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                      foregroundColor: ThemeData.estimateBrightnessForColor(primary) == Brightness.dark
+                                          ? Colors.white
+                                          : const Color(0xFF171717),
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                                     ),
                                     child: _loading
-                                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                                         : Text(
                                             LocalizationService.tr('btn_login'),
-                                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                                           ),
                                   ),
                                 ),
@@ -313,8 +324,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                   valueListenable: AppSettingsService.appNameNotifier,
                                   builder: (context, appName, child) => Center(
                                     child: Text(
-                                      '$appName Desktop © ${DateTime.now().year}',
-                                      style: TextStyle(fontSize: 11, color: isDark ? Colors.white38 : Colors.grey.shade400),
+                                      '$appName © ${DateTime.now().year}',
+                                      style: TextStyle(fontSize: 12, color: mutedText),
                                     ),
                                   ),
                                 ),
@@ -339,19 +350,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     final h = size.height;
 
     return Scaffold(
+      backgroundColor: bg,
       body: Stack(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: isDark
-                    ? [const Color(0xFF0B0F17), const Color(0xFF131A26)]
-                    : [primary, primary.withAlpha(200)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-          ),
+          Container(color: bg),
           SafeArea(
             child: SingleChildScrollView(
               child: SizedBox(
@@ -370,19 +372,20 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                             final current = LocalizationService.currentLocale.value.languageCode;
                             LocalizationService.setLanguage(current == 'id' ? 'en' : 'id');
                           },
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(6),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
-                              color: Colors.black.withAlpha(40),
-                              borderRadius: BorderRadius.circular(20),
+                              color: isDark ? const Color(0xFF232325) : const Color(0xFFF4F4F5),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(color: hairline),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
                                   LocalizationService.currentLocale.value.languageCode == 'id' ? 'ID' : 'EN',
-                                  style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                                  style: TextStyle(color: secondaryText, fontSize: 12, fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
@@ -392,10 +395,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         IconButton(
                           icon: Icon(
                             isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                            color: Colors.white,
+                            color: secondaryText,
                             size: 20,
                           ),
-                          tooltip: 'Ganti Tema',
+                          tooltip: LocalizationService.txt('Ganti Tema', 'Switch Theme'),
                           onPressed: () {
                             final newMode = isDark ? ThemeMode.light : ThemeMode.dark;
                             AppSettingsService.setThemeMode(newMode);
@@ -414,18 +417,17 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           AppSettingsService.buildLogoWidget(
-                            width: 80,
-                            height: 80,
+                            width: 64,
+                            height: 64,
                             fit: BoxFit.contain,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           const SizedBox(height: 16),
                           ValueListenableBuilder<String>(
                             valueListenable: AppSettingsService.appNameNotifier,
                             builder: (context, appName, _) => Text(
                               appName,
-                              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold,
-                                  color: Colors.white, letterSpacing: 0.5),
+                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600, color: primaryText),
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -434,7 +436,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                             valueListenable: AppSettingsService.appSubtitleNotifier,
                             builder: (context, sub, _) => Text(
                               sub,
-                              style: TextStyle(fontSize: 13, color: Colors.white.withAlpha(200)),
+                              style: TextStyle(fontSize: 13, color: secondaryText),
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -450,16 +452,9 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                       opacity: _fade,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF141D2E) : Colors.white,
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-                          border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withAlpha(isDark ? 90 : 30),
-                              blurRadius: 20,
-                              offset: const Offset(0, -4),
-                            ),
-                          ],
+                          color: cardBg,
+                          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                          border: Border(top: BorderSide(color: hairline, width: 1)),
                         ),
                         padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
                         child: Column(

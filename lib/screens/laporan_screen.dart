@@ -37,11 +37,7 @@ class _LaporanScreenState extends State<LaporanScreen> {
   bool get _isKepsek => !_isReadOnly && AuthService.isKepalaSekolah(widget.username);
 
   bool get _isPembina =>
-      !_isReadOnly && (_isAdmin || _isKepsek ||
-      widget.username == 'PEMBINA' ||
-      widget.username == 'KESISWAAN' ||
-      AuthService.getRole(widget.username) == 'PEMBINA' ||
-      AuthService.getRole(widget.username) == 'KESISWAAN');
+      !_isReadOnly && (_isAdmin || _isKepsek || AuthService.isSuperStaff(widget.username));
 
   @override
   void initState() {

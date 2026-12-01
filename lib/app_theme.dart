@@ -23,19 +23,19 @@ ThemeData buildAppTheme({
       ? Colors.white
       : const Color(0xFF0F172A);
 
-  // Neutral Slate palette (R-29: neutral base + 1 brand accent)
-  final darkBg = const Color(0xFF0B0F17);
-  final darkSurface = const Color(0xFF131A26);
-  final darkElevated = const Color(0xFF1B2433);
-  final darkInput = const Color(0xFF0F1521);
-  final darkBorder = const Color(0xFF263348);
-  final darkTextPrimary = const Color(0xFFF8FAFC);
-  final darkTextSecondary = const Color(0xFF94A3B8);
+  // Neutral Graphite palette (unslop: quiet surfaces, hairline borders, 1 brand accent)
+  const darkBg = Color(0xFF141415);
+  const darkSurface = Color(0xFF19191B);
+  const darkElevated = Color(0xFF232325);
+  const darkInput = Color(0xFF141415);
+  final darkBorder = const Color(0xFFEDEDED).withAlpha(20); // 8% hairline
+  const darkTextPrimary = Color(0xFFEDEDED);
+  const darkTextSecondary = Color(0xFFA1A1A6);
 
-  final lightBg = const Color(0xFFF8FAFC);
-  final lightSurface = Colors.white;
-  final lightBorder = const Color(0xFFE2E8F0);
-  final lightTextSecondary = const Color(0xFF64748B); // 4.76:1 on white (WCAG AA)
+  const lightBg = Color(0xFFFAFAFA);
+  const lightSurface = Color(0xFFFFFFFF);
+  final lightBorder = const Color(0xFF171717).withAlpha(20); // 8% hairline
+  const lightTextSecondary = Color(0xFF525252);
 
   if (isDark) {
     return ThemeData(
@@ -58,10 +58,10 @@ ThemeData buildAppTheme({
         surfaceContainerLow: darkInput,
         surfaceContainer: darkSurface,
         surfaceContainerHigh: darkElevated,
-        surfaceContainerHighest: const Color(0xFF222E40),
+        surfaceContainerHighest: const Color(0xFF2B2B2E),
         outline: darkBorder,
-        outlineVariant: const Color(0xFF1A2436),
-        error: const Color(0xFFEF4444),
+        outlineVariant: const Color(0xFFEDEDED).withAlpha(14),
+        error: const Color(0xFFE5484D),
         onError: Colors.white,
       ),
       scaffoldBackgroundColor: darkBg,
@@ -72,118 +72,117 @@ ThemeData buildAppTheme({
         centerTitle: false,
         surfaceTintColor: Colors.transparent,
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        titleTextStyle: TextStyle(
+        titleTextStyle: const TextStyle(
           fontFamily: 'Roboto',
-          fontSize: 17,
+          fontSize: 16,
           fontWeight: FontWeight.w600,
           color: darkTextPrimary,
-          letterSpacing: 0.3,
         ),
       ),
       cardTheme: CardThemeData(
         color: darkSurface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(color: darkBorder, width: 1),
         ),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: darkSurface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: darkBorder, width: 1),
         ),
       ),
-      bottomSheetTheme: BottomSheetThemeData(
+      bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: darkSurface,
         modalBackgroundColor: darkSurface,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: accent,
           foregroundColor: onAccent,
-          disabledBackgroundColor: const Color(0xFF1E293B),
-          disabledForegroundColor: const Color(0xFF94A3B8),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          disabledBackgroundColor: darkElevated,
+          disabledForegroundColor: darkTextSecondary,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           elevation: 0,
           minimumSize: const Size(44, 44),
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 18),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: darkInput,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: darkBorder, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: darkBorder, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: accent, width: 1.8),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: accent, width: 1.5),
         ),
-        labelStyle: TextStyle(color: darkTextSecondary, fontSize: 14),
-        hintStyle: const TextStyle(color: Color(0xFF64748B), fontSize: 14, fontWeight: FontWeight.normal),
+        labelStyle: const TextStyle(color: darkTextSecondary, fontSize: 14),
+        hintStyle: const TextStyle(color: Color(0xFF85858B), fontSize: 14, fontWeight: FontWeight.normal),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: accent,
-        foregroundColor: Colors.white,
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        foregroundColor: onAccent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: darkBg,
-        indicatorColor: accent.withAlpha(45),
+        indicatorColor: darkElevated,
         surfaceTintColor: Colors.transparent,
         iconTheme: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return IconThemeData(color: accent, size: 22);
-          return const IconThemeData(color: Color(0xFF64748B), size: 22);
+          if (states.contains(WidgetState.selected)) return IconThemeData(color: accent, size: 20);
+          return const IconThemeData(color: Color(0xFF85858B), size: 20);
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: accent, letterSpacing: 0.2);
+            return TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: darkTextPrimary);
           }
-          return const TextStyle(fontSize: 11, fontWeight: FontWeight.w400, color: Color(0xFF64748B), letterSpacing: 0.2);
+          return const TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Color(0xFF85858B));
         }),
         height: 64,
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: accent,
-        unselectedLabelColor: const Color(0xFF64748B),
+        labelColor: darkTextPrimary,
+        unselectedLabelColor: const Color(0xFF85858B),
         indicatorColor: accent,
-        labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
         unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
         indicatorSize: TabBarIndicatorSize.tab,
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: darkSurface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(color: darkBorder, width: 1),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: darkSurface,
-        contentTextStyle: TextStyle(color: darkTextPrimary, fontSize: 13),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        backgroundColor: darkElevated,
+        contentTextStyle: const TextStyle(color: darkTextPrimary, fontSize: 13),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         behavior: SnackBarBehavior.floating,
       ),
       dividerTheme: DividerThemeData(color: darkBorder, thickness: 1, space: 1),
       chipTheme: ChipThemeData(
         backgroundColor: darkElevated,
-        labelStyle: TextStyle(color: darkTextPrimary, fontSize: 12, fontWeight: FontWeight.w500),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        labelStyle: const TextStyle(color: darkTextPrimary, fontSize: 12, fontWeight: FontWeight.w500),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         side: BorderSide(color: darkBorder, width: 1),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       ),
     );
   }
@@ -199,35 +198,35 @@ ThemeData buildAppTheme({
       onPrimary: onAccent,
       secondary: accent,
       onSecondary: onAccent,
-      primaryContainer: accent.withAlpha(35),
-      onPrimaryContainer: const Color(0xFF0F172A),
-      secondaryContainer: const Color(0xFFF1F5F9),
-      onSecondaryContainer: const Color(0xFF0F172A),
+      primaryContainer: accent.withAlpha(24),
+      onPrimaryContainer: const Color(0xFF171717),
+      secondaryContainer: const Color(0xFFF4F4F5),
+      onSecondaryContainer: const Color(0xFF171717),
       surface: lightSurface,
-      onSurface: const Color(0xFF0F172A),
-      error: const Color(0xFFD62828),
+      onSurface: const Color(0xFF171717),
+      error: const Color(0xFFDC2626),
       onError: Colors.white,
     ),
     scaffoldBackgroundColor: lightBg,
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: lightSurface,
-      foregroundColor: const Color(0xFF0F172A),
+      foregroundColor: Color(0xFF171717),
       elevation: 0,
       centerTitle: false,
       surfaceTintColor: Colors.transparent,
       systemOverlayStyle: SystemUiOverlayStyle.dark,
-      titleTextStyle: const TextStyle(
+      titleTextStyle: TextStyle(
         fontFamily: 'Roboto',
-        fontSize: 17,
+        fontSize: 16,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF0F172A),
+        color: Color(0xFF171717),
       ),
     ),
     cardTheme: CardThemeData(
       color: lightSurface,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: lightBorder),
       ),
     ),
@@ -235,25 +234,26 @@ ThemeData buildAppTheme({
       backgroundColor: lightSurface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: lightBorder),
       ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: Colors.white,
       modalBackgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: accent,
         foregroundColor: onAccent,
-        disabledBackgroundColor: const Color(0xFFE2E8F0),
+        disabledBackgroundColor: const Color(0xFFF4F4F5),
         disabledForegroundColor: lightTextSecondary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         elevation: 0,
         minimumSize: const Size(44, 44),
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 18),
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
         textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
       ),
     ),
@@ -262,57 +262,57 @@ ThemeData buildAppTheme({
       fillColor: lightSurface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: lightBorder),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: lightBorder),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: accent, width: 1.5),
       ),
-      labelStyle: const TextStyle(color: Color(0xFF334155), fontSize: 14),
-      hintStyle: TextStyle(color: lightTextSecondary, fontSize: 14, fontWeight: FontWeight.normal),
+      labelStyle: const TextStyle(color: Color(0xFF525252), fontSize: 14),
+      hintStyle: const TextStyle(color: Color(0xFF737373), fontSize: 14, fontWeight: FontWeight.normal),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: accent,
       foregroundColor: onAccent,
-      elevation: 2,
-      shape: const CircleBorder(),
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: lightSurface,
-      indicatorColor: accent.withAlpha(35),
+      indicatorColor: const Color(0xFFF4F4F5),
       surfaceTintColor: Colors.transparent,
       iconTheme: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return IconThemeData(color: accent, size: 22);
-        return const IconThemeData(color: Color(0xFF94A3B8), size: 22);
+        if (states.contains(WidgetState.selected)) return IconThemeData(color: accent, size: 20);
+        return const IconThemeData(color: Color(0xFF737373), size: 20);
       }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: accent, letterSpacing: 0.2);
+          return const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF171717));
         }
-        return const TextStyle(fontSize: 11, fontWeight: FontWeight.w400, color: Color(0xFF94A3B8), letterSpacing: 0.2);
+        return const TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Color(0xFF737373));
       }),
       height: 64,
     ),
     tabBarTheme: TabBarThemeData(
-      labelColor: accent,
-      unselectedLabelColor: const Color(0xFF475569),
+      labelColor: const Color(0xFF171717),
+      unselectedLabelColor: const Color(0xFF737373),
       indicatorColor: accent,
-      labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+      labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
       unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
       indicatorSize: TabBarIndicatorSize.tab,
     ),
     dividerTheme: DividerThemeData(color: lightBorder, thickness: 1, space: 1),
     chipTheme: ChipThemeData(
-      backgroundColor: const Color(0xFFF1F5F9),
-      labelStyle: TextStyle(color: accent, fontSize: 12, fontWeight: FontWeight.w500),
+      backgroundColor: const Color(0xFFF4F4F5),
+      labelStyle: const TextStyle(color: Color(0xFF171717), fontSize: 12, fontWeight: FontWeight.w500),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-      side: BorderSide.none,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      side: BorderSide(color: lightBorder),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     ),
   );
 }
