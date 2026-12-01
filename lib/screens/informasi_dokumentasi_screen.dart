@@ -6,7 +6,9 @@ import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
 import '../services/notification_service.dart';
+import '../services/app_settings_service.dart';
 import '../services/localization_service.dart';
+import '../widgets/dynamic_form_field_builder.dart';
 
 class InformasiDokumentasiScreen extends StatefulWidget {
   final String username;
@@ -363,76 +365,75 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
   }
 
   void _showPengumumanDialog({PengumumanOsis? existing}) {
-    final judulCtrl = TextEditingController(text: existing?.judul ?? '');
-    final isiCtrl = TextEditingController(text: existing?.isi ?? '');
-    String kategori = existing?.kategori ?? 'Umum';
+    final configuredFields = List<AppCustomInputField>.from(
+      AppSettingsService.customFieldsNotifier.value['pengumuman'] ?? const [],
+    );
+
+    final controllers = <String, TextEditingController>{
+      'png_judul': TextEditingController(text: existing?.judul ?? ''),
+      'png_isi': TextEditingController(text: existing?.isi ?? ''),
+    };
+    final dynamicValues = <String, dynamic>{
+      'png_kategori': existing?.kategori ?? 'Umum',
+      'png_tgl': existing?.tanggal ?? DateTime.now(),
+    };
+
+    for (final field in configuredFields) {
+      controllers.putIfAbsent(field.id, () => TextEditingController());
+      if (field.type == InputFieldType.dropdown && field.options.isNotEmpty) {
+        if (!dynamicValues.containsKey(field.id) || !field.options.contains(dynamicValues[field.id])) {
+          dynamicValues[field.id] = field.options.first;
+        }
+      }
+    }
+
     String target = existing?.targetBidang ?? 'Semua';
     bool isPinned = existing?.isPinned ?? false;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    bool isSaving = false;
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDlg) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text(existing == null ? 'Buat Pengumuman Baru' : 'Edit Pengumuman', style: const TextStyle(fontWeight: FontWeight.bold)),
+          title: Text(existing == null ? 'Buat Pengumuman Baru' : 'Edit Pengumuman', style: const TextStyle(fontWeight: FontWeight.w600)),
           content: SizedBox(
             width: 500,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  TextField(controller: judulCtrl, decoration: const InputDecoration(labelText: 'Judul Pengumuman *')),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: kategori,
-                          decoration: const InputDecoration(labelText: 'Kategori'),
-                          items: const [
-                            DropdownMenuItem(value: 'Ketua OSIS', child: Text('Ketua OSIS')),
-                            DropdownMenuItem(value: 'Pembina OSIS', child: Text('Pembina OSIS')),
-                            DropdownMenuItem(value: 'Rapat', child: Text('Informasi Rapat')),
-                            DropdownMenuItem(value: 'Kegiatan', child: Text('Informasi Kegiatan')),
-                            DropdownMenuItem(value: 'Tugas Bidang', child: Text('Tugas Setiap Bidang')),
-                            DropdownMenuItem(value: 'Umum', child: Text('Pengumuman Umum')),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => kategori = v);
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: target,
-                          decoration: const InputDecoration(labelText: 'Target Sasaran'),
-                          items: const [
-                            DropdownMenuItem(value: 'Semua', child: Text('Semua Pengurus')),
-                            DropdownMenuItem(value: 'BPH', child: Text('BPH (Inti)')),
-                            DropdownMenuItem(value: 'SEKBID1', child: Text('Sekbid 1')),
-                            DropdownMenuItem(value: 'SEKBID2', child: Text('Sekbid 2')),
-                            DropdownMenuItem(value: 'SEKBID3', child: Text('Sekbid 3')),
-                            DropdownMenuItem(value: 'SEKBID4', child: Text('Sekbid 4')),
-                            DropdownMenuItem(value: 'SEKBID5', child: Text('Sekbid 5')),
-                            DropdownMenuItem(value: 'SEKBID6', child: Text('Sekbid 6')),
-                            DropdownMenuItem(value: 'SEKBID7', child: Text('Sekbid 7')),
-                            DropdownMenuItem(value: 'SEKBID8', child: Text('Sekbid 8')),
-                            DropdownMenuItem(value: 'SEKBID9', child: Text('Sekbid 9')),
-                            DropdownMenuItem(value: 'SEKBID10', child: Text('Sekbid 10')),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => target = v);
-                          },
-                        ),
-                      ),
-                    ],
+                  ...configuredFields.map(
+                    (field) => DynamicFormFieldBuilder.buildField(
+                      context: context,
+                      field: field,
+                      isDark: isDark,
+                      controllers: controllers,
+                      dynamicValues: dynamicValues,
+                      setModalState: setDlg,
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: isiCtrl,
-                    maxLines: 4,
-                    decoration: const InputDecoration(labelText: 'Isi Pesan Pengumuman *'),
+                  DropdownButtonFormField<String>(
+                    initialValue: target,
+                    decoration: const InputDecoration(labelText: 'Target Sasaran'),
+                    items: const [
+                      DropdownMenuItem(value: 'Semua', child: Text('Semua Pengurus')),
+                      DropdownMenuItem(value: 'BPH', child: Text('BPH (Inti)')),
+                      DropdownMenuItem(value: 'SEKBID1', child: Text('Sekbid 1')),
+                      DropdownMenuItem(value: 'SEKBID2', child: Text('Sekbid 2')),
+                      DropdownMenuItem(value: 'SEKBID3', child: Text('Sekbid 3')),
+                      DropdownMenuItem(value: 'SEKBID4', child: Text('Sekbid 4')),
+                      DropdownMenuItem(value: 'SEKBID5', child: Text('Sekbid 5')),
+                      DropdownMenuItem(value: 'SEKBID6', child: Text('Sekbid 6')),
+                      DropdownMenuItem(value: 'SEKBID7', child: Text('Sekbid 7')),
+                      DropdownMenuItem(value: 'SEKBID8', child: Text('Sekbid 8')),
+                      DropdownMenuItem(value: 'SEKBID9', child: Text('Sekbid 9')),
+                      DropdownMenuItem(value: 'SEKBID10', child: Text('Sekbid 10')),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) setDlg(() => target = v);
+                    },
                   ),
                   const SizedBox(height: 8),
                   CheckboxListTile(
@@ -447,40 +448,58 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+            TextButton(onPressed: isSaving ? null : () => Navigator.pop(ctx), child: const Text('Batal')),
             ElevatedButton(
-              onPressed: () async {
-                final judul = judulCtrl.text.trim();
-                final isi = isiCtrl.text.trim();
-                if (judul.isEmpty || isi.isEmpty) return;
+              onPressed: isSaving
+                  ? null
+                  : () async {
+                      String readField(String id, [String fallback = '']) {
+                        final dyn = dynamicValues[id]?.toString().trim() ?? '';
+                        final txt = controllers[id]?.text.trim() ?? '';
+                        return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                      }
 
-                final currentName = await AuthService.getCurrentDisplayName();
-                final currentRole = AuthService.getRole(widget.username);
+                      for (final field in configuredFields) {
+                        if (field.isRequired && field.type != InputFieldType.date && readField(field.id).isEmpty) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                            SnackBar(content: Text('${field.label} wajib diisi'), backgroundColor: Colors.orange),
+                          );
+                          return;
+                        }
+                      }
 
-                final item = PengumumanOsis(
-                  id: existing?.id ?? 'pgm-${DateTime.now().millisecondsSinceEpoch}',
-                  judul: judul,
-                  isi: isi,
-                  pengirim: currentName.isNotEmpty ? currentName : AuthService.getDisplayName(widget.username),
-                  rolePengirim: currentRole,
-                  kategori: kategori,
-                  targetBidang: target,
-                  tanggal: DateTime.now(),
-                  isPinned: isPinned,
-                );
+                      final judul = readField('png_judul');
+                      final isi = readField('png_isi');
+                      if (judul.isEmpty || isi.isEmpty) return;
 
-                await DataService.savePengumuman(item);
+                      setDlg(() => isSaving = true);
+                      final currentName = await AuthService.getCurrentDisplayName();
+                      final currentRole = AuthService.getRole(widget.username);
+                      final tgl = dynamicValues['png_tgl'] is DateTime ? dynamicValues['png_tgl'] as DateTime : DateTime.now();
 
-                // Kirim notifikasi sistem otomatis
-                await NotificationService.notifyUpdate(
-                  title: '📢 $judul',
-                  message: isi.length > 80 ? '${isi.substring(0, 80)}...' : isi,
-                  category: 'system',
-                  actor: widget.username,
-                );
+                      final item = PengumumanOsis(
+                        id: existing?.id ?? 'pgm-${DateTime.now().millisecondsSinceEpoch}',
+                        judul: judul,
+                        isi: isi,
+                        pengirim: currentName.isNotEmpty ? currentName : AuthService.getDisplayName(widget.username),
+                        rolePengirim: currentRole,
+                        kategori: readField('png_kategori', 'Umum'),
+                        targetBidang: target,
+                        tanggal: tgl,
+                        isPinned: isPinned,
+                      );
 
-                if (ctx.mounted) Navigator.pop(ctx);
-              },
+                      await DataService.savePengumuman(item);
+
+                      await NotificationService.notifyUpdate(
+                        title: judul,
+                        message: isi.length > 80 ? '${isi.substring(0, 80)}...' : isi,
+                        category: 'system',
+                        actor: widget.username,
+                      );
+
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
               child: const Text('Kirim Pengumuman'),
             ),
           ],
@@ -733,78 +752,112 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
   }
 
   void _showDokumentasiDialog({DokumentasiKegiatan? existing}) {
-    final judulCtrl = TextEditingController(text: existing?.judul ?? '');
-    final deskCtrl = TextEditingController(text: existing?.deskripsi ?? '');
+    final configuredFields = List<AppCustomInputField>.from(
+      AppSettingsService.customFieldsNotifier.value['dokumentasi'] ?? const [],
+    );
+
+    final controllers = <String, TextEditingController>{
+      'dok_judul': TextEditingController(text: existing?.judul ?? ''),
+      'dok_desk': TextEditingController(text: existing?.deskripsi ?? ''),
+      'dok_lokasi': TextEditingController(text: ''),
+    };
+    final dynamicValues = <String, dynamic>{
+      'dok_kategori': existing?.kategori ?? 'Kegiatan',
+      'dok_tgl': existing?.tanggal ?? DateTime.now(),
+    };
+
+    for (final field in configuredFields) {
+      controllers.putIfAbsent(field.id, () => TextEditingController());
+      if (field.type == InputFieldType.dropdown && field.options.isNotEmpty) {
+        if (!dynamicValues.containsKey(field.id) || !field.options.contains(dynamicValues[field.id])) {
+          dynamicValues[field.id] = field.options.first;
+        }
+      }
+    }
+
     final fotoCtrl = TextEditingController(text: existing?.fotoUrls.join(', ') ?? '');
     final videoCtrl = TextEditingController(text: existing?.videoUrl ?? '');
     final pjCtrl = TextEditingController(text: existing?.penanggungJawab ?? '');
-    String kategori = existing?.kategori ?? 'Kegiatan Sekolah';
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    bool isSaving = false;
 
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(existing == null ? 'Tambah Dokumentasi Kegiatan' : 'Edit Dokumentasi', style: const TextStyle(fontWeight: FontWeight.bold)),
-        content: SizedBox(
-          width: 500,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(controller: judulCtrl, decoration: const InputDecoration(labelText: 'Nama / Judul Kegiatan *')),
-                const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
-                  initialValue: kategori,
-                  decoration: const InputDecoration(labelText: 'Kategori Kegiatan'),
-                  items: const [
-                    DropdownMenuItem(value: 'Rapat', child: Text('Dokumentasi Rapat')),
-                    DropdownMenuItem(value: 'Perlombaan', child: Text('Dokumentasi Perlombaan')),
-                    DropdownMenuItem(value: 'Kegiatan Sosial', child: Text('Dokumentasi Kegiatan Sosial')),
-                    DropdownMenuItem(value: 'Kegiatan Sekolah', child: Text('Dokumentasi Kegiatan Sekolah')),
-                    DropdownMenuItem(value: 'Lainnya', child: Text('Lainnya')),
-                  ],
-                  onChanged: (v) {
-                    if (v != null) kategori = v;
-                  },
-                ),
-                const SizedBox(height: 8),
-                TextField(controller: fotoCtrl, decoration: const InputDecoration(labelText: 'Link URL Foto (bisa pisahkan dengan koma)')),
-                const SizedBox(height: 8),
-                TextField(controller: videoCtrl, decoration: const InputDecoration(labelText: 'Link Video Kegiatan (YouTube / Google Drive)')),
-                const SizedBox(height: 8),
-                TextField(controller: pjCtrl, decoration: const InputDecoration(labelText: 'Penanggung Jawab / Sekbid')),
-                const SizedBox(height: 8),
-                TextField(controller: deskCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Deskripsi / Uraian Dokumentasi')),
-              ],
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setDlg) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Text(existing == null ? 'Tambah Dokumentasi Kegiatan' : 'Edit Dokumentasi', style: const TextStyle(fontWeight: FontWeight.w600)),
+          content: SizedBox(
+            width: 500,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ...configuredFields.map(
+                    (field) => DynamicFormFieldBuilder.buildField(
+                      context: context,
+                      field: field,
+                      isDark: isDark,
+                      controllers: controllers,
+                      dynamicValues: dynamicValues,
+                      setModalState: setDlg,
+                    ),
+                  ),
+                  TextField(controller: fotoCtrl, decoration: const InputDecoration(labelText: 'Link URL Foto (bisa pisahkan dengan koma)')),
+                  const SizedBox(height: 8),
+                  TextField(controller: videoCtrl, decoration: const InputDecoration(labelText: 'Link Video Kegiatan (YouTube / Google Drive)')),
+                  const SizedBox(height: 8),
+                  TextField(controller: pjCtrl, decoration: const InputDecoration(labelText: 'Penanggung Jawab / Sekbid')),
+                ],
+              ),
             ),
           ),
+          actions: [
+            TextButton(onPressed: isSaving ? null : () => Navigator.pop(ctx), child: const Text('Batal')),
+            ElevatedButton(
+              onPressed: isSaving
+                  ? null
+                  : () async {
+                      String readField(String id, [String fallback = '']) {
+                        final dyn = dynamicValues[id]?.toString().trim() ?? '';
+                        final txt = controllers[id]?.text.trim() ?? '';
+                        return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                      }
+
+                      for (final field in configuredFields) {
+                        if (field.isRequired && field.type != InputFieldType.date && field.type != InputFieldType.file && readField(field.id).isEmpty) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                            SnackBar(content: Text('${field.label} wajib diisi'), backgroundColor: Colors.orange),
+                          );
+                          return;
+                        }
+                      }
+
+                      final judul = readField('dok_judul');
+                      if (judul.isEmpty) return;
+
+                      setDlg(() => isSaving = true);
+                      final rawFotos = fotoCtrl.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+                      final tgl = dynamicValues['dok_tgl'] is DateTime ? dynamicValues['dok_tgl'] as DateTime : DateTime.now();
+
+                      final item = DokumentasiKegiatan(
+                        id: existing?.id ?? 'dok-${DateTime.now().millisecondsSinceEpoch}',
+                        judul: judul,
+                        kategori: readField('dok_kategori', 'Kegiatan'),
+                        tanggal: tgl,
+                        deskripsi: readField('dok_desk'),
+                        fotoUrls: rawFotos,
+                        videoUrl: videoCtrl.text.trim(),
+                        penanggungJawab: pjCtrl.text.trim(),
+                      );
+
+                      await DataService.saveDokumentasi(item);
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
+              child: const Text('Simpan'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
-          ElevatedButton(
-            onPressed: () async {
-              final judul = judulCtrl.text.trim();
-              if (judul.isEmpty) return;
-
-              final rawFotos = fotoCtrl.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
-
-              final item = DokumentasiKegiatan(
-                id: existing?.id ?? 'dok-${DateTime.now().millisecondsSinceEpoch}',
-                judul: judul,
-                kategori: kategori,
-                tanggal: DateTime.now(),
-                deskripsi: deskCtrl.text.trim(),
-                fotoUrls: rawFotos,
-                videoUrl: videoCtrl.text.trim(),
-                penanggungJawab: pjCtrl.text.trim(),
-              );
-
-              await DataService.saveDokumentasi(item);
-              if (ctx.mounted) Navigator.pop(ctx);
-            },
-            child: const Text('Simpan'),
-          ),
-        ],
       ),
     );
   }

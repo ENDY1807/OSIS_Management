@@ -4,7 +4,9 @@ import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
 import '../services/pdf_service.dart';
+import '../services/app_settings_service.dart';
 import '../services/localization_service.dart';
+import '../widgets/dynamic_form_field_builder.dart';
 import 'arsip_screen.dart';
 
 class AdministrasiScreen extends StatefulWidget {
@@ -474,102 +476,101 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
   }
 
   void _showInventarisDialog({InventarisOsis? existing}) {
-    final namaCtrl = TextEditingController(text: existing?.namaBarang ?? '');
-    final kodeCtrl = TextEditingController(text: existing?.kodeBarang ?? '');
-    final jmlCtrl = TextEditingController(text: '${existing?.jumlah ?? 1}');
-    final lokasiCtrl = TextEditingController(text: existing?.lokasiSimpan ?? 'Ruang OSIS');
-    final ketCtrl = TextEditingController(text: existing?.keterangan ?? '');
-    String kategori = existing?.kategori ?? 'Perlengkapan Acara';
-    String kondisi = existing?.kondisi ?? 'Baik';
+    final configuredFields = List<AppCustomInputField>.from(
+      AppSettingsService.customFieldsNotifier.value['inventaris'] ?? const [],
+    );
+
+    final controllers = <String, TextEditingController>{
+      'inv_nama': TextEditingController(text: existing?.namaBarang ?? ''),
+      'inv_kode': TextEditingController(text: existing?.kodeBarang ?? ''),
+      'inv_jumlah': TextEditingController(text: '${existing?.jumlah ?? 1}'),
+      'inv_lokasi': TextEditingController(text: existing?.lokasiSimpan ?? 'Ruang OSIS'),
+      'inv_ket': TextEditingController(text: existing?.keterangan ?? ''),
+    };
+    final dynamicValues = <String, dynamic>{
+      'inv_kategori': existing?.kategori ?? 'Peralatan Acara',
+      'inv_kondisi': existing?.kondisi ?? 'Baik',
+    };
+
+    for (final field in configuredFields) {
+      controllers.putIfAbsent(field.id, () => TextEditingController());
+      if (field.type == InputFieldType.dropdown && field.options.isNotEmpty) {
+        if (!dynamicValues.containsKey(field.id) || !field.options.contains(dynamicValues[field.id])) {
+          dynamicValues[field.id] = field.options.first;
+        }
+      }
+    }
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    bool isSaving = false;
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDlg) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text(existing == null ? 'Catat Barang Baru' : 'Edit Inventaris', style: const TextStyle(fontWeight: FontWeight.bold)),
+          title: Text(existing == null ? 'Catat Barang Baru' : 'Edit Inventaris', style: const TextStyle(fontWeight: FontWeight.w600)),
           content: SizedBox(
             width: 480,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(controller: namaCtrl, decoration: const InputDecoration(labelText: 'Nama Barang *')),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(child: TextField(controller: kodeCtrl, decoration: const InputDecoration(labelText: 'Kode Barang (e.g. INV-ELK-001)'))),
-                      const SizedBox(width: 8),
-                      Expanded(child: TextField(controller: jmlCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Jumlah Unit'))),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: kategori,
-                          decoration: const InputDecoration(labelText: 'Kategori'),
-                          items: const [
-                            DropdownMenuItem(value: 'Elektronik', child: Text('Elektronik')),
-                            DropdownMenuItem(value: 'ATK & Kantor', child: Text('ATK & Kantor')),
-                            DropdownMenuItem(value: 'Perlengkapan Acara', child: Text('Perlengkapan Acara')),
-                            DropdownMenuItem(value: 'Olahraga & Seni', child: Text('Olahraga & Seni')),
-                            DropdownMenuItem(value: 'Lainnya', child: Text('Lainnya')),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => kategori = v);
-                          },
-                        ),
+                children: configuredFields
+                    .map(
+                      (field) => DynamicFormFieldBuilder.buildField(
+                        context: context,
+                        field: field,
+                        isDark: isDark,
+                        controllers: controllers,
+                        dynamicValues: dynamicValues,
+                        setModalState: setDlg,
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: kondisi,
-                          decoration: const InputDecoration(labelText: 'Kondisi'),
-                          items: const [
-                            DropdownMenuItem(value: 'Baik', child: Text('Baik')),
-                            DropdownMenuItem(value: 'Rusak Ringan', child: Text('Rusak Ringan')),
-                            DropdownMenuItem(value: 'Rusak Berat', child: Text('Rusak Berat')),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => kondisi = v);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(controller: lokasiCtrl, decoration: const InputDecoration(labelText: 'Lokasi Penyimpanan')),
-                  const SizedBox(height: 8),
-                  TextField(controller: ketCtrl, maxLines: 2, decoration: const InputDecoration(labelText: 'Keterangan Tambahan')),
-                ],
+                    )
+                    .toList(),
               ),
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+            TextButton(onPressed: isSaving ? null : () => Navigator.pop(ctx), child: const Text('Batal')),
             ElevatedButton(
-              onPressed: () async {
-                final nama = namaCtrl.text.trim();
-                if (nama.isEmpty) return;
+              onPressed: isSaving
+                  ? null
+                  : () async {
+                      String readField(String id, [String fallback = '']) {
+                        final dyn = dynamicValues[id]?.toString().trim() ?? '';
+                        final txt = controllers[id]?.text.trim() ?? '';
+                        return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                      }
 
-                final item = InventarisOsis(
-                  id: existing?.id ?? 'inv-${DateTime.now().millisecondsSinceEpoch}',
-                  namaBarang: nama,
-                  kodeBarang: kodeCtrl.text.trim(),
-                  jumlah: int.tryParse(jmlCtrl.text.trim()) ?? 1,
-                  kategori: kategori,
-                  kondisi: kondisi,
-                  lokasiSimpan: lokasiCtrl.text.trim().isNotEmpty ? lokasiCtrl.text.trim() : 'Ruang OSIS',
-                  keterangan: ketCtrl.text.trim(),
-                  statusPeminjaman: existing?.statusPeminjaman ?? 'Tersedia',
-                  peminjam: existing?.peminjam ?? '',
-                );
+                      for (final field in configuredFields) {
+                        if (field.isRequired && readField(field.id).isEmpty) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                            SnackBar(content: Text('${field.label} wajib diisi'), backgroundColor: Colors.orange),
+                          );
+                          return;
+                        }
+                      }
 
-                await DataService.saveInventaris(item);
-                if (ctx.mounted) Navigator.pop(ctx);
-              },
+                      final nama = readField('inv_nama');
+                      if (nama.isEmpty) return;
+
+                      setDlg(() => isSaving = true);
+                      final item = InventarisOsis(
+                        id: existing?.id ?? 'inv-${DateTime.now().millisecondsSinceEpoch}',
+                        namaBarang: nama,
+                        kodeBarang: readField('inv_kode'),
+                        jumlah: int.tryParse(readField('inv_jumlah', '1')) ?? 1,
+                        kategori: readField('inv_kategori', 'Lainnya'),
+                        kondisi: readField('inv_kondisi', 'Baik'),
+                        lokasiSimpan: readField('inv_lokasi', 'Ruang OSIS'),
+                        keterangan: readField('inv_ket'),
+                        statusPeminjaman: existing?.statusPeminjaman ?? 'Tersedia',
+                        peminjam: existing?.peminjam ?? '',
+                      );
+
+                      await DataService.saveInventaris(item);
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
               child: const Text('Simpan'),
             ),
           ],

@@ -11,6 +11,7 @@ import '../services/auth_service.dart';
 import '../services/pdf_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/localization_service.dart';
+import '../widgets/dynamic_form_field_builder.dart';
 
 class ProfilOsisScreen extends StatefulWidget {
   final String username;
@@ -2270,105 +2271,134 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
   }
 
   void _showAnggotaDialog({AnggotaOsis? existing}) {
-    final namaCtrl = TextEditingController(text: existing?.nama ?? '');
-    final jabatanCtrl = TextEditingController(text: existing?.jabatan ?? 'Anggota OSIS');
-    final bidangCtrl = TextEditingController(text: existing?.bidang ?? 'BPH');
-    final kelasCtrl = TextEditingController(text: existing?.kelas ?? '');
-    final jurusanCtrl = TextEditingController(text: existing?.jurusan ?? '');
-    final nisCtrl = TextEditingController(text: existing?.nis ?? '');
-    final nisnCtrl = TextEditingController(text: existing?.nisn ?? '');
-    final noHpCtrl = TextEditingController(text: existing?.noHp ?? '');
-    final alamatCtrl = TextEditingController(text: existing?.alamat ?? '');
-    String status = existing?.statusKeaktifan ?? 'Aktif';
+    final configuredFields = List<AppCustomInputField>.from(
+      AppSettingsService.customFieldsNotifier.value['pengurus'] ?? const [],
+    );
+
+    final controllers = <String, TextEditingController>{
+      'ang_nama': TextEditingController(text: existing?.nama ?? ''),
+      'ang_jabatan': TextEditingController(text: existing?.jabatan ?? 'Anggota OSIS'),
+      'ang_bidang': TextEditingController(text: existing?.bidang ?? 'BPH'),
+      'ang_kelas': TextEditingController(text: existing?.kelas ?? ''),
+      'ang_jurusan': TextEditingController(text: existing?.jurusan ?? ''),
+      'ang_nis': TextEditingController(text: existing?.nis ?? ''),
+      'ang_nisn': TextEditingController(text: existing?.nisn ?? ''),
+      'ang_hp': TextEditingController(text: existing?.noHp ?? ''),
+      'ang_alamat': TextEditingController(text: existing?.alamat ?? ''),
+      'ang_status': TextEditingController(text: existing?.statusKeaktifan ?? 'Aktif'),
+    };
+
+    final dynamicValues = <String, dynamic>{
+      'ang_bidang': existing?.bidang.isNotEmpty == true ? existing!.bidang : 'BPH',
+      'ang_kelas': existing?.kelas.isNotEmpty == true ? existing!.kelas : 'X',
+      'ang_status': existing?.statusKeaktifan.isNotEmpty == true ? existing!.statusKeaktifan : 'Aktif',
+    };
+
+    for (final field in configuredFields) {
+      controllers.putIfAbsent(field.id, () => TextEditingController());
+      if (field.type == InputFieldType.dropdown &&
+          field.options.isNotEmpty &&
+          !dynamicValues.containsKey(field.id)) {
+        dynamicValues[field.id] = field.options.first;
+      }
+      if (field.type == InputFieldType.dropdown &&
+          field.options.isNotEmpty &&
+          dynamicValues[field.id] != null &&
+          !field.options.contains(dynamicValues[field.id])) {
+        dynamicValues[field.id] = field.options.first;
+      }
+    }
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    bool isSaving = false;
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDlg) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text(existing == null ? 'Tambah Pengurus OSIS' : 'Edit Data Pengurus', style: const TextStyle(fontWeight: FontWeight.bold)),
+          title: Text(
+            existing == null
+                ? LocalizationService.txt('Tambah Pengurus OSIS', 'Add OSIS Member')
+                : LocalizationService.txt('Edit Data Pengurus', 'Edit Member Data'),
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
           content: SizedBox(
             width: 500,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(controller: namaCtrl, decoration: const InputDecoration(labelText: 'Nama Lengkap *')),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(child: TextField(controller: jabatanCtrl, decoration: const InputDecoration(labelText: 'Jabatan OSIS *'))),
-                      const SizedBox(width: 8),
-                      Expanded(child: TextField(controller: bidangCtrl, decoration: const InputDecoration(labelText: 'Bidang / Sekbid'))),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(child: TextField(controller: kelasCtrl, decoration: const InputDecoration(labelText: 'Kelas (e.g. X, XI, XII)'))),
-                      const SizedBox(width: 8),
-                      Expanded(child: TextField(controller: jurusanCtrl, decoration: const InputDecoration(labelText: 'Jurusan (e.g. RPL, TKJ)'))),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(child: TextField(controller: nisCtrl, decoration: const InputDecoration(labelText: 'NIS'))),
-                      const SizedBox(width: 8),
-                      Expanded(child: TextField(controller: nisnCtrl, decoration: const InputDecoration(labelText: 'NISN'))),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(controller: noHpCtrl, decoration: const InputDecoration(labelText: 'Nomor WhatsApp (e.g. 08123456789)')),
-                  const SizedBox(height: 8),
-                  TextField(controller: alamatCtrl, maxLines: 2, decoration: const InputDecoration(labelText: 'Alamat Domisili')),
-                  const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
-                    initialValue: status,
-                    decoration: const InputDecoration(labelText: 'Status Keaktifan'),
-                    items: const [
-                      DropdownMenuItem(value: 'Aktif', child: Text('Aktif')),
-                      DropdownMenuItem(value: 'Non-aktif', child: Text('Non-aktif')),
-                      DropdownMenuItem(value: 'Alumni', child: Text('Alumni')),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setDlg(() => status = v);
-                    },
-                  ),
-                ],
+                children: configuredFields
+                    .map(
+                      (field) => DynamicFormFieldBuilder.buildField(
+                        context: context,
+                        field: field,
+                        isDark: isDark,
+                        controllers: controllers,
+                        dynamicValues: dynamicValues,
+                        setModalState: setDlg,
+                      ),
+                    )
+                    .toList(),
               ),
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+            TextButton(
+              onPressed: isSaving ? null : () => Navigator.pop(ctx),
+              child: Text(LocalizationService.txt('Batal', 'Cancel')),
+            ),
             ElevatedButton(
-              onPressed: () async {
-                final nama = namaCtrl.text.trim();
-                if (nama.isEmpty) return;
+              onPressed: isSaving
+                  ? null
+                  : () async {
+                      String readField(String id, [String fallback = '']) {
+                        final dyn = dynamicValues[id]?.toString().trim() ?? '';
+                        final txt = controllers[id]?.text.trim() ?? '';
+                        return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                      }
 
-                final item = AnggotaOsis(
-                  id: existing?.id ?? 'ang-${DateTime.now().millisecondsSinceEpoch}',
-                  nama: nama,
-                  jabatan: jabatanCtrl.text.trim().isNotEmpty ? jabatanCtrl.text.trim() : 'Anggota OSIS',
-                  bidang: bidangCtrl.text.trim().isNotEmpty ? bidangCtrl.text.trim() : 'BPH',
-                  kelas: kelasCtrl.text.trim(),
-                  jurusan: jurusanCtrl.text.trim(),
-                  nis: nisCtrl.text.trim(),
-                  nisn: nisnCtrl.text.trim(),
-                  noHp: noHpCtrl.text.trim(),
-                  alamat: alamatCtrl.text.trim(),
-                  statusKeaktifan: status,
-                  aktif: status == 'Aktif',
-                );
+                      for (final field in configuredFields) {
+                        if (field.isRequired && readField(field.id).isEmpty) {
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                            SnackBar(
+                              content: Text('${field.label} wajib diisi'),
+                              backgroundColor: Colors.orange,
+                            ),
+                          );
+                          return;
+                        }
+                      }
 
-                if (existing != null) {
-                  await DataService.updateAnggotaOsis(item);
-                } else {
-                  await DataService.addAnggotaOsis(item);
-                }
-                if (ctx.mounted) Navigator.pop(ctx);
-              },
-              child: const Text('Simpan'),
+                      final nama = readField('ang_nama');
+                      if (nama.isEmpty) return;
+
+                      setDlg(() => isSaving = true);
+
+                      final status = readField('ang_status', 'Aktif');
+                      final item = AnggotaOsis(
+                        id: existing?.id ?? 'ang-${DateTime.now().millisecondsSinceEpoch}',
+                        nama: nama,
+                        jabatan: readField('ang_jabatan', 'Anggota OSIS'),
+                        bidang: readField('ang_bidang', 'BPH'),
+                        kelas: readField('ang_kelas'),
+                        jurusan: readField('ang_jurusan'),
+                        nis: readField('ang_nis'),
+                        nisn: readField('ang_nisn'),
+                        noHp: readField('ang_hp'),
+                        alamat: readField('ang_alamat'),
+                        statusKeaktifan: status,
+                        aktif: status == 'Aktif',
+                      );
+
+                      if (existing != null) {
+                        await DataService.updateAnggotaOsis(item);
+                      } else {
+                        await DataService.addAnggotaOsis(item);
+                      }
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
+              child: Text(LocalizationService.txt('Simpan', 'Save')),
             ),
           ],
         ),

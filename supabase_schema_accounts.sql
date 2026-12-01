@@ -250,11 +250,24 @@ CREATE TABLE IF NOT EXISTS public.anggota_osis (
     jabatan TEXT NOT NULL DEFAULT 'Anggota',
     kelas TEXT DEFAULT '',
     nis TEXT DEFAULT '',
+    nisn TEXT DEFAULT '',
+    jurusan TEXT DEFAULT '',
     no_hp TEXT DEFAULT '',
+    alamat TEXT DEFAULT '',
+    foto_url TEXT DEFAULT '',
+    bidang TEXT DEFAULT 'Anggota',
+    status_keaktifan TEXT DEFAULT 'Aktif',
     aktif BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT now(),
     updated_at TIMESTAMPTZ DEFAULT now()
 );
+
+ALTER TABLE public.anggota_osis ADD COLUMN IF NOT EXISTS nisn TEXT DEFAULT '';
+ALTER TABLE public.anggota_osis ADD COLUMN IF NOT EXISTS jurusan TEXT DEFAULT '';
+ALTER TABLE public.anggota_osis ADD COLUMN IF NOT EXISTS alamat TEXT DEFAULT '';
+ALTER TABLE public.anggota_osis ADD COLUMN IF NOT EXISTS foto_url TEXT DEFAULT '';
+ALTER TABLE public.anggota_osis ADD COLUMN IF NOT EXISTS bidang TEXT DEFAULT 'Anggota';
+ALTER TABLE public.anggota_osis ADD COLUMN IF NOT EXISTS status_keaktifan TEXT DEFAULT 'Aktif';
 
 -- I. Tabel 'kas_osis' (Sesi Catatan Kas OSIS & Ceklis Pembayaran Anggota)
 CREATE TABLE IF NOT EXISTS public.kas_osis (

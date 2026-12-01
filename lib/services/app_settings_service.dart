@@ -303,6 +303,7 @@ class AppSettingsService {
       AppCustomInputField(id: 'ang_nis', label: 'Nomor Induk Siswa (NIS)', type: InputFieldType.text, placeholder: 'Masukkan NIS siswa'),
       AppCustomInputField(id: 'ang_nisn', label: 'NISN', type: InputFieldType.text, placeholder: 'Masukkan NISN siswa'),
       AppCustomInputField(id: 'ang_hp', label: 'Nomor WhatsApp', type: InputFieldType.text, placeholder: 'Masukkan nomor WhatsApp'),
+      AppCustomInputField(id: 'ang_alamat', label: 'Alamat Domisili', type: InputFieldType.text, placeholder: 'Masukkan alamat domisili'),
       AppCustomInputField(id: 'ang_status', label: 'Status Keaktifan', type: InputFieldType.dropdown, options: ['Aktif', 'Non-aktif', 'Alumni']),
     ],
   };

@@ -1855,24 +1855,59 @@ class DataService {
     return [];
   }
 
+  static Map<String, dynamic> _anggotaCoreJson(AnggotaOsis a) => {
+    'id': a.id,
+    'nama': a.nama,
+    'jabatan': a.jabatan,
+    'kelas': a.kelas,
+    'nis': a.nis,
+    'no_hp': a.noHp,
+    'aktif': a.aktif,
+  };
+
+  static Future<void> _upsertAnggotaToDb(AnggotaOsis a) async {
+    try {
+      await _db.from('anggota_osis').upsert(a.toJson(), onConflict: 'id');
+    } on PostgrestException catch (pe) {
+      final msg = pe.message.toLowerCase();
+      if (pe.code == 'PGRST204' || pe.code == '42703' || msg.contains('column')) {
+        await _db.from('anggota_osis').upsert(_anggotaCoreJson(a), onConflict: 'id');
+      } else {
+        rethrow;
+      }
+    }
+  }
+
   // 1. Anggota OSIS
   static Future<List<AnggotaOsis>> getAnggotaOsis() async {
     if (!await SyncService.hasPendingForTable('anggota_osis')) {
       try {
-      final rows = await _db
-          .from('anggota_osis')
-          .select()
-          .order('jabatan')
-          .timeout(const Duration(seconds: 4));
-      final list = (rows as List)
-          .map((e) => AnggotaOsis.fromJson(Map<String, dynamic>.from(e as Map)))
-          .toList();
-      await _saveCache(_keyAnggotaOsis, list.map((e) => e.toJson()).toList());
-      SyncService.setOnlineManually();
-      return list;
-    } catch (e) {
-      debugPrint('Error fetching anggota_osis from Supabase, fallback to cache: $e');
-    }
+        final rows = await _db
+            .from('anggota_osis')
+            .select()
+            .order('jabatan')
+            .timeout(const Duration(seconds: 4));
+        final oldCache = await _readCache(_keyAnggotaOsis);
+        final cachedById = {
+          for (final c in oldCache)
+            if (c['id'] != null) c['id'].toString(): c,
+        };
+        final list = (rows as List).map((e) {
+          final map = Map<String, dynamic>.from(e as Map);
+          final cached = cachedById[map['id']?.toString()];
+          if (cached != null) {
+            for (final k in const ['nisn', 'jurusan', 'alamat', 'foto_url', 'bidang', 'status_keaktifan']) {
+              map.putIfAbsent(k, () => cached[k]);
+            }
+          }
+          return AnggotaOsis.fromJson(map);
+        }).toList();
+        await _saveCache(_keyAnggotaOsis, list.map((e) => e.toJson()).toList());
+        SyncService.setOnlineManually();
+        return list;
+      } catch (e) {
+        debugPrint('Error fetching anggota_osis from Supabase, fallback to cache: $e');
+      }
     }
 
     final cache = await _readCache(_keyAnggotaOsis);
@@ -1892,7 +1927,7 @@ class DataService {
         unawaited(SyncService.removeAction('anggota_osis', delId));
       }
       for (final item in list) {
-        await _db.from('anggota_osis').upsert(item.toJson(), onConflict: 'id');
+        await _upsertAnggotaToDb(item);
         unawaited(SyncService.removeAction('anggota_osis', item.id));
       }
       SyncService.setOnlineManually();
@@ -1912,7 +1947,7 @@ class DataService {
     list.add(a);
     await _saveCache(_keyAnggotaOsis, list.map((e) => e.toJson()).toList());
     try {
-      await _db.from('anggota_osis').upsert(a.toJson(), onConflict: 'id');
+      await _upsertAnggotaToDb(a);
       SyncService.setOnlineManually();
       unawaited(SyncService.removeAction('anggota_osis', a.id));
     } catch (e) {
@@ -1936,7 +1971,7 @@ class DataService {
     }
     await _saveCache(_keyAnggotaOsis, list.map((e) => e.toJson()).toList());
     try {
-      await _db.from('anggota_osis').upsert(a.toJson(), onConflict: 'id');
+      await _upsertAnggotaToDb(a);
       SyncService.setOnlineManually();
       unawaited(SyncService.removeAction('anggota_osis', a.id));
     } catch (e) {
