@@ -2051,22 +2051,22 @@ class ArsipScreenState extends State<ArsipScreen> {
                               if (file != null) {
                                 final result = await OpenFilex.open(file.path);
                                 if (result.type != ResultType.done) {
-                                  final url = Uri.parse(a.fileUrl);
-                                  if (await canLaunchUrl(url)) {
+                                  final url = Uri.tryParse(a.fileUrl.trim());
+                                  if (url != null && (url.scheme == 'https' || url.scheme == 'http') && await canLaunchUrl(url)) {
                                     await launchUrl(url,
                                         mode: LaunchMode.externalApplication);
                                   }
                                 }
                               } else {
-                                final url = Uri.parse(a.fileUrl);
-                                if (await canLaunchUrl(url)) {
+                                final url = Uri.tryParse(a.fileUrl.trim());
+                                if (url != null && (url.scheme == 'https' || url.scheme == 'http') && await canLaunchUrl(url)) {
                                   await launchUrl(url,
                                       mode: LaunchMode.externalApplication);
                                 }
                               }
                             } catch (_) {
-                              final url = Uri.parse(a.fileUrl);
-                              if (await canLaunchUrl(url)) {
+                              final url = Uri.tryParse(a.fileUrl.trim());
+                              if (url != null && (url.scheme == 'https' || url.scheme == 'http') && await canLaunchUrl(url)) {
                                 await launchUrl(url,
                                     mode: LaunchMode.externalApplication);
                               }

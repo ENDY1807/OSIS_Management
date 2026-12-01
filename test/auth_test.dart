@@ -1,8 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:osis_jurnal/services/auth_service.dart';
 import 'package:osis_jurnal/services/localization_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
   test('normalizeUsername handles casing and spaces', () {
     expect(AuthService.normalizeUsername('sekbid 10'), 'SEKBID10');
     expect(AuthService.normalizeUsername('pembina'), 'PEMBINA');
@@ -37,5 +43,25 @@ void main() {
   test('LocalizationService translations work', () {
     expect(LocalizationService.tr('app_title'), 'OSIS Management');
     expect(LocalizationService.tr('theme_dark'), 'Dark Mode');
+  });
+
+  test('hashPassword and verifyPassword support salted sha256 and legacy', () {
+    final hashed = AuthService.hashPassword('SecretPass123');
+    expect(hashed.startsWith('sha256\$'), isTrue);
+    expect(AuthService.verifyPassword('SecretPass123', hashed), isTrue);
+    expect(AuthService.verifyPassword('WrongPass', hashed), isFalse);
+    expect(AuthService.verifyPassword('legacy', 'legacy'), isTrue);
+  });
+
+  test('authenticate locks out after repeated failed attempts', () async {
+    for (int i = 0; i < 5; i++) {
+      final ok = await AuthService.authenticate('KETUA', 'salah_$i');
+      expect(ok, isFalse);
+    }
+    final remaining = await AuthService.getLockoutRemainingSeconds('KETUA');
+    expect(remaining, greaterThan(0));
+    // Even with the right password, lockout blocks login until expiry
+    final blocked = await AuthService.authenticate('KETUA', 'OSISBN666');
+    expect(blocked, isFalse);
   });
 }

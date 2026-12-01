@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -39,7 +42,73 @@ class AuthService {
   static const _keyUserName    = 'user_name';
   static const _keyDisplayName = 'user_display_name';
   static const _keyUserRole    = 'user_role';
-  static const _keyAccounts    = 'accounts_v5'; // bump version for clean display_name sync
+  static const _keyAccounts    = 'accounts_v6'; // salted hash cache
+  static const _keyFailedPrefix = 'auth_failed_';
+  static const _keyLockoutPrefix = 'auth_lockout_';
+  static const int _maxFailedAttempts = 5;
+
+  /// Menghasilkan hash SHA-256 dengan salt acak kriptografis (`sha256$<salt>$<hex>`).
+  static String hashPassword(String password, [String? salt]) {
+    final s = salt ?? _generateSalt();
+    final digest = sha256.convert(utf8.encode('$s:$password')).toString();
+    return 'sha256\$$s\$$digest';
+  }
+
+  static String _generateSalt() {
+    final rng = Random.secure();
+    final bytes = List<int>.generate(16, (_) => rng.nextInt(256));
+    return base64UrlEncode(bytes);
+  }
+
+  /// Perbandingan string konstan-waktu untuk mencegah timing attack.
+  static bool _constantTimeEquals(String a, String b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.codeUnitAt(i) ^ b.codeUnitAt(i);
+    }
+    return diff == 0;
+  }
+
+  /// Verifikasi password terhadap format hash `sha256$salt$hex` maupun legacy plaintext.
+  static bool verifyPassword(String input, String stored) {
+    if (stored.startsWith('sha256\$')) {
+      final parts = stored.split('\$');
+      if (parts.length != 3) return false;
+      final expected = hashPassword(input, parts[1]);
+      return _constantTimeEquals(expected, stored);
+    }
+    return _constantTimeEquals(input, stored);
+  }
+
+  /// Sisa waktu kunci (detik) akibat percobaan login gagal berulang.
+  static Future<int> getLockoutRemainingSeconds(String username) async {
+    final uname = normalizeUsername(username);
+    if (uname.isEmpty) return 0;
+    final p = await _sp;
+    final untilMs = p.getInt('$_keyLockoutPrefix$uname') ?? 0;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    if (untilMs <= nowMs) return 0;
+    return ((untilMs - nowMs) / 1000).ceil();
+  }
+
+  static Future<void> _recordFailedAttempt(String uname) async {
+    final p = await _sp;
+    final count = (p.getInt('$_keyFailedPrefix$uname') ?? 0) + 1;
+    await p.setInt('$_keyFailedPrefix$uname', count);
+    if (count >= _maxFailedAttempts) {
+      final multiplier = (count - _maxFailedAttempts) + 1;
+      final lockSeconds = (30 * multiplier).clamp(30, 300);
+      final untilMs = DateTime.now().millisecondsSinceEpoch + lockSeconds * 1000;
+      await p.setInt('$_keyLockoutPrefix$uname', untilMs);
+    }
+  }
+
+  static Future<void> _clearFailedAttempts(String uname) async {
+    final p = await _sp;
+    await p.remove('$_keyFailedPrefix$uname');
+    await p.remove('$_keyLockoutPrefix$uname');
+  }
 
   static SharedPreferences? _prefs;
   static Future<SharedPreferences> get _sp async =>
@@ -197,7 +266,8 @@ class AuthService {
     final prefs = await _sp;
     final list = <String>[];
     for (final acc in (_accountDetails ?? {}).values) {
-      list.add('${acc.username}:::${acc.password}:::${acc.role}:::${acc.displayName}');
+      final safePass = acc.password.startsWith('sha256\$') ? acc.password : hashPassword(acc.password);
+      list.add('${acc.username}:::$safePass:::${acc.role}:::${acc.displayName}');
     }
     await prefs.setStringList(_keyAccounts, list);
   }
@@ -553,12 +623,13 @@ class AuthService {
     return isAdmin(username) || isPembina(username) || isKetua(username) || isWakil(username);
   }
 
-  /// Autentikasi user dengan pengecekan online Supabase + fallback offline cache.
+  /// Autentikasi user dengan rate limiting, verifikasi hash aman, dan fallback offline cache.
   static Future<bool> authenticate(String username, String password) async {
     final uname = normalizeUsername(username);
     final pwd = password.trim();
 
     if (uname.isEmpty || pwd.isEmpty) return false;
+    if (await getLockoutRemainingSeconds(uname) > 0) return false;
 
     // 1. Cek di remote Supabase terlebih dahulu untuk kredensial dan display_name terbaru
     try {
@@ -572,17 +643,20 @@ class AuthService {
 
         if (rows.isNotEmpty) {
           final remotePass = rows.first['password']?.toString() ?? '';
-          if (remotePass == pwd) {
+          if (verifyPassword(pwd, remotePass)) {
             final role = rows.first['role']?.toString() ?? uname;
             final rawDName = rows.first['display_name']?.toString() ?? '';
             final dName = rawDName.trim().isNotEmpty ? rawDName.trim() : (defaultDisplayNames[uname] ?? uname);
 
             _accountDetails ??= {};
-            _accountDetails![uname] = AppAccount(username: uname, password: remotePass, role: role, displayName: dName);
+            final safePass = remotePass.startsWith('sha256\$') ? remotePass : hashPassword(remotePass);
+            _accountDetails![uname] = AppAccount(username: uname, password: safePass, role: role, displayName: dName);
             await _saveAccountsToCache();
-            saveSession(uname, displayName: dName, role: role);
+            await _clearFailedAttempts(uname);
+            await saveSession(uname, displayName: dName, role: role);
             return true;
           } else {
+            await _recordFailedAttempt(uname);
             return false;
           }
         }
@@ -596,35 +670,44 @@ class AuthService {
       await _loadAccountsFromCache();
     }
     final localAcc = _accountDetails?[uname];
-    if (localAcc != null && localAcc.password == pwd) {
-      saveSession(uname, displayName: localAcc.displayName, role: localAcc.role);
+    if (localAcc != null && verifyPassword(pwd, localAcc.password)) {
+      await _clearFailedAttempts(uname);
+      await saveSession(uname, displayName: localAcc.displayName, role: localAcc.role);
       return true;
     }
 
     final defaultPass = _defaults[uname];
-    if (defaultPass != null && defaultPass == pwd) {
+    if (defaultPass != null && verifyPassword(pwd, defaultPass)) {
       final dName = defaultDisplayNames[uname] ?? uname;
-      saveSession(uname, displayName: dName, role: uname);
+      await _clearFailedAttempts(uname);
+      await saveSession(uname, displayName: dName, role: uname);
       return true;
     }
 
+    await _recordFailedAttempt(uname);
     return false;
   }
 
   static bool checkPassword(String username, String password) {
     final uname = normalizeUsername(username);
+    final pwd = password.trim();
     final acc = _accountDetails?[uname];
-    if (acc != null) return acc.password == password.trim();
-    return _defaults[uname] == password.trim();
+    if (acc != null) return verifyPassword(pwd, acc.password);
+    final def = _defaults[uname];
+    return def != null && verifyPassword(pwd, def);
   }
 
   static Future<void> changePassword(String username, String newPassword) async {
     final uname = normalizeUsername(username);
     final nPass = newPassword.trim();
+    if (nPass.length < 6) {
+      throw ArgumentError('Password minimal 6 karakter');
+    }
+    final hashedPass = hashPassword(nPass);
     final currentAcc = _accountDetails?[uname];
     final updatedAcc = AppAccount(
       username: uname,
-      password: nPass,
+      password: hashedPass,
       role: currentAcc?.role ?? uname,
       displayName: currentAcc?.displayName ?? defaultDisplayNames[uname] ?? uname,
     );
@@ -635,7 +718,7 @@ class AuthService {
 
     final dbData = {
       'username': uname,
-      'password': nPass,
+      'password': hashedPass,
       'role': updatedAcc.role,
       'display_name': updatedAcc.displayName,
       'updated_at': DateTime.now().toIso8601String(),
@@ -669,9 +752,11 @@ class AuthService {
 
   static Future<void> saveAccount(AppAccount account) async {
     final uname = normalizeUsername(account.username);
+    final rawPass = account.password.trim();
+    final safePass = rawPass.startsWith('sha256\$') ? rawPass : hashPassword(rawPass);
     final acc = AppAccount(
       username: uname,
-      password: account.password.trim(),
+      password: safePass,
       role: account.role.trim().toUpperCase(),
       displayName: account.displayName.trim().isEmpty ? uname : account.displayName.trim(),
     );
@@ -792,16 +877,17 @@ class AuthService {
     }
   }
 
-  static void saveSession(String uname, {String? displayName, String? role}) {
+  static Future<void> saveSession(String uname, {String? displayName, String? role}) async {
     final normalized = normalizeUsername(uname);
     final dName = displayName ?? getDisplayName(normalized);
     final r = role ?? getRole(normalized);
-    _sp.then((p) => Future.wait([
+    final p = await _sp;
+    await Future.wait([
       p.setBool(_keyLoggedIn, true),
       p.setString(_keyUserName, normalized),
       p.setString(_keyDisplayName, dName),
       p.setString(_keyUserRole, r),
-    ]));
+    ]);
   }
 
   static Future<bool> isLoggedIn() async {

@@ -698,7 +698,12 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
                   children: [
                     if (item.videoUrl.isNotEmpty)
                       InkWell(
-                        onTap: () => launchUrl(Uri.parse(item.videoUrl), mode: LaunchMode.externalApplication),
+                        onTap: () {
+                          final uri = Uri.tryParse(item.videoUrl.trim());
+                          if (uri != null && (uri.scheme == 'https' || uri.scheme == 'http')) {
+                            launchUrl(uri, mode: LaunchMode.externalApplication);
+                          }
+                        },
                         child: const Row(
                           children: [
                             Icon(Icons.video_collection_rounded, size: 14, color: Colors.redAccent),

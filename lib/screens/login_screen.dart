@@ -51,11 +51,22 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     setState(() { _loading = true; _error = null; });
 
     final uname = AuthService.normalizeUsername(rawUsername);
+    final lockoutSec = await AuthService.getLockoutRemainingSeconds(uname);
+    if (lockoutSec > 0) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Terlalu banyak percobaan gagal. Coba lagi dalam $lockoutSec detik.';
+        _loading = false;
+      });
+      return;
+    }
+
     final ok = await AuthService.authenticate(uname, _passC.text);
     if (!mounted) return;
 
     if (ok) {
-      AuthService.saveSession(uname);
+      await AuthService.saveSession(uname);
+      if (!mounted) return;
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           pageBuilder: (context, anim1, anim2) => const HomeScreen(),

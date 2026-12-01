@@ -24,6 +24,7 @@ dependencies:
   url_launcher: ^6.3.2
   fl_chart: ^0.69.2
   intl: ^0.20.2
+  crypto: ^3.0.7
   http: ^1.6.0
   uuid: ^4.5.3
   archive: ^3.6.1
