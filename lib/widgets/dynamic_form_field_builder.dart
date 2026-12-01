@@ -43,16 +43,15 @@ class DynamicFormFieldBuilder {
                 });
               }
             },
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(8),
             child: InputDecorator(
               decoration: InputDecoration(
                 labelText: fieldLabel,
-                labelStyle: TextStyle(color: isDark ? Colors.white70 : Colors.black54),
-                prefixIcon: const Icon(Icons.calendar_month_outlined, color: kAccent),
+                prefixIcon: Icon(Icons.calendar_month_outlined, size: 18, color: Theme.of(context).colorScheme.primary),
               ),
               child: Text(
                 DateFormat('dd MMMM yyyy', 'id').format(currentDate),
-                style: TextStyle(fontSize: 14, color: isDark ? Colors.white : kTextDark),
+                style: TextStyle(fontSize: 14, color: isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717)),
               ),
             ),
           ),
@@ -74,12 +73,11 @@ class DynamicFormFieldBuilder {
               initialValue: selectedValue,
               decoration: InputDecoration(
                 labelText: fieldLabel,
-                labelStyle: TextStyle(color: isDark ? Colors.white70 : Colors.black54),
-                prefixIcon: const Icon(Icons.list_alt_rounded, color: kAccent),
+                prefixIcon: Icon(Icons.list_alt_rounded, size: 18, color: Theme.of(context).colorScheme.primary),
               ),
               items: options.map((opt) => DropdownMenuItem(
                 value: opt,
-                child: Text(opt, style: TextStyle(color: isDark ? Colors.white : kTextDark)),
+                child: Text(opt, style: TextStyle(color: isDark ? const Color(0xFFEDEDED) : const Color(0xFF171717))),
               )).toList(),
               onChanged: (val) {
                 if (val != null) {

@@ -4,9 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
-import '../services/app_settings_service.dart';
 import '../services/localization_service.dart';
-import '../widgets/dynamic_form_field_builder.dart';
 
 class AgendaScreen extends StatefulWidget {
   final String username;
@@ -419,35 +417,15 @@ class _AgendaScreenState extends State<AgendaScreen> {
   }
 
   void _showAgendaDialog({AgendaOsis? existing}) {
-    final configuredFields = List<AppCustomInputField>.from(
-      AppSettingsService.customFieldsNotifier.value['agenda'] ?? const [],
-    );
-
-    final controllers = <String, TextEditingController>{
-      'agd_judul': TextEditingController(text: existing?.judul ?? ''),
-      'agd_lokasi': TextEditingController(text: existing?.lokasi ?? 'Ruang OSIS'),
-      'agd_pj': TextEditingController(text: existing?.penanggungJawab ?? ''),
-      'agd_desk': TextEditingController(text: existing?.deskripsi ?? ''),
-    };
-    final dynamicValues = <String, dynamic>{
-      'agd_kategori': existing?.kategori ?? 'Rapat OSIS',
-      'agd_mulai': existing?.waktuMulai ?? DateTime.now().add(const Duration(days: 1)),
-      'agd_selesai': existing?.waktuSelesai ?? DateTime.now().add(const Duration(days: 1, hours: 2)),
-    };
-
-    for (final field in configuredFields) {
-      controllers.putIfAbsent(field.id, () => TextEditingController());
-      if (field.type == InputFieldType.dropdown && field.options.isNotEmpty) {
-        if (!dynamicValues.containsKey(field.id) || !field.options.contains(dynamicValues[field.id])) {
-          dynamicValues[field.id] = field.options.first;
-        }
-      }
-    }
-
+    final judulCtrl = TextEditingController(text: existing?.judul ?? '');
+    final lokasiCtrl = TextEditingController(text: existing?.lokasi ?? 'Ruang OSIS');
+    final pjCtrl = TextEditingController(text: existing?.penanggungJawab ?? '');
+    final deskCtrl = TextEditingController(text: existing?.deskripsi ?? '');
+    String kategori = existing?.kategori ?? 'Rapat OSIS';
     String bidang = existing?.bidang ?? 'BPH';
     String status = existing?.status ?? 'Akan Datang';
+    DateTime selectedDate = existing?.waktuMulai ?? DateTime.now().add(const Duration(days: 1));
     TimeOfDay selectedTime = TimeOfDay.fromDateTime(existing?.waktuMulai ?? DateTime.now());
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     bool isSaving = false;
 
     showDialog(
@@ -455,35 +433,34 @@ class _AgendaScreenState extends State<AgendaScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDlg) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text(existing == null ? 'Tambah Agenda Baru' : 'Edit Agenda', style: const TextStyle(fontWeight: FontWeight.w600)),
+          title: Text(existing == null ? 'Tambah Agenda Baru' : 'Edit Agenda', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           content: SizedBox(
-            width: 500,
+            width: 520,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ...configuredFields.map(
-                    (field) => DynamicFormFieldBuilder.buildField(
-                      context: context,
-                      field: field,
-                      isDark: isDark,
-                      controllers: controllers,
-                      dynamicValues: dynamicValues,
-                      setModalState: setDlg,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.access_time, size: 16),
-                    label: Text('Jam Mulai: ${selectedTime.hour.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')}'),
-                    onPressed: () async {
-                      final t = await showTimePicker(context: context, initialTime: selectedTime);
-                      if (t != null) setDlg(() => selectedTime = t);
-                    },
-                  ),
-                  const SizedBox(height: 8),
+                  TextField(controller: judulCtrl, decoration: const InputDecoration(labelText: 'Nama Agenda / Kegiatan *')),
+                  const SizedBox(height: 12),
                   Row(
                     children: [
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          initialValue: kategori,
+                          decoration: const InputDecoration(labelText: 'Kategori'),
+                          items: const [
+                            DropdownMenuItem(value: 'Rapat OSIS', child: Text('Rapat OSIS')),
+                            DropdownMenuItem(value: 'Kegiatan Sekolah', child: Text('Kegiatan Sekolah')),
+                            DropdownMenuItem(value: 'Perlombaan', child: Text('Perlombaan')),
+                            DropdownMenuItem(value: 'Kegiatan Bidang', child: Text('Kegiatan Bidang')),
+                            DropdownMenuItem(value: 'Agenda Tahunan', child: Text('Agenda Tahunan')),
+                          ],
+                          onChanged: (v) {
+                            if (v != null) setDlg(() => kategori = v);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: DropdownButtonFormField<String>(
                           initialValue: bidang,
@@ -507,24 +484,71 @@ class _AgendaScreenState extends State<AgendaScreen> {
                           },
                         ),
                       ),
-                      const SizedBox(width: 8),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
                       Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: status,
-                          decoration: const InputDecoration(labelText: 'Status Agenda'),
-                          items: const [
-                            DropdownMenuItem(value: 'Akan Datang', child: Text('Akan Datang')),
-                            DropdownMenuItem(value: 'Sedang Berlangsung', child: Text('Sedang Berlangsung')),
-                            DropdownMenuItem(value: 'Selesai', child: Text('Selesai')),
-                            DropdownMenuItem(value: 'Dibatalkan', child: Text('Dibatalkan')),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setDlg(() => status = v);
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.calendar_today_outlined, size: 16),
+                          label: Text(DateFormat('dd/MM/yyyy').format(selectedDate)),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 44),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          onPressed: () async {
+                            final d = await showDatePicker(
+                              context: context,
+                              initialDate: selectedDate,
+                              firstDate: DateTime(2025),
+                              lastDate: DateTime(2030),
+                            );
+                            if (d != null) setDlg(() => selectedDate = d);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.access_time_outlined, size: 16),
+                          label: Text('${selectedTime.hour.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')}'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 44),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          onPressed: () async {
+                            final t = await showTimePicker(context: context, initialTime: selectedTime);
+                            if (t != null) setDlg(() => selectedTime = t);
                           },
                         ),
                       ),
                     ],
                   ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(child: TextField(controller: lokasiCtrl, decoration: const InputDecoration(labelText: 'Lokasi Kegiatan'))),
+                      const SizedBox(width: 12),
+                      Expanded(child: TextField(controller: pjCtrl, decoration: const InputDecoration(labelText: 'Penanggung Jawab'))),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    initialValue: status,
+                    decoration: const InputDecoration(labelText: 'Status Agenda'),
+                    items: const [
+                      DropdownMenuItem(value: 'Akan Datang', child: Text('Akan Datang')),
+                      DropdownMenuItem(value: 'Sedang Berlangsung', child: Text('Sedang Berlangsung')),
+                      DropdownMenuItem(value: 'Selesai', child: Text('Selesai')),
+                      DropdownMenuItem(value: 'Dibatalkan', child: Text('Dibatalkan')),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) setDlg(() => status = v);
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(controller: deskCtrl, maxLines: 2, decoration: const InputDecoration(labelText: 'Deskripsi / Catatan Agenda')),
                 ],
               ),
             ),
@@ -535,28 +559,14 @@ class _AgendaScreenState extends State<AgendaScreen> {
               onPressed: isSaving
                   ? null
                   : () async {
-                      String readField(String id, [String fallback = '']) {
-                        final dyn = dynamicValues[id]?.toString().trim() ?? '';
-                        final txt = controllers[id]?.text.trim() ?? '';
-                        return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                      final judul = judulCtrl.text.trim();
+                      if (judul.isEmpty) {
+                        ScaffoldMessenger.of(ctx).showSnackBar(
+                          const SnackBar(content: Text('Nama agenda wajib diisi'), backgroundColor: Colors.orange),
+                        );
+                        return;
                       }
-
-                      for (final field in configuredFields) {
-                        if (field.isRequired && field.type != InputFieldType.date && readField(field.id).isEmpty) {
-                          ScaffoldMessenger.of(ctx).showSnackBar(
-                            SnackBar(content: Text('${field.label} wajib diisi'), backgroundColor: Colors.orange),
-                          );
-                          return;
-                        }
-                      }
-
-                      final judul = readField('agd_judul');
-                      if (judul.isEmpty) return;
-
                       setDlg(() => isSaving = true);
-                      final selectedDate = dynamicValues['agd_mulai'] is DateTime
-                          ? dynamicValues['agd_mulai'] as DateTime
-                          : DateTime.now().add(const Duration(days: 1));
                       final startTime = DateTime(
                         selectedDate.year,
                         selectedDate.month,
@@ -564,23 +574,18 @@ class _AgendaScreenState extends State<AgendaScreen> {
                         selectedTime.hour,
                         selectedTime.minute,
                       );
-                      final endDate = dynamicValues['agd_selesai'] is DateTime
-                          ? dynamicValues['agd_selesai'] as DateTime
-                          : startTime.add(const Duration(hours: 2));
-
                       final item = AgendaOsis(
                         id: existing?.id ?? 'agd-${DateTime.now().millisecondsSinceEpoch}',
                         judul: judul,
-                        kategori: readField('agd_kategori', 'Rapat OSIS'),
+                        kategori: kategori,
                         bidang: bidang,
                         waktuMulai: startTime,
-                        waktuSelesai: endDate.isAfter(startTime) ? endDate : startTime.add(const Duration(hours: 2)),
-                        lokasi: readField('agd_lokasi', 'Ruang OSIS'),
-                        penanggungJawab: readField('agd_pj'),
-                        deskripsi: readField('agd_desk'),
+                        waktuSelesai: startTime.add(const Duration(hours: 2)),
+                        lokasi: lokasiCtrl.text.trim().isNotEmpty ? lokasiCtrl.text.trim() : 'Ruang OSIS',
+                        penanggungJawab: pjCtrl.text.trim(),
+                        deskripsi: deskCtrl.text.trim(),
                         status: status,
                       );
-
                       await DataService.saveAgenda(item);
                       if (ctx.mounted) Navigator.pop(ctx);
                     },

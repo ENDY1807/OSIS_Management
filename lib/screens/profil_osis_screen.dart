@@ -11,7 +11,6 @@ import '../services/auth_service.dart';
 import '../services/pdf_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/localization_service.dart';
-import '../widgets/dynamic_form_field_builder.dart';
 
 class ProfilOsisScreen extends StatefulWidget {
   final String username;
@@ -2271,45 +2270,30 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
   }
 
   void _showAnggotaDialog({AnggotaOsis? existing}) {
-    final configuredFields = List<AppCustomInputField>.from(
-      AppSettingsService.customFieldsNotifier.value['pengurus'] ?? const [],
-    );
+    final namaCtrl = TextEditingController(text: existing?.nama ?? '');
+    final jabatanCtrl = TextEditingController(text: existing?.jabatan ?? 'Anggota OSIS');
+    final jurusanCtrl = TextEditingController(text: existing?.jurusan ?? '');
+    final nisCtrl = TextEditingController(text: existing?.nis ?? '');
+    final nisnCtrl = TextEditingController(text: existing?.nisn ?? '');
+    final noHpCtrl = TextEditingController(text: existing?.noHp ?? '');
+    final alamatCtrl = TextEditingController(text: existing?.alamat ?? '');
 
-    final controllers = <String, TextEditingController>{
-      'ang_nama': TextEditingController(text: existing?.nama ?? ''),
-      'ang_jabatan': TextEditingController(text: existing?.jabatan ?? 'Anggota OSIS'),
-      'ang_bidang': TextEditingController(text: existing?.bidang ?? 'BPH'),
-      'ang_kelas': TextEditingController(text: existing?.kelas ?? ''),
-      'ang_jurusan': TextEditingController(text: existing?.jurusan ?? ''),
-      'ang_nis': TextEditingController(text: existing?.nis ?? ''),
-      'ang_nisn': TextEditingController(text: existing?.nisn ?? ''),
-      'ang_hp': TextEditingController(text: existing?.noHp ?? ''),
-      'ang_alamat': TextEditingController(text: existing?.alamat ?? ''),
-      'ang_status': TextEditingController(text: existing?.statusKeaktifan ?? 'Aktif'),
-    };
+    const bidangOptions = [
+      'BPH', 'Sekbid 1', 'Sekbid 2', 'Sekbid 3', 'Sekbid 4', 'Sekbid 5',
+      'Sekbid 6', 'Sekbid 7', 'Sekbid 8', 'Sekbid 9', 'Sekbid 10', 'Anggota',
+    ];
+    const kelasOptions = ['X', 'XI', 'XII'];
+    const statusOptions = ['Aktif', 'Non-aktif', 'Alumni'];
 
-    final dynamicValues = <String, dynamic>{
-      'ang_bidang': existing?.bidang.isNotEmpty == true ? existing!.bidang : 'BPH',
-      'ang_kelas': existing?.kelas.isNotEmpty == true ? existing!.kelas : 'X',
-      'ang_status': existing?.statusKeaktifan.isNotEmpty == true ? existing!.statusKeaktifan : 'Aktif',
-    };
-
-    for (final field in configuredFields) {
-      controllers.putIfAbsent(field.id, () => TextEditingController());
-      if (field.type == InputFieldType.dropdown &&
-          field.options.isNotEmpty &&
-          !dynamicValues.containsKey(field.id)) {
-        dynamicValues[field.id] = field.options.first;
-      }
-      if (field.type == InputFieldType.dropdown &&
-          field.options.isNotEmpty &&
-          dynamicValues[field.id] != null &&
-          !field.options.contains(dynamicValues[field.id])) {
-        dynamicValues[field.id] = field.options.first;
-      }
-    }
-
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    String bidang = (existing?.bidang.isNotEmpty == true && bidangOptions.contains(existing!.bidang))
+        ? existing.bidang
+        : 'BPH';
+    String kelas = (existing?.kelas.isNotEmpty == true && kelasOptions.contains(existing!.kelas))
+        ? existing.kelas
+        : 'X';
+    String status = (existing?.statusKeaktifan.isNotEmpty == true && statusOptions.contains(existing!.statusKeaktifan))
+        ? existing.statusKeaktifan
+        : 'Aktif';
     bool isSaving = false;
 
     showDialog(
@@ -2321,25 +2305,131 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
             existing == null
                 ? LocalizationService.txt('Tambah Pengurus OSIS', 'Add OSIS Member')
                 : LocalizationService.txt('Edit Data Pengurus', 'Edit Member Data'),
-            style: const TextStyle(fontWeight: FontWeight.w600),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           content: SizedBox(
-            width: 500,
+            width: 520,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: configuredFields
-                    .map(
-                      (field) => DynamicFormFieldBuilder.buildField(
-                        context: context,
-                        field: field,
-                        isDark: isDark,
-                        controllers: controllers,
-                        dynamicValues: dynamicValues,
-                        setModalState: setDlg,
+                children: [
+                  TextField(
+                    controller: namaCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: InputDecoration(
+                      labelText: '${LocalizationService.txt('Nama Lengkap', 'Full Name')} *',
+                      hintText: LocalizationService.txt('Masukkan nama lengkap pengurus', 'Enter member full name'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: jabatanCtrl,
+                          decoration: InputDecoration(
+                            labelText: '${LocalizationService.txt('Jabatan OSIS', 'OSIS Role')} *',
+                            hintText: 'Ketua, Sekretaris, Sekbid...',
+                          ),
+                        ),
                       ),
-                    )
-                    .toList(),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          initialValue: bidang,
+                          decoration: InputDecoration(labelText: LocalizationService.txt('Bidang / Sekbid', 'Division')),
+                          items: bidangOptions
+                              .map((b) => DropdownMenuItem(value: b, child: Text(b)))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) setDlg(() => bidang = v);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          initialValue: kelas,
+                          decoration: InputDecoration(labelText: LocalizationService.txt('Tingkat Kelas', 'Grade')),
+                          items: kelasOptions
+                              .map((k) => DropdownMenuItem(value: k, child: Text(k)))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) setDlg(() => kelas = v);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: jurusanCtrl,
+                          decoration: InputDecoration(
+                            labelText: LocalizationService.txt('Jurusan', 'Major'),
+                            hintText: 'RPL, TKJ, DKV...',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: nisCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration: const InputDecoration(labelText: 'NIS'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: nisnCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration: const InputDecoration(labelText: 'NISN'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: noHpCtrl,
+                          keyboardType: TextInputType.phone,
+                          decoration: InputDecoration(
+                            labelText: LocalizationService.txt('Nomor WhatsApp', 'WhatsApp Number'),
+                            hintText: '0812...',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          initialValue: status,
+                          decoration: InputDecoration(labelText: LocalizationService.txt('Status Keaktifan', 'Status')),
+                          items: statusOptions
+                              .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) setDlg(() => status = v);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: alamatCtrl,
+                    maxLines: 2,
+                    decoration: InputDecoration(labelText: LocalizationService.txt('Alamat Domisili', 'Address')),
+                  ),
+                ],
               ),
             ),
           ),
@@ -2352,41 +2442,29 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               onPressed: isSaving
                   ? null
                   : () async {
-                      String readField(String id, [String fallback = '']) {
-                        final dyn = dynamicValues[id]?.toString().trim() ?? '';
-                        final txt = controllers[id]?.text.trim() ?? '';
-                        return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                      final nama = namaCtrl.text.trim();
+                      if (nama.isEmpty) {
+                        ScaffoldMessenger.of(ctx).showSnackBar(
+                          SnackBar(
+                            content: Text(LocalizationService.txt('Nama lengkap wajib diisi', 'Full name is required')),
+                            backgroundColor: Colors.orange,
+                          ),
+                        );
+                        return;
                       }
-
-                      for (final field in configuredFields) {
-                        if (field.isRequired && readField(field.id).isEmpty) {
-                          ScaffoldMessenger.of(ctx).showSnackBar(
-                            SnackBar(
-                              content: Text('${field.label} wajib diisi'),
-                              backgroundColor: Colors.orange,
-                            ),
-                          );
-                          return;
-                        }
-                      }
-
-                      final nama = readField('ang_nama');
-                      if (nama.isEmpty) return;
 
                       setDlg(() => isSaving = true);
-
-                      final status = readField('ang_status', 'Aktif');
                       final item = AnggotaOsis(
                         id: existing?.id ?? 'ang-${DateTime.now().millisecondsSinceEpoch}',
                         nama: nama,
-                        jabatan: readField('ang_jabatan', 'Anggota OSIS'),
-                        bidang: readField('ang_bidang', 'BPH'),
-                        kelas: readField('ang_kelas'),
-                        jurusan: readField('ang_jurusan'),
-                        nis: readField('ang_nis'),
-                        nisn: readField('ang_nisn'),
-                        noHp: readField('ang_hp'),
-                        alamat: readField('ang_alamat'),
+                        jabatan: jabatanCtrl.text.trim().isNotEmpty ? jabatanCtrl.text.trim() : 'Anggota OSIS',
+                        bidang: bidang,
+                        kelas: kelas,
+                        jurusan: jurusanCtrl.text.trim(),
+                        nis: nisCtrl.text.trim(),
+                        nisn: nisnCtrl.text.trim(),
+                        noHp: noHpCtrl.text.trim(),
+                        alamat: alamatCtrl.text.trim(),
                         statusKeaktifan: status,
                         aktif: status == 'Aktif',
                       );

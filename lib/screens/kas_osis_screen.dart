@@ -11,7 +11,6 @@ import '../services/sync_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/pdf_service.dart';
 import '../services/localization_service.dart';
-import '../widgets/dynamic_form_field_builder.dart';
 import '../widgets/nusantara_decorations.dart';
 
 class KasOsisScreen extends StatefulWidget {
@@ -1073,35 +1072,32 @@ class _KasOsisScreenState extends State<KasOsisScreen>
   // ── Actions Buku Kas & Transaksi ───────────────────────────────────────────
 
   void _tambahTransaksiBaru([String initialJenis = 'MASUK']) {
-    final configuredFields = List<AppCustomInputField>.from(
-      AppSettingsService.customFieldsNotifier.value['kas'] ?? const [],
-    );
-    final controllers = <String, TextEditingController>{};
-    final dynamicValues = <String, dynamic>{
-      'kas_jenis': initialJenis == 'MASUK' ? 'Pemasukan' : 'Pengeluaran',
-      'kas_tgl': DateTime.now(),
-    };
-    for (final field in configuredFields) {
-      controllers.putIfAbsent(field.id, () => TextEditingController());
-      if (field.type == InputFieldType.dropdown && field.options.isNotEmpty) {
-        if (!dynamicValues.containsKey(field.id) || !field.options.contains(dynamicValues[field.id])) {
-          dynamicValues[field.id] = field.options.first;
-        }
-      }
-    }
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final jenisCtrl = ValueNotifier<String>(initialJenis);
+    final judulCtrl = TextEditingController();
+    final nominalCtrl = TextEditingController();
+    final ketCtrl = TextEditingController();
+    String kategori = initialJenis == 'MASUK' ? 'Iuran Pengurus' : 'Operasional';
+    DateTime selectedDate = DateTime.now();
+
+    const kategoriMasuk = ['Iuran Pengurus', 'Dana Sekolah', 'Sponsor / Donasi', 'Lainnya'];
+    const kategoriKeluar = ['Konsumsi', 'Perlengkapan Acara', 'Operasional', 'Lainnya'];
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) {
-          final isMasuk = (dynamicValues['kas_jenis']?.toString().toLowerCase() ?? 'pemasukan').contains('masuk');
+          final isMasuk = jenisCtrl.value == 'MASUK';
+          final katOpts = isMasuk ? kategoriMasuk : kategoriKeluar;
+          if (!katOpts.contains(kategori)) kategori = katOpts.first;
+
           return AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             title: Row(
               children: [
                 Icon(
                   isMasuk ? Icons.arrow_downward_rounded : Icons.arrow_upward_rounded,
-                  color: isMasuk ? const Color(0xFF10B981) : const Color(0xFFEF4444),
+                  size: 20,
+                  color: isMasuk ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
                 ),
                 const SizedBox(width: 10),
                 Text(
@@ -1116,58 +1112,105 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: configuredFields.map((field) {
-                    if (field.id == 'kas_jenis') {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: ChoiceChip(
-                                label: const Center(child: Text('Pemasukan (+)')),
-                                selected: isMasuk,
-                                selectedColor: const Color(0xFF10B981).withAlpha(50),
-                                labelStyle: TextStyle(
-                                  color: isMasuk ? const Color(0xFF059669) : null,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                onSelected: (val) {
-                                  if (val) {
-                                    setDialogState(() => dynamicValues['kas_jenis'] = 'Pemasukan');
-                                  }
-                                },
-                              ),
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ChoiceChip(
+                            label: const Center(child: Text('Pemasukan (+)')),
+                            selected: isMasuk,
+                            selectedColor: const Color(0xFF16A34A).withAlpha(32),
+                            labelStyle: TextStyle(
+                              color: isMasuk ? const Color(0xFF16A34A) : null,
+                              fontWeight: FontWeight.w600,
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: ChoiceChip(
-                                label: const Center(child: Text('Pengeluaran (-)')),
-                                selected: !isMasuk,
-                                selectedColor: const Color(0xFFEF4444).withAlpha(50),
-                                labelStyle: TextStyle(
-                                  color: !isMasuk ? const Color(0xFFDC2626) : null,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                onSelected: (val) {
-                                  if (val) {
-                                    setDialogState(() => dynamicValues['kas_jenis'] = 'Pengeluaran');
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
+                            onSelected: (val) {
+                              if (val) {
+                                jenisCtrl.value = 'MASUK';
+                                setDialogState(() {});
+                              }
+                            },
+                          ),
                         ),
-                      );
-                    }
-                    return DynamicFormFieldBuilder.buildField(
-                      context: context,
-                      field: field,
-                      isDark: isDark,
-                      controllers: controllers,
-                      dynamicValues: dynamicValues,
-                      setModalState: setDialogState,
-                    );
-                  }).toList(),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: ChoiceChip(
+                            label: const Center(child: Text('Pengeluaran (-)')),
+                            selected: !isMasuk,
+                            selectedColor: const Color(0xFFDC2626).withAlpha(32),
+                            labelStyle: TextStyle(
+                              color: !isMasuk ? const Color(0xFFDC2626) : null,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            onSelected: (val) {
+                              if (val) {
+                                jenisCtrl.value = 'KELUAR';
+                                setDialogState(() {});
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: judulCtrl,
+                      decoration: const InputDecoration(labelText: 'Judul Transaksi *'),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: nominalCtrl,
+                            keyboardType: TextInputType.number,
+                            decoration: const InputDecoration(
+                              labelText: 'Nominal (Rp) *',
+                              prefixText: 'Rp ',
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: kategori,
+                            decoration: const InputDecoration(labelText: 'Kategori'),
+                            items: katOpts.map((k) => DropdownMenuItem(value: k, child: Text(k))).toList(),
+                            onChanged: (v) {
+                              if (v != null) setDialogState(() => kategori = v);
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.calendar_today_outlined, size: 16),
+                      label: Text('Tanggal: ${DateFormat('dd/MM/yyyy').format(selectedDate)}'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 44),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      ),
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: selectedDate,
+                          firstDate: DateTime(2020),
+                          lastDate: DateTime(2035),
+                        );
+                        if (picked != null) setDialogState(() => selectedDate = picked);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: ketCtrl,
+                      maxLines: 2,
+                      decoration: InputDecoration(
+                        labelText: 'Keterangan',
+                        hintText: isMasuk ? 'Keterangan pemasukan...' : 'Keterangan pengeluaran...',
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1175,24 +1218,15 @@ class _KasOsisScreenState extends State<KasOsisScreen>
               TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
               ElevatedButton(
                 onPressed: () async {
-                  String readField(String id, [String fallback = '']) {
-                    final dyn = dynamicValues[id]?.toString().trim() ?? '';
-                    final txt = controllers[id]?.text.trim() ?? '';
-                    return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                  final nom = int.tryParse(nominalCtrl.text.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+                  final judul = judulCtrl.text.trim();
+                  final ket = ketCtrl.text.trim().isNotEmpty ? ketCtrl.text.trim() : judul;
+                  if (judul.isEmpty && ket.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Judul atau keterangan transaksi wajib diisi!'), backgroundColor: Colors.orange),
+                    );
+                    return;
                   }
-
-                  for (final field in configuredFields) {
-                    if (field.isRequired && field.type != InputFieldType.date && readField(field.id).isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('${field.label} wajib diisi!'), backgroundColor: Colors.orange),
-                      );
-                      return;
-                    }
-                  }
-
-                  final nom = int.tryParse(readField('kas_nominal', '0').replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
-                  final judul = readField('kas_judul');
-                  final ket = readField('kas_ket', judul);
                   if (nom <= 0) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Nominal harus lebih dari Rp 0!'), backgroundColor: Colors.orange),
@@ -1202,18 +1236,15 @@ class _KasOsisScreenState extends State<KasOsisScreen>
 
                   Navigator.pop(ctx);
                   final messenger = ScaffoldMessenger.of(context);
-                  final jenisStr = isMasuk ? 'MASUK' : 'KELUAR';
-                  final tgl = dynamicValues['kas_tgl'] is DateTime ? dynamicValues['kas_tgl'] as DateTime : DateTime.now();
-
                   final trx = KasOsisTransaksi(
                     id: 'trx-${DateTime.now().millisecondsSinceEpoch}',
-                    tanggal: tgl,
-                    jenis: jenisStr,
+                    tanggal: selectedDate,
+                    jenis: jenisCtrl.value,
                     judul: judul.isNotEmpty ? judul : ket,
                     nominal: nom,
                     keterangan: ket,
-                    kategori: readField('kas_kategori', isMasuk ? 'Pemasukan' : 'Pengeluaran'),
-                    penanggungJawab: readField('kas_pj', widget.username),
+                    kategori: kategori,
+                    penanggungJawab: widget.username,
                   );
 
                   await DataService.addKasTransaksi(trx);
@@ -1223,13 +1254,13 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                     messenger.showSnackBar(
                       SnackBar(
                         content: Text('Catatan ${trx.jenis == 'MASUK' ? 'Pemasukan' : 'Pengeluaran'} Rp $nom berhasil disimpan!'),
-                        backgroundColor: const Color(0xFF059669),
+                        backgroundColor: const Color(0xFF16A34A),
                       ),
                     );
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isMasuk ? const Color(0xFF059669) : const Color(0xFFDC2626),
+                  backgroundColor: isMasuk ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
                   foregroundColor: Colors.white,
                 ),
                 child: const Text('Simpan'),
@@ -1280,53 +1311,65 @@ class _KasOsisScreenState extends State<KasOsisScreen>
   // ── Actions Anggota OSIS ───────────────────────────────────────────────────
 
   void _tambahAnggotaManual() {
-    final configuredFields = List<AppCustomInputField>.from(
-      AppSettingsService.customFieldsNotifier.value['pengurus'] ?? const [],
-    );
-    final controllers = <String, TextEditingController>{};
-    final dynamicValues = <String, dynamic>{
-      'ang_bidang': 'BPH',
-      'ang_kelas': 'X',
-      'ang_status': 'Aktif',
-    };
-    for (final field in configuredFields) {
-      controllers.putIfAbsent(field.id, () => TextEditingController());
-      if (field.type == InputFieldType.dropdown && field.options.isNotEmpty) {
-        if (!dynamicValues.containsKey(field.id) || !field.options.contains(dynamicValues[field.id])) {
-          dynamicValues[field.id] = field.options.first;
-        }
-      }
-    }
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final namaCtrl = TextEditingController();
+    final jabatanCtrl = TextEditingController(text: 'Anggota OSIS');
+    String kelas = 'X';
+    String bidang = 'BPH';
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDlg) => AlertDialog(
-          title: const Row(
-            children: [
-              Icon(Icons.person_add_rounded, color: NusantaraColors.batikNavy),
-              SizedBox(width: 10),
-              Text('Tambah Anggota OSIS', style: TextStyle(fontSize: 16)),
-            ],
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: const Text('Tambah Anggota OSIS', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           content: SizedBox(
             width: 480,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: configuredFields
-                    .map(
-                      (field) => DynamicFormFieldBuilder.buildField(
-                        context: context,
-                        field: field,
-                        isDark: isDark,
-                        controllers: controllers,
-                        dynamicValues: dynamicValues,
-                        setModalState: setDlg,
+                children: [
+                  TextField(
+                    controller: namaCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: const InputDecoration(labelText: 'Nama Lengkap *'),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: jabatanCtrl,
+                          decoration: const InputDecoration(labelText: 'Jabatan OSIS'),
+                        ),
                       ),
-                    )
-                    .toList(),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          initialValue: bidang,
+                          decoration: const InputDecoration(labelText: 'Bidang / Sekbid'),
+                          items: const [
+                            'BPH', 'Sekbid 1', 'Sekbid 2', 'Sekbid 3', 'Sekbid 4', 'Sekbid 5',
+                            'Sekbid 6', 'Sekbid 7', 'Sekbid 8', 'Sekbid 9', 'Sekbid 10', 'Anggota',
+                          ].map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
+                          onChanged: (v) {
+                            if (v != null) setDlg(() => bidang = v);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    initialValue: kelas,
+                    decoration: const InputDecoration(labelText: 'Tingkat Kelas'),
+                    items: const ['X', 'XI', 'XII']
+                        .map((k) => DropdownMenuItem(value: k, child: Text(k)))
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) setDlg(() => kelas = v);
+                    },
+                  ),
+                ],
               ),
             ),
           ),
@@ -1334,39 +1377,24 @@ class _KasOsisScreenState extends State<KasOsisScreen>
             TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
             ElevatedButton(
               onPressed: () async {
-                String readField(String id, [String fallback = '']) {
-                  final dyn = dynamicValues[id]?.toString().trim() ?? '';
-                  final txt = controllers[id]?.text.trim() ?? '';
-                  return dyn.isNotEmpty ? dyn : (txt.isNotEmpty ? txt : fallback);
+                final nama = namaCtrl.text.trim();
+                if (nama.isEmpty) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(
+                    const SnackBar(content: Text('Nama lengkap wajib diisi'), backgroundColor: Colors.orange),
+                  );
+                  return;
                 }
-
-                for (final field in configuredFields) {
-                  if (field.isRequired && readField(field.id).isEmpty) {
-                    ScaffoldMessenger.of(ctx).showSnackBar(
-                      SnackBar(content: Text('${field.label} wajib diisi'), backgroundColor: Colors.orange),
-                    );
-                    return;
-                  }
-                }
-
-                final nama = readField('ang_nama');
-                if (nama.isEmpty) return;
 
                 Navigator.pop(ctx);
-                final status = readField('ang_status', 'Aktif');
                 final newAnggota = AnggotaOsis(
                   id: 'ang-${DateTime.now().millisecondsSinceEpoch}',
                   nama: nama,
-                  kelas: readField('ang_kelas'),
-                  nis: readField('ang_nis', '-'),
-                  nisn: readField('ang_nisn'),
-                  jurusan: readField('ang_jurusan'),
-                  noHp: readField('ang_hp'),
-                  alamat: readField('ang_alamat'),
-                  jabatan: readField('ang_jabatan', 'Anggota OSIS'),
-                  bidang: readField('ang_bidang', 'BPH'),
-                  statusKeaktifan: status,
-                  aktif: status == 'Aktif',
+                  kelas: kelas,
+                  nis: '-',
+                  jabatan: jabatanCtrl.text.trim().isNotEmpty ? jabatanCtrl.text.trim() : 'Anggota OSIS',
+                  bidang: bidang,
+                  statusKeaktifan: 'Aktif',
+                  aktif: true,
                 );
 
                 await DataService.addAnggotaOsis(newAnggota);
