@@ -61,7 +61,7 @@ jobs:
 
       - name: Upload Build Log Artifact
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-build-error-log
           path: build_apk.log
@@ -78,7 +78,7 @@ jobs:
           find build/app/outputs/bundle -name "*release.aab" -exec cp {} dist/OSIS_Management.aab \;
 
       - name: Upload Android Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-builds
           path: dist/*
@@ -121,7 +121,7 @@ jobs:
           }
 
       - name: Upload Windows Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-build
           path: dist/OSIS_Management_Windows_x64.zip
