@@ -915,10 +915,10 @@ class ArsipScreenState extends State<ArsipScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF131A26) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           border: isDark
-              ? const Border(top: BorderSide(color: Color(0xFF263348)))
+              ? const Border(top: BorderSide(color: Color(0xFF2A2A2D)))
               : null,
         ),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
@@ -931,7 +931,7 @@ class ArsipScreenState extends State<ArsipScreen> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF263348) : kPrimary,
+                  color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1064,7 +1064,7 @@ class ArsipScreenState extends State<ArsipScreen> {
         builder: (dCtx, setD) {
           dialogSetState = setD;
           return Dialog(
-            backgroundColor: isDark ? const Color(0xFF131A26) : Colors.white,
+            backgroundColor: isDark ? const Color(0xFF19191B) : Colors.white,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Padding(
@@ -1203,10 +1203,10 @@ class ArsipScreenState extends State<ArsipScreen> {
         backgroundColor: Colors.transparent,
         builder: (ctx) => Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF131A26) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             border: isDark
-                ? const Border(top: BorderSide(color: Color(0xFF263348)))
+                ? const Border(top: BorderSide(color: Color(0xFF2A2A2D)))
                 : null,
           ),
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
@@ -1219,7 +1219,7 @@ class ArsipScreenState extends State<ArsipScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF263348) : kPrimary,
+                    color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -1391,11 +1391,11 @@ class ArsipScreenState extends State<ArsipScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF131A26) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           border: isDark
               ? const Border(
-                  top: BorderSide(color: Color(0xFF263348), width: 1))
+                  top: BorderSide(color: Color(0xFF2A2A2D), width: 1))
               : null,
         ),
         padding: EdgeInsets.only(
@@ -1413,7 +1413,7 @@ class ArsipScreenState extends State<ArsipScreen> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF263348) : kPrimary,
+                        color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                         borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Text(LocalizationService.tr('arsip_folder_add'),
@@ -1505,11 +1505,11 @@ class ArsipScreenState extends State<ArsipScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF131A26) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           border: isDark
               ? const Border(
-                  top: BorderSide(color: Color(0xFF263348), width: 1))
+                  top: BorderSide(color: Color(0xFF2A2A2D), width: 1))
               : null,
         ),
         padding: EdgeInsets.only(
@@ -1527,7 +1527,7 @@ class ArsipScreenState extends State<ArsipScreen> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF263348) : kPrimary,
+                        color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                         borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Text(LocalizationService.tr('btn_rename'),
@@ -1651,11 +1651,11 @@ class ArsipScreenState extends State<ArsipScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF131A26) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             border: isDark
                 ? const Border(
-                    top: BorderSide(color: Color(0xFF263348), width: 1))
+                    top: BorderSide(color: Color(0xFF2A2A2D), width: 1))
                 : null,
           ),
           padding: EdgeInsets.only(
@@ -1674,7 +1674,7 @@ class ArsipScreenState extends State<ArsipScreen> {
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF263348) : kPrimary,
+                            color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                             borderRadius: BorderRadius.circular(2)))),
                 const SizedBox(height: 16),
                 Text(
@@ -1967,11 +1967,11 @@ class ArsipScreenState extends State<ArsipScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF131A26) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             border: isDark
                 ? const Border(
-                    top: BorderSide(color: Color(0xFF263348), width: 1))
+                    top: BorderSide(color: Color(0xFF2A2A2D), width: 1))
                 : null,
           ),
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
@@ -1984,7 +1984,7 @@ class ArsipScreenState extends State<ArsipScreen> {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF263348) : kPrimary,
+                          color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                           borderRadius: BorderRadius.circular(2)))),
               const SizedBox(height: 16),
               Row(children: [
@@ -2700,7 +2700,7 @@ class ArsipScreenState extends State<ArsipScreen> {
     final segments = _pathSegments;
     return Container(
       width: double.infinity,
-      color: isDark ? const Color(0xFF141D2E) : Colors.white,
+      color: isDark ? const Color(0xFF19191B) : Colors.white,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -2795,9 +2795,9 @@ class ArsipScreenState extends State<ArsipScreen> {
   Widget _buildToolbar({bool isDark = false, Color primary = kAccent}) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF141D2E) : Colors.white,
+        color: isDark ? const Color(0xFF19191B) : Colors.white,
         border: isDark
-            ? const Border(bottom: BorderSide(color: Color(0xFF243452)))
+            ? const Border(bottom: BorderSide(color: Color(0xFF2A2A2D)))
             : null,
       ),
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
@@ -2822,12 +2822,12 @@ class ArsipScreenState extends State<ArsipScreen> {
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: isDark
-                          ? const BorderSide(color: Color(0xFF243452))
+                          ? const BorderSide(color: Color(0xFF2A2A2D))
                           : BorderSide.none),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: isDark
-                          ? const BorderSide(color: Color(0xFF243452))
+                          ? const BorderSide(color: Color(0xFF2A2A2D))
                           : BorderSide.none),
                 ),
               ),
@@ -2913,9 +2913,9 @@ class ArsipScreenState extends State<ArsipScreen> {
   // List View Mode
   Widget _buildListView(List<String> subfolders, List<Arsip> files,
       {bool isDark = false, Color primary = kAccent}) {
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
     final cardBorder =
-        isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+        isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textMuted = isDark ? const Color(0xFF64748B) : kTextLight;
     final textSub = isDark ? const Color(0xFF94A3B8) : kTextMid;
@@ -3134,9 +3134,9 @@ class ArsipScreenState extends State<ArsipScreen> {
   // Grid View Mode
   Widget _buildGridView(List<String> subfolders, List<Arsip> files,
       {bool isDark = false, Color primary = kAccent}) {
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
     final cardBorder =
-        isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+        isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textMuted = isDark ? const Color(0xFF64748B) : kTextLight;
 
@@ -3360,7 +3360,7 @@ class ArsipScreenState extends State<ArsipScreen> {
         FloatingActionButton.small(
           heroTag: 'fab_folder',
           onPressed: _showCreateFolderDialog,
-          backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+          backgroundColor: isDark ? const Color(0xFF232325) : Colors.white,
           foregroundColor: isDark ? primary : kAccent,
           tooltip: 'Buat Folder Baru',
           child: const Icon(Icons.create_new_folder_rounded),

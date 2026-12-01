@@ -99,7 +99,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(48),
         child: Container(
-          color: isDark ? const Color(0xFF0F172A) : Colors.white,
+          color: isDark ? const Color(0xFF141415) : Colors.white,
           child: TabBar(
             controller: _tabCtrl,
             indicatorColor: primary,
@@ -162,7 +162,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
+            color: isDark ? const Color(0xFF232325) : Colors.white,
             border: Border(bottom: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0))),
           ),
           child: Row(
@@ -190,7 +190,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
                             ),
                             selected: isSelected,
                             selectedColor: primary,
-                            backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                            backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                             checkmarkColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             side: BorderSide(
@@ -246,7 +246,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF232325) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: p.isPinned
@@ -377,7 +377,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(existing == null ? 'Buat Pengumuman Baru' : 'Edit Pengumuman', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           content: SizedBox(
-            width: 520,
+            width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 520.0),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -527,7 +527,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
+            color: isDark ? const Color(0xFF232325) : Colors.white,
             border: Border(bottom: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0))),
           ),
           child: Row(
@@ -555,7 +555,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
                             ),
                             selected: isSelected,
                             selectedColor: primary,
-                            backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                            backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                             checkmarkColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             side: BorderSide(
@@ -613,9 +613,9 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF232325) : Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0)),
+        border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -754,7 +754,7 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(existing == null ? 'Tambah Dokumentasi Kegiatan' : 'Edit Dokumentasi', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           content: SizedBox(
-            width: 520,
+            width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 520.0),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

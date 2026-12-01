@@ -252,7 +252,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                  color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
                 ),
@@ -1107,7 +1107,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
               ],
             ),
             content: SizedBox(
-              width: 480,
+              width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 480.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -1323,7 +1323,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Tambah Anggota OSIS', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
         content: SizedBox(
-          width: 480,
+          width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 480.0),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1443,10 +1443,10 @@ class _KasOsisScreenState extends State<KasOsisScreen>
         preferredSize: const Size.fromHeight(56),
         child: Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF0F172A) : Colors.white,
+            color: isDark ? const Color(0xFF141415) : Colors.white,
             border: Border(
               bottom: BorderSide(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                color: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0),
                 width: 1,
               ),
             ),
@@ -1491,7 +1491,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFFEF3C7),
+                color: isDark ? const Color(0xFF232325) : const Color(0xFFFEF3C7),
                 border: Border(
                   bottom: BorderSide(
                     color: isDark ? const Color(0xFF334155) : const Color(0xFFFDE68A),
@@ -1659,7 +1659,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                             height: 38,
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                              color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1), width: 0.8),
                             ),
@@ -1788,7 +1788,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                       child: LinearProgressIndicator(
                         value: (session.persentaseBayar / 100).clamp(0.0, 1.0),
                         minHeight: 5,
-                        backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                        backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0),
                         color: const Color(0xFF10B981),
                       ),
                     ),
@@ -1869,7 +1869,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                                   )
                                 : null,
                             filled: true,
-                            fillColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+                            fillColor: isDark ? const Color(0xFF232325) : Colors.white,
                             contentPadding: EdgeInsets.zero,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -1935,7 +1935,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? col : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9)),
+          color: isSelected ? col : (isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9)),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isSelected ? col : (isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
@@ -2025,7 +2025,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                          color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
                             color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1),
@@ -2234,7 +2234,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                             height: 38,
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                              color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1), width: 0.8),
                             ),
@@ -2302,7 +2302,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                        color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
@@ -2440,7 +2440,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                             )
                           : null,
                       filled: true,
-                      fillColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+                      fillColor: isDark ? const Color(0xFF232325) : Colors.white,
                       contentPadding: EdgeInsets.zero,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -2624,7 +2624,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                             decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                              color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(4),
                               border: Border.all(
                                 color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1),
@@ -2696,10 +2696,10 @@ class _KasOsisScreenState extends State<KasOsisScreen>
             // Segmented Status Selector: H, I, S, A
             Container(
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+                color: isDark ? const Color(0xFF141415) : const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                  color: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0),
                 ),
               ),
               padding: const EdgeInsets.all(3),
@@ -2951,7 +2951,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
               decoration: BoxDecoration(
                 color: isDark ? const Color(0xFF131B2A) : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0)),
+                border: Border.all(color: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0)),
               ),
               child: Center(
                 child: Column(
@@ -3163,7 +3163,7 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                             )
                           : null,
                       filled: true,
-                      fillColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+                      fillColor: isDark ? const Color(0xFF232325) : Colors.white,
                       contentPadding: EdgeInsets.zero,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),

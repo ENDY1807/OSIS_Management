@@ -535,7 +535,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0E1626) : const Color(0xFFF7F8FA),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: isDark ? const Color(0xFF243452) : const Color(0xFFE8E8E8)),
+        border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE8E8E8)),
       ),
       child: TextField(
         controller: controller,
@@ -558,7 +558,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0E1626) : const Color(0xFFF7F8FA),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: isDark ? const Color(0xFF243452) : const Color(0xFFE8E8E8)),
+        border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE8E8E8)),
       ),
       child: TextField(
         controller: _passC,

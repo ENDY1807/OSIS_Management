@@ -109,7 +109,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(48),
         child: Container(
-          color: isDark ? const Color(0xFF0F172A) : Colors.white,
+          color: isDark ? const Color(0xFF141415) : Colors.white,
           child: TabBar(
             controller: _tabCtrl,
             indicatorColor: primary,
@@ -158,7 +158,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
+            color: isDark ? const Color(0xFF232325) : Colors.white,
             border: Border(
               bottom: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
             ),
@@ -219,7 +219,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
                           ),
                           selected: isSelected,
                           selectedColor: primary,
-                          backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                          backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                           checkmarkColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           side: BorderSide(
@@ -250,7 +250,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
                           ),
                           selected: isSelected,
                           selectedColor: primary,
-                          backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                          backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                           checkmarkColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           side: BorderSide(
@@ -272,7 +272,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
         // Count Banner
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+          color: isDark ? const Color(0xFF141415) : const Color(0xFFF1F5F9),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -332,7 +332,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF232325) : Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
       ),
@@ -492,7 +492,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(existing == null ? 'Catat Barang Baru' : 'Edit Inventaris', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           content: SizedBox(
-            width: 500,
+            width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 500.0),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

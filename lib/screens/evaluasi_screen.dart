@@ -92,7 +92,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(48),
         child: Container(
-          color: isDark ? const Color(0xFF0F172A) : Colors.white,
+          color: isDark ? const Color(0xFF141415) : Colors.white,
           child: TabBar(
             controller: _tabCtrl,
             isScrollable: _canViewAllReports,
@@ -142,7 +142,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
+            color: isDark ? const Color(0xFF232325) : Colors.white,
             border: Border(bottom: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0))),
           ),
           child: Row(
@@ -201,7 +201,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF232325) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
         boxShadow: [
@@ -327,7 +327,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(existing == null ? 'Catat Evaluasi Program Kerja' : 'Edit Evaluasi', style: const TextStyle(fontWeight: FontWeight.bold)),
         content: SizedBox(
-          width: 500,
+          width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 500.0),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -422,7 +422,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               color: isDark
-                  ? Color.alphaBlend(primary.withAlpha(28), const Color(0xFF131A26))
+                  ? Color.alphaBlend(primary.withAlpha(28), const Color(0xFF19191B))
                   : Color.alphaBlend(primary.withAlpha(16), Colors.white),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: primary.withAlpha(isDark ? 90 : 75)),
@@ -453,7 +453,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
                   child: LinearProgressIndicator(
                     value: pct,
                     minHeight: 10,
-                    backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                    backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0),
                     valueColor: AlwaysStoppedAnimation(primary),
                   ),
                 ),
@@ -480,7 +480,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : Colors.white,
+              color: isDark ? const Color(0xFF232325) : Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
             ),
@@ -506,7 +506,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF0F172A).withAlpha(120) : const Color(0xFFF8FAFC),
+                      color: isDark ? const Color(0xFF141415).withAlpha(120) : const Color(0xFFF8FAFC),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
                     ),
@@ -555,7 +555,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
       children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+          color: isDark ? const Color(0xFF141415) : const Color(0xFFF1F5F9),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -583,7 +583,7 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
                     return Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                        color: isDark ? const Color(0xFF232325) : Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
                       ),

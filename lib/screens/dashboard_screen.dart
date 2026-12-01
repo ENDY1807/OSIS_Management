@@ -486,27 +486,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
-                      reservedSize: 52,
+                      reservedSize: 28,
                       interval: 1,
                       getTitlesWidget: (value, meta) {
                         const months = [
-                          'January', 'February', 'March', 'April', 'May', 'June',
-                          'July', 'August', 'September', 'October', 'November', 'December'
+                          'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+                          'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
                         ];
                         final idx = value.toInt() - 1;
                         if (idx >= 0 && idx < months.length) {
                           return Padding(
                             padding: const EdgeInsets.only(top: 8.0),
-                            child: Transform.rotate(
-                              angle: -0.75, // Miring ~43 derajat persis referensi gambar
-                              alignment: Alignment.centerRight,
-                              child: Text(
-                                months[idx],
-                                style: TextStyle(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w500,
-                                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
-                                ),
+                            child: Text(
+                              months[idx],
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: mutedText,
+                                fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),
                           );
@@ -774,24 +771,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(color: Color(0xFFD97706), shape: BoxShape.circle),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    LocalizationService.txt('Titik kuning = Ada agenda', 'Yellow dot = Has agenda'),
-                    style: TextStyle(fontSize: 12, color: mutedText),
-                  ),
-                ],
+              Flexible(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: const BoxDecoration(color: Color(0xFFD97706), shape: BoxShape.circle),
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        'Titik kuning = Ada agenda',
+                        style: TextStyle(fontSize: 12, color: mutedText),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               InkWell(
                 onTap: () => widget.onNavigateTab?.call(3),
                 child: Text(
-                  LocalizationService.txt('Buka Kalender Lengkap', 'Open Full Calendar'),
+                  'Buka Kalender Lengkap',
                   style: TextStyle(fontSize: 12, color: primary, fontWeight: FontWeight.w500),
                 ),
               ),
@@ -809,7 +813,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+      backgroundColor: isDark ? const Color(0xFF232325) : Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -890,7 +894,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       return Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                          color: isDark ? const Color(0xFF141415) : const Color(0xFFF8FAFC),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
@@ -929,7 +933,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                         ),
                                         child: Text(
                                           a.status,
-                                          style: const TextStyle(fontSize: 10, color: Colors.blueAccent, fontWeight: FontWeight.bold),
+                                          style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
                                         ),
                                       ),
                                     ],

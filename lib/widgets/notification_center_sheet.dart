@@ -109,9 +109,9 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
         child: Container(
           height: sheetHeight,
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF131A26) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            border: isDark ? const Border(top: BorderSide(color: Color(0xFF263348), width: 1)) : null,
+            border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withAlpha(isDark ? 80 : 30),
@@ -130,7 +130,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF263348) : const Color(0xFFCBD5E1),
+                color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFCBD5E1),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -325,7 +325,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
           ),
 
           const SizedBox(height: 10),
-          Divider(height: 1, color: isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0)),
+          Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
 
           // Daftar Notifikasi
           Expanded(
@@ -376,7 +376,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
         decoration: BoxDecoration(
           color: isSelected
               ? activeColor
-              : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9)),
+              : (isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9)),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
@@ -410,7 +410,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -525,7 +525,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: notification.isRead
-                ? (isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0))
+                ? (isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0))
                 : (isDark ? primary.withAlpha(120) : primary.withAlpha(80)),
             width: notification.isRead ? 1 : 1.5,
           ),

@@ -94,7 +94,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : Colors.white,
+              color: isDark ? const Color(0xFF232325) : Colors.white,
               border: Border(
                 bottom: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
               ),
@@ -143,7 +143,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                             ),
                             selected: isSelected,
                             selectedColor: primary,
-                            backgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                            backgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                             checkmarkColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             side: BorderSide(
@@ -165,7 +165,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
           // Total Count Banner
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+            color: isDark ? const Color(0xFF141415) : const Color(0xFFF1F5F9),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -241,7 +241,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF232325) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isToday
@@ -394,7 +394,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF0F172A).withAlpha(100) : const Color(0xFFF8FAFC),
+                color: isDark ? const Color(0xFF141415).withAlpha(100) : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -435,7 +435,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(existing == null ? 'Tambah Agenda Baru' : 'Edit Agenda', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           content: SizedBox(
-            width: 520,
+            width: (MediaQuery.of(context).size.width - 80).clamp(260.0, 520.0),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

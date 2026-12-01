@@ -188,9 +188,9 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF141D2E) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+            border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
           ),
           padding: EdgeInsets.only(
             left: 20, right: 20, top: 20,
@@ -202,7 +202,7 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(child: Container(width: 40, height: 4,
-                    decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+                    decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
                 const SizedBox(height: 16),
                 Text(LocalizationService.tr('pelanggaran_add'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : kTextDark)),
@@ -286,7 +286,7 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
                               alignment: Alignment.topLeft,
                               child: Material(
                                 elevation: 6,
-                                color: isDark ? const Color(0xFF1A2333) : Colors.white,
+                                color: isDark ? const Color(0xFF232325) : Colors.white,
                                 borderRadius: BorderRadius.circular(12),
                                 child: ConstrainedBox(
                                   constraints: const BoxConstraints(maxHeight: 220, maxWidth: 380),
@@ -401,9 +401,9 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
                               decoration: BoxDecoration(
                                 color: checkedJenis.contains(j.id)
                                     ? (isDark ? kAccent.withAlpha(50) : kPrimary.withAlpha(80))
-                                    : (isDark ? const Color(0xFF1B2433) : kBg),
+                                    : (isDark ? const Color(0xFF232325) : kBg),
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: checkedJenis.contains(j.id) ? kAccent : (isDark ? const Color(0xFF263348) : kPrimary)),
+                                border: Border.all(color: checkedJenis.contains(j.id) ? kAccent : (isDark ? const Color(0xFF2A2A2D) : kPrimary)),
                               ),
                               child: CheckboxListTile(
                                 title: Text(j.nama,
@@ -512,7 +512,7 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                    disabledBackgroundColor: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0),
                     disabledForegroundColor: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -568,8 +568,8 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = theme.colorScheme.primary;
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
-    final cardBorder = isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final cardBorder = isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textSub = isDark ? const Color(0xFF94A3B8) : kTextMid;
     final textMuted = isDark ? const Color(0xFF64748B) : kTextLight;
@@ -587,7 +587,7 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
               child: Container(
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF0D1424) : kPrimaryDark,
-                  border: isDark ? const Border(bottom: BorderSide(color: Color(0xFF243452))) : null,
+                  border: isDark ? const Border(bottom: BorderSide(color: Color(0xFF2A2A2D))) : null,
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Row(children: [
@@ -630,7 +630,7 @@ class _PelanggaranScreenState extends State<PelanggaranScreen> {
             // ── Search filter siswa ──
             if (_filteredByDate.isNotEmpty)
               Container(
-                color: isDark ? const Color(0xFF141D2E) : Colors.white,
+                color: isDark ? const Color(0xFF19191B) : Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: _siswa.isEmpty
                     ? const SizedBox.shrink()

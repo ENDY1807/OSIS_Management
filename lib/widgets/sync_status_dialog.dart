@@ -114,7 +114,7 @@ class _SyncStatusDialogState extends State<SyncStatusDialog> {
                     constraints: const BoxConstraints(maxWidth: 600),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF131A26) : Colors.white,
+                        color: isDark ? const Color(0xFF19191B) : Colors.white,
                         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
                         boxShadow: [
                           BoxShadow(
@@ -210,7 +210,7 @@ class _SyncStatusDialogState extends State<SyncStatusDialog> {
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                          color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),

@@ -263,11 +263,11 @@ class _ProkerScreenState extends State<ProkerScreen>
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF141D2E) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             border: isDark
                 ? const Border(
-                    top: BorderSide(color: Color(0xFF243452), width: 1))
+                    top: BorderSide(color: Color(0xFF2A2A2D), width: 1))
                 : null,
           ),
           padding: EdgeInsets.only(
@@ -286,7 +286,7 @@ class _ProkerScreenState extends State<ProkerScreen>
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF243452) : kPrimary,
+                            color: isDark ? const Color(0xFF2A2A2D) : kPrimary,
                             borderRadius: BorderRadius.circular(2)))),
                 const SizedBox(height: 16),
                 Text(
@@ -599,9 +599,9 @@ class _ProkerScreenState extends State<ProkerScreen>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final color = _statusColor(p.status);
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
     final cardBorder =
-        isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+        isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textSub = isDark ? const Color(0xFF94A3B8) : kTextMid;
 
@@ -756,7 +756,7 @@ class _ProkerScreenState extends State<ProkerScreen>
                   color: isDark ? const Color(0xFF0E1626) : kBg,
                   borderRadius: BorderRadius.circular(8),
                   border: isDark
-                      ? Border.all(color: const Color(0xFF243452))
+                      ? Border.all(color: const Color(0xFF2A2A2D))
                       : null,
                 ),
                 child: Text(p.keterangan,
@@ -843,7 +843,7 @@ class _ProkerScreenState extends State<ProkerScreen>
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF1A263D) : kPrimary.withAlpha(60),
           borderRadius: BorderRadius.circular(6),
-          border: isDark ? Border.all(color: const Color(0xFF243452)) : null,
+          border: isDark ? Border.all(color: const Color(0xFF2A2A2D)) : null,
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon,
@@ -883,7 +883,7 @@ class _ProkerScreenState extends State<ProkerScreen>
             decoration: BoxDecoration(
               color: isDark ? const Color(0xFF0D1424) : primary,
               border: isDark
-                  ? const Border(bottom: BorderSide(color: Color(0xFF243452)))
+                  ? const Border(bottom: BorderSide(color: Color(0xFF2A2A2D)))
                   : null,
             ),
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
@@ -903,7 +903,7 @@ class _ProkerScreenState extends State<ProkerScreen>
 
           if (_isSuperStaff)
             Container(
-              color: isDark ? const Color(0xFF141D2E) : Colors.white,
+              color: isDark ? const Color(0xFF19191B) : Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -941,7 +941,7 @@ class _ProkerScreenState extends State<ProkerScreen>
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(20)),
                         side: isDark && !selected
-                            ? const BorderSide(color: Color(0xFF243452))
+                            ? const BorderSide(color: Color(0xFF2A2A2D))
                             : BorderSide.none,
                         showCheckmark: false,
                       ),

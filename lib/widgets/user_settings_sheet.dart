@@ -204,7 +204,7 @@ class _UserSettingsSheetState extends State<UserSettingsSheet> {
                         color: theme.cardTheme.color,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0),
+                          color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0),
                         ),
                       ),
                       padding: const EdgeInsets.all(6),
@@ -335,7 +335,7 @@ class _UserSettingsSheetState extends State<UserSettingsSheet> {
                         color: theme.cardTheme.color,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0),
+                          color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0),
                         ),
                       ),
                       child: Column(
@@ -346,14 +346,14 @@ class _UserSettingsSheetState extends State<UserSettingsSheet> {
                             subtitle: Text('ID: ${widget.username} • Role: $role', style: TextStyle(fontSize: 11, color: isDark ? Colors.white60 : Colors.black54)),
                           ),
                           if (isAdmin) ...[
-                            Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+                            Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
                             ListTile(
                               leading: Icon(Icons.password_rounded, color: primary, size: 22),
                               title: Text(LocalizationService.tr('change_password'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                               trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
                               onTap: _showChangePasswordDialog,
                             ),
-                            Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+                            Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
                             ListTile(
                               leading: const Icon(Icons.admin_panel_settings_rounded, color: Colors.amber, size: 24),
                               title: const Text('Konfigurasi Super Admin', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.amber)),
@@ -368,7 +368,7 @@ class _UserSettingsSheetState extends State<UserSettingsSheet> {
                               },
                             ),
                           ] else ...[
-                            Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+                            Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                               child: Row(
@@ -385,7 +385,7 @@ class _UserSettingsSheetState extends State<UserSettingsSheet> {
                               ),
                             ),
                           ],
-                          Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+                          Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
                           ListTile(
                             leading: const Icon(Icons.logout_rounded, color: Colors.redAccent, size: 22),
                             title: Text(

@@ -135,7 +135,7 @@ class DynamicFormFieldBuilder {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+              color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
             ),

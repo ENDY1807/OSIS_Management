@@ -544,7 +544,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> with SingleTi
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF131A26) : Colors.white,
+              color: isDark ? const Color(0xFF19191B) : Colors.white,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _selectedAccent, width: 1.5),
             ),
@@ -591,7 +591,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> with SingleTi
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: theme.cardTheme.color, borderRadius: BorderRadius.circular(16), border: Border.all(color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0))),
+            decoration: BoxDecoration(color: theme.cardTheme.color, borderRadius: BorderRadius.circular(16), border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0))),
             child: Wrap(
               spacing: 10, runSpacing: 10,
               children: AppSettingsService.presets.map((p) {
@@ -633,7 +633,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> with SingleTi
             decoration: BoxDecoration(
               color: theme.cardTheme.color,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+              border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -656,7 +656,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> with SingleTi
                       height: 64,
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF0F172A) : Colors.grey.shade100,
+                        color: isDark ? const Color(0xFF141415) : Colors.grey.shade100,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: isDark ? const Color(0xFF334155) : Colors.grey.shade300),
                       ),
@@ -949,9 +949,9 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> with SingleTi
           // Container Tabel Sekbid
           Container(
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF141D2E) : Colors.white,
+              color: isDark ? const Color(0xFF19191B) : Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+              border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withAlpha(isDark ? 30 : 10),

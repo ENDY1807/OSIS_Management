@@ -47,10 +47,10 @@ class _KarakterSiswaScreenState extends State<KarakterSiswaScreen>
         preferredSize: const Size.fromHeight(52),
         child: Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF0F172A) : Colors.white,
+            color: isDark ? const Color(0xFF141415) : Colors.white,
             border: Border(
               bottom: BorderSide(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                color: isDark ? const Color(0xFF232325) : const Color(0xFFE2E8F0),
                 width: 1,
               ),
             ),
@@ -59,7 +59,7 @@ class _KarakterSiswaScreenState extends State<KarakterSiswaScreen>
           child: Container(
             height: 40,
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+              color: isDark ? const Color(0xFF232325) : const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(20),
             ),
             child: TabBar(

@@ -160,16 +160,16 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF141D2E) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+          border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
         ),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Row(children: [
               Container(
@@ -185,7 +185,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
               ])),
             ]),
             const SizedBox(height: 16),
-            Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+            Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
             ListTile(
               leading: const Icon(Icons.category_outlined, color: kAccent),
               title: const Text('Rekap Berdasarkan Jenis Pelanggaran', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
@@ -297,16 +297,16 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF141D2E) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+          border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
         ),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Row(children: [
               CircleAvatar(
@@ -339,7 +339,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF0E1626) : kBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: isDark ? Border.all(color: const Color(0xFF243452)) : null,
+                  border: isDark ? Border.all(color: const Color(0xFF2A2A2D)) : null,
                 ),
                 child: LayoutBuilder(
                   builder: (ctx, constraints) {
@@ -422,7 +422,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemCount: pelMatching.length,
-                      separatorBuilder: (_, i) => Divider(height: 1, color: isDark ? const Color(0xFF243452) : kPrimary),
+                      separatorBuilder: (_, i) => Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : kPrimary),
                       itemBuilder: (ctx, i) {
                         final p = pelMatching[i];
                         final s = _siswa.firstWhere((e) => e.id == p.siswaId, orElse: () => Siswa(id: '', nama: '-', kelas: '-', nis: '-'));
@@ -485,16 +485,16 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF141D2E) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+          border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
         ),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Row(children: [
               CircleAvatar(
@@ -527,7 +527,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF0E1626) : kBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: isDark ? Border.all(color: const Color(0xFF243452)) : null,
+                  border: isDark ? Border.all(color: const Color(0xFF2A2A2D)) : null,
                 ),
                 child: LayoutBuilder(
                   builder: (ctx, constraints) {
@@ -615,7 +615,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemCount: pelMatching.length,
-                      separatorBuilder: (_, i) => Divider(height: 1, color: isDark ? const Color(0xFF243452) : kPrimary),
+                      separatorBuilder: (_, i) => Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : kPrimary),
                       itemBuilder: (ctx, i) {
                         final p = pelMatching[i];
                         final s = _siswa.firstWhere((e) => e.id == p.siswaId, orElse: () => Siswa(id: '', nama: '-', kelas: '-', nis: '-'));
@@ -699,16 +699,16 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF141D2E) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+          border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
         ),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Row(children: [
               CircleAvatar(radius: 26, backgroundColor: isDark ? const Color(0xFF1A263D) : kPrimary,
@@ -736,7 +736,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemCount: pelanggaranSiswa.length,
-                      separatorBuilder: (_, i) => Divider(height: 1, color: isDark ? const Color(0xFF243452) : kPrimary),
+                      separatorBuilder: (_, i) => Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : kPrimary),
                       itemBuilder: (ctx, i) {
                         final p = pelanggaranSiswa[i];
                         final j = _jenis.firstWhere((e) => e.id == p.jenisId, orElse: () => JenisPelanggaran(id: '', nama: '-'));
@@ -811,8 +811,8 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
     final double maxY = rekapJenis.values.isEmpty ? 10.0 : (rekapJenis.values.reduce((a, b) => a > b ? a : b) + 2).toDouble();
     final double maxKelasY = sortedKelasList.isEmpty ? 10.0 : (sortedKelasList.first.value + 2).toDouble();
 
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
-    final cardBorder = isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final cardBorder = isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final chartBg = isDark ? const Color(0xFF0E1626) : kBg;
     final textTitle = isDark ? Colors.white : kTextDark;
     final textSub = isDark ? const Color(0xFF94A3B8) : kTextMid;
@@ -893,7 +893,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
               ],
             ),
           ),
-        Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+        Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
         Expanded(
           child: _loading
               ? Center(child: CircularProgressIndicator(color: primary))
@@ -1005,7 +1005,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                                             rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                                           ),
                                           gridData: FlGridData(show: true, drawVerticalLine: false,
-                                              getDrawingHorizontalLine: (_) => FlLine(color: isDark ? const Color(0xFF243452) : kPrimary, strokeWidth: 0.5)),
+                                              getDrawingHorizontalLine: (_) => FlLine(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, strokeWidth: 0.5)),
                                           borderData: FlBorderData(show: false),
                                         )),
                                       ),
@@ -1035,7 +1035,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                         decoration: BoxDecoration(
-                                          color: count > 0 ? primary : (isDark ? const Color(0xFF243452) : Colors.grey.shade300),
+                                          color: count > 0 ? primary : (isDark ? const Color(0xFF2A2A2D) : Colors.grey.shade300),
                                           borderRadius: BorderRadius.circular(20),
                                         ),
                                         child: Text('$count kali', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
@@ -1215,7 +1215,7 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
                                               rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                                             ),
                                             gridData: FlGridData(show: true, drawVerticalLine: false,
-                                                getDrawingHorizontalLine: (_) => FlLine(color: isDark ? const Color(0xFF243452) : kPrimary, strokeWidth: 0.5)),
+                                                getDrawingHorizontalLine: (_) => FlLine(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, strokeWidth: 0.5)),
                                             borderData: FlBorderData(show: false),
                                           )),
                                         ),
@@ -1300,9 +1300,9 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
         decoration: BoxDecoration(
           color: selected
               ? primary
-              : (isDark ? const Color(0xFF141D2E) : kPrimary.withAlpha(60)),
+              : (isDark ? const Color(0xFF19191B) : kPrimary.withAlpha(60)),
           borderRadius: BorderRadius.circular(20),
-          border: isDark && !selected ? Border.all(color: const Color(0xFF243452)) : null,
+          border: isDark && !selected ? Border.all(color: const Color(0xFF2A2A2D)) : null,
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 14, color: selected ? Colors.white : (isDark ? const Color(0xFF94A3B8) : kTextMid)),
@@ -1324,9 +1324,9 @@ class _RekapScreenState extends State<RekapScreen> with SingleTickerProviderStat
         decoration: BoxDecoration(
           color: isCustom
               ? (isDark ? primary : Colors.indigo)
-              : (isDark ? const Color(0xFF141D2E) : kPrimary.withAlpha(60)),
+              : (isDark ? const Color(0xFF19191B) : kPrimary.withAlpha(60)),
           borderRadius: BorderRadius.circular(20),
-          border: isDark && !isCustom ? Border.all(color: const Color(0xFF243452)) : null,
+          border: isDark && !isCustom ? Border.all(color: const Color(0xFF2A2A2D)) : null,
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.date_range, size: 14, color: isCustom ? Colors.white : (isDark ? const Color(0xFF94A3B8) : kTextMid)),

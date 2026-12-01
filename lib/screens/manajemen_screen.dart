@@ -382,16 +382,16 @@ class _ManajemenScreenState extends State<ManajemenScreen> with SingleTickerProv
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModal) => Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF141D2E) : Colors.white,
+            color: isDark ? const Color(0xFF19191B) : Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+            border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
           ),
           padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: MediaQuery.of(ctx).viewInsets.bottom + 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+              Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
               const SizedBox(height: 16),
               Text(existing == null ? 'Tambah Jenis Pelanggaran' : 'Edit Jenis',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : kTextDark)),
@@ -424,7 +424,7 @@ class _ManajemenScreenState extends State<ManajemenScreen> with SingleTickerProv
                     ),
                     backgroundColor: isDark ? const Color(0xFF0E1626) : kPrimary.withAlpha(60),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    side: isDark && !selected ? const BorderSide(color: Color(0xFF243452)) : BorderSide.none,
+                    side: isDark && !selected ? const BorderSide(color: Color(0xFF2A2A2D)) : BorderSide.none,
                     showCheckmark: false,
                   );
                 }),
@@ -484,16 +484,16 @@ class _ManajemenScreenState extends State<ManajemenScreen> with SingleTickerProv
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF141D2E) : Colors.white,
+          color: isDark ? const Color(0xFF19191B) : Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: isDark ? const Border(top: BorderSide(color: Color(0xFF243452), width: 1)) : null,
+          border: isDark ? const Border(top: BorderSide(color: Color(0xFF2A2A2D), width: 1)) : null,
         ),
         padding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: MediaQuery.of(ctx).viewInsets.bottom + 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF243452) : kPrimary, borderRadius: BorderRadius.circular(2)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? const Color(0xFF2A2A2D) : kPrimary, borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
             Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : kTextDark)),
             const SizedBox(height: 16),
@@ -539,8 +539,8 @@ class _ManajemenScreenState extends State<ManajemenScreen> with SingleTickerProv
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = theme.colorScheme.primary;
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
-    final cardBorder = isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final cardBorder = isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textSub = isDark ? const Color(0xFF94A3B8) : kTextMid;
     final textMuted = isDark ? const Color(0xFF64748B) : kTextLight;
@@ -577,7 +577,7 @@ class _ManajemenScreenState extends State<ManajemenScreen> with SingleTickerProv
         children: [
           if (_canSeeSiswa) Column(children: [
             Container(
-              color: isDark ? const Color(0xFF141D2E) : Colors.white,
+              color: isDark ? const Color(0xFF19191B) : Colors.white,
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -646,7 +646,7 @@ class _ManajemenScreenState extends State<ManajemenScreen> with SingleTickerProv
                 ],
               ),
             ),
-            Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
+            Divider(height: 1, color: isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0)),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _handleRefresh,
@@ -831,8 +831,8 @@ class _CloudStatusTabState extends State<_CloudStatusTab> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = theme.colorScheme.primary;
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
-    final cardBorder = isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final cardBorder = isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textSub = isDark ? const Color(0xFF94A3B8) : kTextMid;
 
@@ -843,15 +843,15 @@ class _CloudStatusTabState extends State<_CloudStatusTab> {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: _isLoading
-                ? (isDark ? const Color(0xFF131A26) : Colors.white)
+                ? (isDark ? const Color(0xFF19191B) : Colors.white)
                 : Color.alphaBlend(
                     (_isConnected ? const Color(0xFF059669) : const Color(0xFFD97706)).withAlpha(isDark ? 28 : 16),
-                    isDark ? const Color(0xFF131A26) : Colors.white,
+                    isDark ? const Color(0xFF19191B) : Colors.white,
                   ),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: _isLoading
-                  ? (isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0))
+                  ? (isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0))
                   : _isConnected
                       ? const Color(0xFF059669).withAlpha(140)
                       : const Color(0xFFD97706).withAlpha(140),
@@ -964,7 +964,7 @@ class _CloudStatusTabState extends State<_CloudStatusTab> {
           label: const Text('Cek Koneksi Ulang'),
           style: OutlinedButton.styleFrom(
               foregroundColor: primary,
-              side: BorderSide(color: isDark ? const Color(0xFF243452) : primary),
+              side: BorderSide(color: isDark ? const Color(0xFF2A2A2D) : primary),
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
         ),
@@ -1095,8 +1095,8 @@ class _KonfigurasiAkunTabState extends State<_KonfigurasiAkunTab> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = theme.colorScheme.primary;
-    final cardBg = isDark ? const Color(0xFF141D2E) : Colors.white;
-    final cardBorder = isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0);
+    final cardBg = isDark ? const Color(0xFF19191B) : Colors.white;
+    final cardBorder = isDark ? const Color(0xFF2A2A2D) : const Color(0xFFE2E8F0);
     final textTitle = isDark ? Colors.white : kTextDark;
     final textMuted = isDark ? const Color(0xFF64748B) : kTextLight;
 
@@ -1107,9 +1107,9 @@ class _KonfigurasiAkunTabState extends State<_KonfigurasiAkunTab> {
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF141D2E) : Colors.blue.shade50,
+            color: isDark ? const Color(0xFF19191B) : Colors.blue.shade50,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: isDark ? const Color(0xFF243452) : Colors.blue.shade200),
+            border: Border.all(color: isDark ? const Color(0xFF2A2A2D) : Colors.blue.shade200),
           ),
           child: Row(children: [
             Icon(Icons.cloud_sync_rounded, color: primary, size: 22),
