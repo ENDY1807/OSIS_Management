@@ -43,6 +43,7 @@ void main() {
   test('LocalizationService translations work', () {
     expect(LocalizationService.tr('app_title'), 'OSIS Management');
     expect(LocalizationService.tr('theme_dark'), 'Dark Mode');
+    expect(LocalizationService.txt('Beranda', 'Home'), 'Beranda');
   });
 
   test('hashPassword and verifyPassword support salted sha256 and legacy', () {

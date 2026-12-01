@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
+import '../services/localization_service.dart';
 
 class EvaluasiScreen extends StatefulWidget {
   final String username;
@@ -95,10 +96,10 @@ class _EvaluasiScreenState extends State<EvaluasiScreen>
             labelColor: primary,
             unselectedLabelColor: isDark ? Colors.white60 : Colors.black54,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-            tabs: const [
-              Tab(icon: Icon(Icons.rate_review_rounded, size: 18), text: 'Evaluasi Proker'),
-              Tab(icon: Icon(Icons.analytics_rounded, size: 18), text: 'Penilaian & Rekap Tahunan'),
-              Tab(icon: Icon(Icons.history_edu_rounded, size: 18), text: 'Riwayat Aktivitas'),
+            tabs: [
+              Tab(icon: const Icon(Icons.rate_review_rounded, size: 18), text: LocalizationService.txt('Evaluasi Proker', 'Work Plan Evaluation')),
+              Tab(icon: const Icon(Icons.analytics_rounded, size: 18), text: LocalizationService.txt('Penilaian & Rekap Tahunan', 'Annual Performance Recap')),
+              Tab(icon: const Icon(Icons.history_edu_rounded, size: 18), text: LocalizationService.txt('Riwayat Aktivitas', 'Activity History')),
             ],
           ),
         ),

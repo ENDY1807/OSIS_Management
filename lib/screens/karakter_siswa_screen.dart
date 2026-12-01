@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/localization_service.dart';
 import 'pelanggaran_screen.dart';
 import 'kebaikan_screen.dart';
 class KarakterSiswaScreen extends StatefulWidget {
@@ -85,14 +86,14 @@ class _KarakterSiswaScreenState extends State<KarakterSiswaScreen>
               labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
               unselectedLabelStyle:
                   const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
-              tabs: const [
+              tabs: [
                 Tab(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.warning_amber_rounded, size: 16),
-                      SizedBox(width: 6),
-                      Text('Pelanggaran Siswa'),
+                      const Icon(Icons.warning_amber_rounded, size: 16),
+                      const SizedBox(width: 6),
+                      Text(LocalizationService.txt('Pelanggaran Siswa', 'Student Violations')),
                     ],
                   ),
                 ),
@@ -100,9 +101,9 @@ class _KarakterSiswaScreenState extends State<KarakterSiswaScreen>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.volunteer_activism_rounded, size: 16),
-                      SizedBox(width: 6),
-                      Text('Catatan Kebaikan'),
+                      const Icon(Icons.volunteer_activism_rounded, size: 16),
+                      const SizedBox(width: 6),
+                      Text(LocalizationService.txt('Catatan Kebaikan', 'Kindness Notes')),
                     ],
                   ),
                 ),

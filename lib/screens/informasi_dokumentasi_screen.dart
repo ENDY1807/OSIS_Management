@@ -6,6 +6,7 @@ import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
 import '../services/notification_service.dart';
+import '../services/localization_service.dart';
 
 class InformasiDokumentasiScreen extends StatefulWidget {
   final String username;
@@ -106,9 +107,9 @@ class _InformasiDokumentasiScreenState extends State<InformasiDokumentasiScreen>
             labelColor: primary,
             unselectedLabelColor: isDark ? Colors.white60 : Colors.black54,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
-            tabs: const [
-              Tab(icon: Icon(Icons.campaign_rounded, size: 18), text: 'Informasi & Pengumuman'),
-              Tab(icon: Icon(Icons.photo_library_rounded, size: 18), text: 'Dokumentasi Kegiatan'),
+            tabs: [
+              Tab(icon: const Icon(Icons.campaign_rounded, size: 18), text: LocalizationService.txt('Informasi & Pengumuman', 'News & Announcements')),
+              Tab(icon: const Icon(Icons.photo_library_rounded, size: 18), text: LocalizationService.txt('Dokumentasi Kegiatan', 'Event Documentation')),
             ],
           ),
         ),

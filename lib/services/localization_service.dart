@@ -12,6 +12,9 @@ class LocalizationService {
   static const _keyLanguage = 'selected_language';
   static final ValueNotifier<Locale> currentLocale = ValueNotifier(const Locale('id'));
 
+  static bool get isEn => currentLocale.value.languageCode == 'en';
+  static String txt(String id, String en) => isEn ? en : id;
+
   static const List<AppLanguage> allSupportedLanguages = [
     AppLanguage(code: 'id', name: 'Bahasa Indonesia', flag: 'ID'),
     AppLanguage(code: 'en', name: 'English (US)', flag: 'EN'),

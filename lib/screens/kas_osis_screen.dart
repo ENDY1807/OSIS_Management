@@ -10,6 +10,7 @@ import '../services/auth_service.dart';
 import '../services/sync_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/pdf_service.dart';
+import '../services/localization_service.dart';
 import '../widgets/nusantara_decorations.dart';
 
 class KasOsisScreen extends StatefulWidget {
@@ -1417,22 +1418,22 @@ class _KasOsisScreenState extends State<KasOsisScreen>
               labelColor: isDark ? Colors.white : const Color(0xFF0F172A),
               unselectedLabelColor: isDark ? Colors.white54 : Colors.black54,
               labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-              tabs: const [
+              tabs: [
                 Tab(
-                  icon: Icon(Icons.check_box_outlined, size: 18),
-                  text: 'Ceklis Kas Bendahara',
+                  icon: const Icon(Icons.check_box_outlined, size: 18),
+                  text: LocalizationService.txt('Ceklis Kas Bendahara', 'Treasury Checklist'),
                 ),
                 Tab(
-                  icon: Icon(Icons.how_to_reg_rounded, size: 18),
-                  text: 'Absensi OSIS',
+                  icon: const Icon(Icons.how_to_reg_rounded, size: 18),
+                  text: LocalizationService.txt('Absensi OSIS', 'Attendance'),
                 ),
                 Tab(
-                  icon: Icon(Icons.account_balance_wallet_rounded, size: 18),
-                  text: 'Buku Kas & Saldo',
+                  icon: const Icon(Icons.account_balance_wallet_rounded, size: 18),
+                  text: LocalizationService.txt('Buku Kas & Saldo', 'Cashbook & Balance'),
                 ),
                 Tab(
-                  icon: Icon(Icons.groups_rounded, size: 18),
-                  text: 'Anggota OSIS',
+                  icon: const Icon(Icons.groups_rounded, size: 18),
+                  text: LocalizationService.txt('Anggota OSIS', 'Members'),
                 ),
               ],
             ),

@@ -5,6 +5,7 @@ import 'package:fl_chart/fl_chart.dart';
 import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/sync_service.dart';
+import '../services/localization_service.dart';
 
 class DashboardScreen extends StatefulWidget {
   final String username;
@@ -156,38 +157,38 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
         final cards = [
           _buildMetricTile(
-            title: 'Saldo Kas OSIS',
+            title: LocalizationService.txt('Saldo Kas OSIS', 'Treasury Balance'),
             value: _currencyFmt.format(_saldoKas),
             icon: Icons.account_balance_wallet_rounded,
             color: const Color(0xFF059669),
-            subtitle: 'Transparansi Keuangan',
+            subtitle: LocalizationService.txt('Transparansi Keuangan', 'Financial Transparency'),
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(5),
           ),
           _buildMetricTile(
-            title: 'Total Pengurus',
-            value: '${_anggotaList.length} Anggota',
+            title: LocalizationService.txt('Total Pengurus', 'Total Members'),
+            value: '${_anggotaList.length} ${LocalizationService.txt('Anggota', 'Members')}',
             icon: Icons.groups_rounded,
             color: const Color(0xFF2563EB),
-            subtitle: '${_anggotaList.where((a) => a.aktif).length} Pengurus Aktif',
+            subtitle: '${_anggotaList.where((a) => a.aktif).length} ${LocalizationService.txt('Aktif', 'Active')}',
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(1),
           ),
           _buildMetricTile(
-            title: 'Program Kerja',
+            title: LocalizationService.txt('Program Kerja', 'Work Plan'),
             value: '$_prokerSelesai / ${_prokerList.length}',
             icon: Icons.task_alt_rounded,
             color: const Color(0xFF7C3AED),
-            subtitle: '$_prokerBerjalan Sedang Berjalan',
+            subtitle: '$_prokerBerjalan ${LocalizationService.txt('Sedang Berjalan', 'In Progress')}',
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(2),
           ),
           _buildMetricTile(
-            title: 'Agenda Terdekat',
-            value: '${_agendaList.where((a) => a.status != 'Selesai').length} Kegiatan',
+            title: LocalizationService.txt('Agenda Terdekat', 'Upcoming Agenda'),
+            value: '${_agendaList.where((a) => a.status != 'Selesai').length} ${LocalizationService.txt('Kegiatan', 'Events')}',
             icon: Icons.event_available_rounded,
             color: const Color(0xFFD97706),
-            subtitle: 'Kalender & Rapat OSIS',
+            subtitle: LocalizationService.txt('Kalender & Rapat OSIS', 'Calendar & Meetings'),
             isDark: isDark,
             onTap: () => widget.onNavigateTab?.call(3),
           ),
@@ -314,7 +315,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             alignment: Alignment.center,
             children: [
               Text(
-                'Tren Program Kerja OSIS - Area Chart',
+                LocalizationService.txt('Tren Program Kerja OSIS', 'Work Plan Progress Trend'),
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
@@ -358,7 +359,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Target Rencana ($total)',
+                    '${LocalizationService.txt('Target Rencana', 'Planned')} ($total)',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -381,7 +382,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Realisasi Selesai ($selesai)',
+                    '${LocalizationService.txt('Realisasi Selesai', 'Completed')} ($selesai)',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -637,7 +638,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
           // Days of Week Header
           Row(
-            children: const ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+            children: (LocalizationService.isEn
+                    ? const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                    : const ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'])
                 .map(
                   (d) => Expanded(
                     child: Center(

@@ -246,17 +246,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  List<Widget> get _screens => [
-    DashboardScreen(key: ValueKey('dash_$_username'), username: _username, onNavigateTab: _onTabSelected),
-    ProfilOsisScreen(key: ValueKey('profil_$_username'), username: _username),
-    ProkerScreen(key: ValueKey('proker_${_username}_${LocalizationService.currentLocale.value.languageCode}'), username: _username),
-    AgendaScreen(key: ValueKey('agenda_$_username'), username: _username),
-    AdministrasiScreen(key: _administrasiKey, username: _username),
-    KasOsisScreen(key: ValueKey('kas_${_username}_${LocalizationService.currentLocale.value.languageCode}'), username: _username),
-    InformasiDokumentasiScreen(key: ValueKey('infodok_$_username'), username: _username),
-    EvaluasiScreen(key: ValueKey('evaluasi_$_username'), username: _username),
-    KarakterSiswaScreen(key: ValueKey('karakter_${_username}_${LocalizationService.currentLocale.value.languageCode}'), username: _username),
-  ];
+  List<Widget> get _screens {
+    final lang = LocalizationService.currentLocale.value.languageCode;
+    return [
+      DashboardScreen(key: ValueKey('dash_${_username}_$lang'), username: _username, onNavigateTab: _onTabSelected),
+      ProfilOsisScreen(key: ValueKey('profil_${_username}_$lang'), username: _username),
+      ProkerScreen(key: ValueKey('proker_${_username}_$lang'), username: _username),
+      AgendaScreen(key: ValueKey('agenda_${_username}_$lang'), username: _username),
+      AdministrasiScreen(key: _administrasiKey, username: _username),
+      KasOsisScreen(key: ValueKey('kas_${_username}_$lang'), username: _username),
+      InformasiDokumentasiScreen(key: ValueKey('infodok_${_username}_$lang'), username: _username),
+      EvaluasiScreen(key: ValueKey('evaluasi_${_username}_$lang'), username: _username),
+      KarakterSiswaScreen(key: ValueKey('karakter_${_username}_$lang'), username: _username),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -266,15 +269,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final isDesktop = MediaQuery.of(context).size.width >= 800;
 
     final navItems = [
-      (title: 'Beranda',           icon: Icons.dashboard_outlined,             activeIcon: Icons.dashboard_rounded),
-      (title: 'Profil & Pengurus', icon: Icons.badge_outlined,                 activeIcon: Icons.badge_rounded),
-      (title: 'Program Kerja',     icon: Icons.assignment_outlined,            activeIcon: Icons.assignment_rounded),
-      (title: 'Kalender & Agenda', icon: Icons.calendar_month_outlined,        activeIcon: Icons.calendar_month_rounded),
-      (title: 'Administrasi',      icon: Icons.folder_shared_outlined,         activeIcon: Icons.folder_shared_rounded),
-      (title: 'Kas & Absensi',     icon: Icons.account_balance_wallet_outlined, activeIcon: Icons.account_balance_wallet_rounded),
-      (title: 'Pengumuman & Media',icon: Icons.campaign_outlined,              activeIcon: Icons.campaign_rounded),
-      (title: 'Evaluasi & Rekap',  icon: Icons.rate_review_outlined,           activeIcon: Icons.rate_review_rounded),
-      (title: 'Karakter Siswa',    icon: Icons.verified_user_outlined,         activeIcon: Icons.verified_user_rounded),
+      (title: LocalizationService.txt('Beranda', 'Home'),                    icon: Icons.dashboard_outlined,             activeIcon: Icons.dashboard_rounded),
+      (title: LocalizationService.txt('Profil & Pengurus', 'Profile & Team'), icon: Icons.badge_outlined,                 activeIcon: Icons.badge_rounded),
+      (title: LocalizationService.txt('Program Kerja', 'Work Plan'),          icon: Icons.assignment_outlined,            activeIcon: Icons.assignment_rounded),
+      (title: LocalizationService.txt('Kalender & Agenda', 'Calendar & Agenda'), icon: Icons.calendar_month_outlined,     activeIcon: Icons.calendar_month_rounded),
+      (title: LocalizationService.txt('Administrasi', 'Administration'),      icon: Icons.folder_shared_outlined,         activeIcon: Icons.folder_shared_rounded),
+      (title: LocalizationService.txt('Kas & Absensi', 'Treasury & Attendance'), icon: Icons.account_balance_wallet_outlined, activeIcon: Icons.account_balance_wallet_rounded),
+      (title: LocalizationService.txt('Pengumuman & Media', 'News & Media'),  icon: Icons.campaign_outlined,              activeIcon: Icons.campaign_rounded),
+      (title: LocalizationService.txt('Evaluasi & Rekap', 'Evaluation & Recap'), icon: Icons.rate_review_outlined,        activeIcon: Icons.rate_review_rounded),
+      (title: LocalizationService.txt('Karakter Siswa', 'Student Character'), icon: Icons.verified_user_outlined,         activeIcon: Icons.verified_user_rounded),
     ];
 
     if (isDesktop) {
@@ -559,20 +562,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // Menu grouped into clear categories
     final menuCategories = [
       (
-        title: 'MENU UTAMA',
-        indices: [0, 1], // Beranda, Profil & Pengurus
+        title: LocalizationService.txt('MENU UTAMA', 'MAIN MENU'),
+        indices: [0, 1],
       ),
       (
-        title: 'PROGRAM & KEGIATAN',
-        indices: [2, 3, 6], // Program Kerja, Kalender & Agenda, Pengumuman & Media
+        title: LocalizationService.txt('PROGRAM & KEGIATAN', 'PROGRAMS & EVENTS'),
+        indices: [2, 3, 6],
       ),
       (
-        title: 'TATA KELOLA & KEUANGAN',
-        indices: [4, 5], // Administrasi, Kas & Absensi
+        title: LocalizationService.txt('TATA KELOLA & KEUANGAN', 'ADMIN & TREASURY'),
+        indices: [4, 5],
       ),
       (
-        title: 'EVALUASI & MONITORING',
-        indices: [7, 8], // Evaluasi & Rekap, Karakter Siswa
+        title: LocalizationService.txt('EVALUASI & MONITORING', 'EVALUATION & DISCIPLINE'),
+        indices: [7, 8],
       ),
     ];
 

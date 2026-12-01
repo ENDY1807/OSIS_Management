@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
+import '../services/localization_service.dart';
 
 class AgendaScreen extends StatefulWidget {
   final String username;
@@ -103,7 +104,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                 TextField(
                   controller: _searchCtrl,
                   decoration: InputDecoration(
-                    hintText: 'Cari agenda rapat, kegiatan, lomba, lokasi...',
+                    hintText: LocalizationService.txt('Cari agenda rapat, kegiatan, lomba, lokasi...', 'Search meetings, events, competitions, locations...'),
                     prefixIcon: const Icon(Icons.search, size: 20),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
@@ -124,7 +125,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      const Text('Kategori: ', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey)),
+                      Text(LocalizationService.txt('Kategori: ', 'Category: '), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey)),
                       ...['Semua', 'Rapat OSIS', 'Kegiatan Sekolah', 'Perlombaan', 'Kegiatan Bidang', 'Agenda Tahunan'].map((cat) {
                         final isSelected = _filterKategori == cat;
                         return Padding(

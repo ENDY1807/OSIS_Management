@@ -4,6 +4,7 @@ import '../models/models.dart';
 import '../services/data_service.dart';
 import '../services/auth_service.dart';
 import '../services/pdf_service.dart';
+import '../services/localization_service.dart';
 import 'arsip_screen.dart';
 
 class AdministrasiScreen extends StatefulWidget {
@@ -116,9 +117,9 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
             labelColor: primary,
             unselectedLabelColor: isDark ? Colors.white60 : Colors.black54,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
-            tabs: const [
-              Tab(icon: Icon(Icons.folder_shared_rounded, size: 18), text: 'Surat & Arsip Dokumen'),
-              Tab(icon: Icon(Icons.inventory_2_rounded, size: 18), text: 'Daftar Inventaris OSIS'),
+            tabs: [
+              Tab(icon: const Icon(Icons.folder_shared_rounded, size: 18), text: LocalizationService.txt('Surat & Arsip Dokumen', 'Letters & Document Archive')),
+              Tab(icon: const Icon(Icons.inventory_2_rounded, size: 18), text: LocalizationService.txt('Daftar Inventaris OSIS', 'Inventory List')),
             ],
           ),
         ),

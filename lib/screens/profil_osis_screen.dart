@@ -10,6 +10,7 @@ import '../services/data_service.dart';
 import '../services/auth_service.dart';
 import '../services/pdf_service.dart';
 import '../services/app_settings_service.dart';
+import '../services/localization_service.dart';
 
 class ProfilOsisScreen extends StatefulWidget {
   final String username;
@@ -123,9 +124,9 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
             labelColor: primary,
             unselectedLabelColor: isDark ? Colors.white60 : Colors.black54,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
-            tabs: const [
-              Tab(icon: Icon(Icons.account_balance_rounded, size: 18), text: 'Profil Organisasi'),
-              Tab(icon: Icon(Icons.people_alt_rounded, size: 18), text: 'Data Pengurus OSIS'),
+            tabs: [
+              Tab(icon: const Icon(Icons.account_balance_rounded, size: 18), text: LocalizationService.txt('Profil Organisasi', 'Organization Profile')),
+              Tab(icon: const Icon(Icons.people_alt_rounded, size: 18), text: LocalizationService.txt('Data Pengurus OSIS', 'Committee Members')),
             ],
           ),
         ),
@@ -492,7 +493,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                   const Icon(Icons.account_tree_rounded, color: Colors.purpleAccent, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Struktur Organisasi OSIS',
+                    LocalizationService.txt('Struktur Organisasi OSIS', 'Organization Structure'),
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -504,14 +505,14 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Row(
                 children: [
                   Text(
-                    'Masa ${_profil.masaBakti}',
+                    '${LocalizationService.txt('Masa', 'Term')} ${_profil.masaBakti}',
                     style: const TextStyle(fontSize: 11, color: Colors.grey),
                   ),
                   if (_canManage) ...[
                     const SizedBox(width: 4),
                     IconButton(
                       icon: const Icon(Icons.edit_note_rounded, color: Colors.purpleAccent),
-                      tooltip: 'Sesuaikan Pejabat Organisasi',
+                      tooltip: LocalizationService.txt('Sesuaikan Pejabat Organisasi', 'Edit Structure'),
                       onPressed: _showEditStrukturOrganisasiDialog,
                     ),
                   ],
@@ -524,7 +525,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           // 1. Kepala Sekolah
           Center(
             child: _buildOrgCard(
-              'Kepala Sekolah',
+              LocalizationService.txt('Kepala Sekolah', 'Principal'),
               _profil.namaKepsek,
               Colors.deepPurple,
               Icons.admin_panel_settings_rounded,
@@ -536,7 +537,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           // 2. Pembina
           Center(
             child: _buildOrgCard(
-              'Pembina',
+              LocalizationService.txt('Pembina', 'Advisor'),
               _profil.namaPembina,
               Colors.purple,
               Icons.supervisor_account_rounded,
@@ -548,7 +549,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           // 3. Ketua OSIS
           Center(
             child: _buildOrgCard(
-              'Ketua OSIS',
+              LocalizationService.txt('Ketua OSIS', 'President'),
               _profil.namaKetua,
               Colors.indigo,
               Icons.workspace_premium_rounded,
@@ -562,7 +563,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
             children: [
               Expanded(
                 child: _buildOrgCard(
-                  'Wakil Ketua OSIS 1',
+                  LocalizationService.txt('Wakil Ketua OSIS 1', 'Vice President 1'),
                   _profil.namaWakil,
                   Colors.blue,
                   Icons.military_tech_rounded,
@@ -572,7 +573,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               const SizedBox(width: 10),
               Expanded(
                 child: _buildOrgCard(
-                  'Wakil Ketua OSIS 2',
+                  LocalizationService.txt('Wakil Ketua OSIS 2', 'Vice President 2'),
                   _profil.namaWakil2,
                   Colors.lightBlue,
                   Icons.shield_rounded,
@@ -588,7 +589,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
             children: [
               Expanded(
                 child: _buildOrgCard(
-                  'Sekretaris 1',
+                  LocalizationService.txt('Sekretaris 1', 'Secretary 1'),
                   _profil.namaSekretaris,
                   Colors.teal,
                   Icons.history_edu_rounded,
@@ -598,7 +599,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               const SizedBox(width: 10),
               Expanded(
                 child: _buildOrgCard(
-                  'Bendahara 1',
+                  LocalizationService.txt('Bendahara 1', 'Treasurer 1'),
                   _profil.namaBendahara,
                   Colors.green,
                   Icons.account_balance_wallet_rounded,
@@ -614,7 +615,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
             children: [
               Expanded(
                 child: _buildOrgCard(
-                  'Sekretaris 2',
+                  LocalizationService.txt('Sekretaris 2', 'Secretary 2'),
                   _profil.namaSekretaris2,
                   Colors.teal.shade700,
                   Icons.rate_review_rounded,
@@ -624,7 +625,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               const SizedBox(width: 10),
               Expanded(
                 child: _buildOrgCard(
-                  'Bendahara 2',
+                  LocalizationService.txt('Bendahara 2', 'Treasurer 2'),
                   _profil.namaBendahara2,
                   Colors.green.shade700,
                   Icons.monetization_on_rounded,
@@ -639,12 +640,12 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'SEKSI BIDANG (SEKBID 1 - 10):',
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey),
+              Text(
+                LocalizationService.txt('SEKSI BIDANG (SEKBID 1 - 10):', 'DIVISIONS (SEKBID 1 - 10):'),
+                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey),
               ),
               Text(
-                'Ketuk card untuk melihat struktur Sekbid',
+                LocalizationService.txt('Ketuk card untuk melihat struktur Sekbid', 'Tap card to view division structure'),
                 style: TextStyle(fontSize: 10.5, fontStyle: FontStyle.italic, color: isDark ? Colors.white60 : Colors.black54),
               ),
             ],

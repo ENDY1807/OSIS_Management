@@ -704,7 +704,7 @@ class _KebaikanScreenState extends State<KebaikanScreen> {
                           onTapOutside: (_) => fn.unfocus(),
                           style: TextStyle(color: isDark ? Colors.white : Colors.black87),
                           decoration: InputDecoration(
-                            hintText: 'Cari siswa yang tercatat kebaikan...',
+                            hintText: LocalizationService.txt('Cari siswa yang tercatat kebaikan...', 'Search student with kindness notes...'),
                             hintStyle: TextStyle(color: isDark ? const Color(0xFF94A3B8) : Colors.black38),
                             prefixIcon: const Icon(Icons.search, size: 20, color: kebaikanGreen),
                             isDense: true,
@@ -785,7 +785,7 @@ class _KebaikanScreenState extends State<KebaikanScreen> {
                                         Icon(Icons.check_circle_outline, size: 72, color: textMuted),
                                         const SizedBox(height: 16),
                                         Text(
-                                          'Catatan sedang kosong',
+                                          LocalizationService.txt('Catatan sedang kosong', 'No kindness notes yet'),
                                           style: TextStyle(fontSize: 16, color: textSub),
                                           textAlign: TextAlign.center,
                                         ),
@@ -854,7 +854,7 @@ class _KebaikanScreenState extends State<KebaikanScreen> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  'Kelas $kelas • ${kebSiswa.length} kebaikan',
+                                                  '${LocalizationService.txt('Kelas', 'Class')} $kelas • ${kebSiswa.length} ${LocalizationService.txt('kebaikan', 'notes')}',
                                                   style: TextStyle(fontSize: 11, color: textMuted),
                                                 ),
                                               ],
