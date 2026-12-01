@@ -463,16 +463,15 @@ class LocalizationService {
   };
 
   static Future<void> init() async {
+    currentLocale.value = const Locale('id');
     final prefs = await SharedPreferences.getInstance();
-    final langCode = prefs.getString(_keyLanguage) ?? 'id';
-    currentLocale.value = Locale(_localizedValues.containsKey(langCode) ? langCode : 'id');
+    await prefs.setString(_keyLanguage, 'id');
   }
 
   static Future<void> setLanguage(String langCode) async {
-    final code = _localizedValues.containsKey(langCode) ? langCode : 'id';
-    currentLocale.value = Locale(code);
+    currentLocale.value = const Locale('id');
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_keyLanguage, code);
+    await prefs.setString(_keyLanguage, 'id');
   }
 
   static String tr(String key) {

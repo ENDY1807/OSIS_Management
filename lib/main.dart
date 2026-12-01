@@ -373,29 +373,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               tooltip: LocalizationService.tr('nav_manajemen'),
                             ),
 
-                          // 4. Quick Language Switcher
-                          InkWell(
-                            onTap: () {
-                              final cur = LocalizationService.currentLocale.value.languageCode;
-                              LocalizationService.setLanguage(cur == 'id' ? 'en' : 'id');
-                            },
-                            borderRadius: BorderRadius.circular(16),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                              decoration: BoxDecoration(
-                                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Text(
-                                LocalizationService.currentLocale.value.languageCode == 'id' ? 'ID' : 'EN',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDark ? Colors.white70 : const Color(0xFF334155),
-                                ),
-                              ),
-                            ),
-                          ),
                           const SizedBox(width: 4),
 
                           // 5. Quick Theme Toggle
@@ -762,30 +739,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           AppSettingsService.setThemeMode(newMode);
                         },
                         splashRadius: 18,
-                      ),
-
-                      // Quick Language Switcher
-                      InkWell(
-                        onTap: () {
-                          final cur = LocalizationService.currentLocale.value.languageCode;
-                          LocalizationService.setLanguage(cur == 'id' ? 'en' : 'id');
-                        },
-                        borderRadius: BorderRadius.circular(14),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Text(
-                            LocalizationService.currentLocale.value.languageCode == 'id' ? 'ID' : 'EN',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white70 : const Color(0xFF334155),
-                            ),
-                          ),
-                        ),
                       ),
 
                       // Manajemen (jika ada akses)

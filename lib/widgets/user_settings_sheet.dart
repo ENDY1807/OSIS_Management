@@ -319,73 +319,7 @@ class _UserSettingsSheetState extends State<UserSettingsSheet> {
                       ),
                     ],
 
-                    // SECTION 2: BAHASA (DYNAMIC MULTI-LANGUAGE DARI ADMIN)
-                    Text(
-                      LocalizationService.tr('language').toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.8,
-                        color: primary,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    ValueListenableBuilder<List<String>>(
-                      valueListenable: AppSettingsService.enabledLanguagesNotifier,
-                      builder: (context, enabledCodes, _) {
-                        final available = LocalizationService.allSupportedLanguages
-                            .where((l) => enabledCodes.contains(l.code))
-                            .toList();
-                        final listToShow = available.isNotEmpty ? available : [LocalizationService.allSupportedLanguages.first];
-
-                        return Container(
-                          decoration: BoxDecoration(
-                            color: theme.cardTheme.color,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0),
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              for (int i = 0; i < listToShow.length; i++) ...[
-                                if (i > 0)
-                                  Divider(height: 1, color: isDark ? const Color(0xFF243452) : const Color(0xFFE2E8F0)),
-                                ListTile(
-                                  leading: Container(
-                                    width: 34,
-                                    height: 34,
-                                    decoration: BoxDecoration(
-                                      color: primary.withAlpha(25),
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(color: primary.withAlpha(70)),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        listToShow[i].flag,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 12,
-                                          color: primary,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  title: Text(listToShow[i].name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-                                  trailing: currentLocale.languageCode == listToShow[i].code
-                                      ? Icon(Icons.check_circle_rounded, color: primary, size: 20)
-                                      : Icon(Icons.radio_button_unchecked_rounded, color: Colors.grey.shade400, size: 20),
-                                  onTap: () => LocalizationService.setLanguage(listToShow[i].code),
-                                ),
-                              ],
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-
-                    // SECTION 3: AKUN & KEAMANAN
+                    // SECTION 2: AKUN & KEAMANAN
                     Text(
                       'AKUN & KEAMANAN',
                       style: TextStyle(

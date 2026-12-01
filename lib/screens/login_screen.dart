@@ -198,37 +198,13 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    InkWell(
-                                      onTap: () {
-                                        final current = LocalizationService.currentLocale.value.languageCode;
-                                        LocalizationService.setLanguage(current == 'id' ? 'en' : 'id');
-                                      },
-                                      borderRadius: BorderRadius.circular(6),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                        decoration: BoxDecoration(
-                                          color: isDark ? const Color(0xFF232325) : const Color(0xFFF4F4F5),
-                                          borderRadius: BorderRadius.circular(6),
-                                          border: Border.all(color: hairline),
-                                        ),
-                                        child: Text(
-                                          LocalizationService.currentLocale.value.languageCode == 'id' ? 'ID' : 'EN',
-                                          style: TextStyle(
-                                            color: secondaryText,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
                                     IconButton(
                                       icon: Icon(
                                         isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                                         color: secondaryText,
                                         size: 18,
                                       ),
-                                      tooltip: LocalizationService.txt('Ganti Tema', 'Switch Theme'),
+                                      tooltip: 'Ganti Tema',
                                       onPressed: () {
                                         final newMode = isDark ? ThemeMode.light : ThemeMode.dark;
                                         AppSettingsService.setThemeMode(newMode);
@@ -360,37 +336,12 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 height: h - MediaQuery.of(context).padding.top,
                 child: Column(
                 children: [
-                  // Top controls (Quick Theme & Lang)
+                  // Top controls (Quick Theme)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        // Language switcher button
-                        InkWell(
-                          onTap: () {
-                            final current = LocalizationService.currentLocale.value.languageCode;
-                            LocalizationService.setLanguage(current == 'id' ? 'en' : 'id');
-                          },
-                          borderRadius: BorderRadius.circular(6),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF232325) : const Color(0xFFF4F4F5),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: hairline),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  LocalizationService.currentLocale.value.languageCode == 'id' ? 'ID' : 'EN',
-                                  style: TextStyle(color: secondaryText, fontSize: 12, fontWeight: FontWeight.w500),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
                         // Dark/Light switcher button
                         IconButton(
                           icon: Icon(
@@ -398,7 +349,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                             color: secondaryText,
                             size: 20,
                           ),
-                          tooltip: LocalizationService.txt('Ganti Tema', 'Switch Theme'),
+                          tooltip: 'Ganti Tema',
                           onPressed: () {
                             final newMode = isDark ? ThemeMode.light : ThemeMode.dark;
                             AppSettingsService.setThemeMode(newMode);
