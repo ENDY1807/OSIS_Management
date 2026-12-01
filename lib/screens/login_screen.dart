@@ -174,14 +174,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 28),
-                                _buildDesktopFeaturePill(Icons.assignment_rounded, 'Program Kerja & Laporan Kegiatan'),
-                                const SizedBox(height: 10),
-                                _buildDesktopFeaturePill(Icons.folder_shared_rounded, 'Arsip Dokumen Digital Cloud'),
-                                const SizedBox(height: 10),
-                                _buildDesktopFeaturePill(Icons.warning_amber_rounded, 'Monitoring Pelanggaran & Presensi'),
-                                const SizedBox(height: 10),
-                                _buildDesktopFeaturePill(Icons.cloud_sync_rounded, 'Sinkronisasi Otomatis & Mode Offline'),
                               ],
                             ),
                           ),
@@ -573,30 +565,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     ),
   );
 }
-
-  Widget _buildDesktopFeaturePill(IconData icon, String label) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white.withAlpha(20),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withAlpha(30)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: Colors.white, size: 16),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              label,
-              style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget _inputBox({
     required TextEditingController controller,
