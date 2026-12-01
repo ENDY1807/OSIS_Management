@@ -1,6 +1,6 @@
 {
-    "name": "osis_jurnal",
-    "short_name": "osis_jurnal",
+    "name": "OSIS Management",
+    "short_name": "OSIS",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

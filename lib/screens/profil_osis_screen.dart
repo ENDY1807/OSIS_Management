@@ -525,7 +525,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           Center(
             child: _buildOrgCard(
               'Kepala Sekolah',
-              _profil.namaKepsek.isEmpty ? '- Belum Diisi -' : _profil.namaKepsek,
+              _profil.namaKepsek,
               Colors.deepPurple,
               Icons.admin_panel_settings_rounded,
               isDark,
@@ -537,7 +537,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           Center(
             child: _buildOrgCard(
               'Pembina',
-              _profil.namaPembina.isEmpty ? '- Belum Diisi -' : _profil.namaPembina,
+              _profil.namaPembina,
               Colors.purple,
               Icons.supervisor_account_rounded,
               isDark,
@@ -549,7 +549,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           Center(
             child: _buildOrgCard(
               'Ketua OSIS',
-              _profil.namaKetua.isEmpty ? '- Belum Diisi -' : _profil.namaKetua,
+              _profil.namaKetua,
               Colors.indigo,
               Icons.workspace_premium_rounded,
               isDark,
@@ -563,7 +563,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Expanded(
                 child: _buildOrgCard(
                   'Wakil Ketua OSIS 1',
-                  _profil.namaWakil.isEmpty ? '- Belum Diisi -' : _profil.namaWakil,
+                  _profil.namaWakil,
                   Colors.blue,
                   Icons.military_tech_rounded,
                   isDark,
@@ -573,7 +573,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Expanded(
                 child: _buildOrgCard(
                   'Wakil Ketua OSIS 2',
-                  _profil.namaWakil2.isEmpty ? '- Belum Diisi -' : _profil.namaWakil2,
+                  _profil.namaWakil2,
                   Colors.lightBlue,
                   Icons.shield_rounded,
                   isDark,
@@ -589,7 +589,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Expanded(
                 child: _buildOrgCard(
                   'Sekretaris 1',
-                  _profil.namaSekretaris.isEmpty ? '- Belum Diisi -' : _profil.namaSekretaris,
+                  _profil.namaSekretaris,
                   Colors.teal,
                   Icons.history_edu_rounded,
                   isDark,
@@ -599,7 +599,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Expanded(
                 child: _buildOrgCard(
                   'Bendahara 1',
-                  _profil.namaBendahara.isEmpty ? '- Belum Diisi -' : _profil.namaBendahara,
+                  _profil.namaBendahara,
                   Colors.green,
                   Icons.account_balance_wallet_rounded,
                   isDark,
@@ -615,7 +615,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Expanded(
                 child: _buildOrgCard(
                   'Sekretaris 2',
-                  _profil.namaSekretaris2.isEmpty ? '- Belum Diisi -' : _profil.namaSekretaris2,
+                  _profil.namaSekretaris2,
                   Colors.teal.shade700,
                   Icons.rate_review_rounded,
                   isDark,
@@ -625,7 +625,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
               Expanded(
                 child: _buildOrgCard(
                   'Bendahara 2',
-                  _profil.namaBendahara2.isEmpty ? '- Belum Diisi -' : _profil.namaBendahara2,
+                  _profil.namaBendahara2,
                   Colors.green.shade700,
                   Icons.monetization_on_rounded,
                   isDark,
@@ -657,8 +657,9 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
   }
 
   Widget _buildOrgCard(String title, String name, Color color, IconData icon, bool isDark) {
+    final hasName = name.trim().isNotEmpty && name.trim() != '- Belum Diisi -';
     return Container(
-      constraints: const BoxConstraints(maxWidth: 340),
+      constraints: const BoxConstraints(maxWidth: 340, minHeight: 50),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
         color: color.withAlpha(isDark ? 30 : 15),
@@ -675,29 +676,41 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.bold, color: color),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  name,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
+            child: hasName
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.bold, color: color),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        name,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  )
+                : Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.bold,
+                      color: color,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
           ),
         ],
       ),
@@ -981,7 +994,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                     labelText: 'Anggota Sekbid (pisahkan dengan koma)',
                     prefixIcon: Icon(Icons.groups_rounded, color: Colors.blue),
                     border: OutlineInputBorder(),
-                    hintText: 'Contoh: Ahmad, Budi, Siti',
+                    hintText: 'Masukkan nama anggota',
                   ),
                 ),
               ],
@@ -1375,7 +1388,7 @@ class _ProfilOsisScreenState extends State<ProfilOsisScreen>
                 const SizedBox(height: 12),
                 TextField(controller: sekolahCtrl, decoration: const InputDecoration(labelText: 'Nama Sekolah', border: OutlineInputBorder())),
                 const SizedBox(height: 12),
-                TextField(controller: masaCtrl, decoration: const InputDecoration(labelText: 'Masa Bakti (Contoh: 2024 / 2025)', border: OutlineInputBorder())),
+                TextField(controller: masaCtrl, decoration: const InputDecoration(labelText: 'Masa Bakti', hintText: 'Masukkan masa bakti', border: OutlineInputBorder())),
                 const SizedBox(height: 12),
                 TextField(controller: deskCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Deskripsi Singkat Organisasi', border: OutlineInputBorder())),
               ],

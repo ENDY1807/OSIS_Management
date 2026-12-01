@@ -468,39 +468,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
           title: Row(
             children: [
-              AppSettingsService.buildLogoWidget(width: 28, height: 28, fit: BoxFit.contain),
+              AppSettingsService.buildLogoWidget(width: 26, height: 26, fit: BoxFit.contain),
               const SizedBox(width: 10),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      navItems[_idx].title,
-                      style: TextStyle(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : theme.colorScheme.onPrimary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    ValueListenableBuilder<String>(
-                      valueListenable: AppSettingsService.appNameNotifier,
-                      builder: (context, appName, _) {
-                        return Text(
-                          appName,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w500,
-                            color: (isDark ? Colors.white : theme.colorScheme.onPrimary).withAlpha(200),
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        );
-                      },
-                    ),
-                  ],
+                child: Text(
+                  navItems[_idx].title,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : theme.colorScheme.onPrimary,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

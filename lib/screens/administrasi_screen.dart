@@ -599,7 +599,7 @@ class AdministrasiScreenState extends State<AdministrasiScreen>
                 controller: peminjamCtrl,
                 decoration: const InputDecoration(
                   labelText: 'Nama Peminjam / Sekbid / Acara *',
-                  hintText: 'Contoh: Sekbid 7 (Acara Futsal)',
+                  hintText: 'Masukkan nama peminjam / sekbid',
                 ),
               ),
           ],

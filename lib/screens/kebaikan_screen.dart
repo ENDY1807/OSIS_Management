@@ -165,7 +165,7 @@ class _KebaikanScreenState extends State<KebaikanScreen> {
       AppCustomInputField(id: 'keb_tgl', label: 'Tanggal Pencatatan', type: InputFieldType.date, isRequired: true),
       AppCustomInputField(id: 'keb_kategori', label: 'Kategori Kebaikan', type: InputFieldType.dropdown, options: ['Kedisiplinan & Kejujuran', 'Kepedulian Sosial & Gotong Royong', 'Prestasi & Keaktifan', 'Inisiatif Positif', 'Religius & Akhlak Terpuji', 'Lainnya']),
       AppCustomInputField(id: 'keb_ket', label: 'Uraian Catatan Kebaikan', type: InputFieldType.text, placeholder: 'Masukkan catatan kebaikan siswa...', isRequired: true),
-      AppCustomInputField(id: 'keb_poin', label: 'Poin Apresiasi', type: InputFieldType.number, placeholder: 'Contoh: 10'),
+      AppCustomInputField(id: 'keb_poin', label: 'Poin Apresiasi', type: InputFieldType.number, placeholder: 'Masukkan poin apresiasi'),
     ];
 
     final Map<String, TextEditingController> controllers = {};

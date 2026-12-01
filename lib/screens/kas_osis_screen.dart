@@ -1645,113 +1645,58 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                           ),
                         ),
                         const SizedBox(width: 6),
-                        IconButton.filledTonal(
-                          icon: const Icon(Icons.tune_rounded, size: 18, color: NusantaraColors.gold),
-                          tooltip: 'Atur Iuran Sesi',
-                          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                          padding: EdgeInsets.zero,
-                          onPressed: _ubahNominalWajibSesi,
-                        ),
-                        if (_canEdit) ...[
-                          const SizedBox(width: 4),
-                          IconButton.filled(
-                            icon: const Icon(Icons.add_rounded, size: 18),
-                            tooltip: 'Buat Sesi Baru',
-                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                            padding: EdgeInsets.zero,
-                            onPressed: _tambahSesiKasBaru,
-                          ),
-                          if (_selectedKasSession != null) ...[
-                            const SizedBox(width: 4),
-                            IconButton.filledTonal(
-                              icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.red),
-                              tooltip: 'Hapus Sesi Kas',
-                              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                              padding: EdgeInsets.zero,
-                              onPressed: _hapusSesiKas,
-                            ),
+                        PopupMenuButton<String>(
+                          icon: const Icon(Icons.more_vert_rounded),
+                          tooltip: 'Opsi Sesi & Ekspor',
+                          onSelected: (val) {
+                            if (val == 'iuran') _ubahNominalWajibSesi();
+                            if (val == 'excel') _pickAndImportExcel();
+                            if (val == 'wa') _shareRekapKasWhatsApp();
+                            if (val == 'pdf') _handlePrintPdf();
+                            if (val == 'hapus') _hapusSesiKas();
+                          },
+                          itemBuilder: (_) => [
+                            const PopupMenuItem(value: 'iuran', child: Text('Atur Iuran Sesi')),
+                            const PopupMenuItem(value: 'excel', child: Text('Impor Excel')),
+                            const PopupMenuItem(value: 'wa', child: Text('Bagikan WhatsApp')),
+                            const PopupMenuItem(value: 'pdf', child: Text('Cetak Rekap PDF')),
+                            if (_canEdit && _selectedKasSession != null)
+                              const PopupMenuItem(
+                                value: 'hapus',
+                                child: Text('Hapus Sesi Kas', style: TextStyle(color: Colors.red)),
+                              ),
                           ],
-                        ],
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
 
-                    // Baris 2: Tombol Alat & Ekspor (Impor Excel, Bagikan WA, Cetak PDF) - Mencegah Overflow Layar
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      child: Row(
-                        children: [
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.upload_file_rounded, size: 15, color: NusantaraColors.gold),
-                            label: const Text('Impor Excel', style: TextStyle(fontSize: 11.5)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
-                            ),
-                            onPressed: _pickAndImportExcel,
-                          ),
-                          const SizedBox(width: 8),
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.share_rounded, size: 15),
-                            label: const Text('Bagikan WA', style: TextStyle(fontSize: 11.5)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
-                            ),
-                            onPressed: _shareRekapKasWhatsApp,
-                          ),
-                          const SizedBox(width: 8),
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.picture_as_pdf_rounded, size: 15, color: Colors.redAccent),
-                            label: const Text('Cetak Rekap PDF', style: TextStyle(fontSize: 11.5, color: Colors.redAccent)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: Colors.redAccent.withAlpha(120)),
-                            ),
-                            onPressed: _handlePrintPdf,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-
-                    // Tanggal Sesi Kas
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.calendar_today_rounded, size: 12, color: isDark ? Colors.white70 : Colors.black54),
-                          const SizedBox(width: 5),
-                          Text(
-                            DateFormat('EEEE, d MMMM yyyy', 'id_ID').format(session.tanggal),
+                    // Info Ringkas: Tanggal & Iuran
+                    Row(
+                      children: [
+                        Icon(Icons.calendar_today_rounded, size: 12, color: isDark ? Colors.white70 : Colors.black54),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: Text(
+                            DateFormat('d MMM yyyy', 'id_ID').format(session.tanggal),
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
                               color: isDark ? Colors.white70 : const Color(0xFF334155),
                             ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          const Spacer(),
-                          Text(
-                            'Iuran: ${_currencyFormat.format(session.nominalWajib)}/siswa',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: NusantaraColors.gold,
-                            ),
+                        ),
+                        Text(
+                          'Iuran: ${_currencyFormat.format(session.nominalWajib)}/siswa',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: NusantaraColors.gold,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 8),
 
@@ -2275,80 +2220,36 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                           ),
                         ),
                         if (_canEdit) ...[
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 4),
                           IconButton.filledTonal(
                             icon: const Icon(Icons.save_rounded, size: 18, color: Color(0xFF10B981)),
-                            tooltip: 'Simpan Presensi',
-                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                            tooltip: 'Simpan',
+                            constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
                             padding: EdgeInsets.zero,
                             onPressed: () => _simpanAbsensiSession(),
                           ),
-                          const SizedBox(width: 4),
-                          IconButton.filled(
-                            icon: const Icon(Icons.add_rounded, size: 18),
-                            tooltip: 'Buat Sesi Baru',
-                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                            padding: EdgeInsets.zero,
-                            onPressed: _tambahSesiAbsensiBaru,
-                          ),
-                          if (_selectedAbsensiSession != null) ...[
-                            const SizedBox(width: 4),
-                            IconButton.filledTonal(
-                              icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.red),
-                              tooltip: 'Hapus Sesi Presensi',
-                              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                              padding: EdgeInsets.zero,
-                              onPressed: _hapusSesiAbsensi,
-                            ),
+                        ],
+                        PopupMenuButton<String>(
+                          icon: const Icon(Icons.more_vert_rounded),
+                          tooltip: 'Opsi Presensi & Ekspor',
+                          onSelected: (val) {
+                            if (val == 'excel') _pickAndImportExcel();
+                            if (val == 'wa') _shareRekapAbsensiWhatsApp();
+                            if (val == 'pdf') _handlePrintPdf();
+                            if (val == 'hapus') _hapusSesiAbsensi();
+                          },
+                          itemBuilder: (_) => [
+                            const PopupMenuItem(value: 'excel', child: Text('Impor Excel')),
+                            const PopupMenuItem(value: 'wa', child: Text('Bagikan WhatsApp')),
+                            const PopupMenuItem(value: 'pdf', child: Text('Cetak Rekap PDF')),
+                            if (_canEdit && _selectedAbsensiSession != null)
+                              const PopupMenuItem(
+                                value: 'hapus',
+                                child: Text('Hapus Sesi Presensi', style: TextStyle(color: Colors.red)),
+                              ),
                           ],
-                        ],
+                        ),
                       ],
-                    ),
-                    const SizedBox(height: 8),
-
-                    // Baris 2: Tombol Alat & Ekspor (Impor Excel, Bagikan WA, Cetak PDF) - Mencegah Overflow Layar
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      child: Row(
-                        children: [
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.upload_file_rounded, size: 15, color: NusantaraColors.gold),
-                            label: const Text('Impor Excel', style: TextStyle(fontSize: 11.5)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
-                            ),
-                            onPressed: _pickAndImportExcel,
-                          ),
-                          const SizedBox(width: 8),
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.share_rounded, size: 15),
-                            label: const Text('Bagikan WA', style: TextStyle(fontSize: 11.5)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
-                            ),
-                            onPressed: _shareRekapAbsensiWhatsApp,
-                          ),
-                          const SizedBox(width: 8),
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.picture_as_pdf_rounded, size: 15, color: Colors.redAccent),
-                            label: const Text('Cetak Rekap Presensi PDF', style: TextStyle(fontSize: 11.5, color: Colors.redAccent)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: Colors.redAccent.withAlpha(120)),
-                            ),
-                            onPressed: _handlePrintPdf,
-                          ),
-                        ],
-                      ),
                     ),
                     const SizedBox(height: 8),
 
@@ -3177,51 +3078,19 @@ class _KasOsisScreenState extends State<KasOsisScreen>
                             ],
                           ),
                         ),
-                        if (_canEdit) ...[
-                          const SizedBox(width: 4),
-                          IconButton.filled(
-                            icon: const Icon(Icons.person_add_rounded, size: 18),
-                            tooltip: 'Tambah Anggota',
-                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                            padding: EdgeInsets.zero,
-                            onPressed: _tambahAnggotaManual,
-                          ),
-                        ],
+                        PopupMenuButton<String>(
+                          icon: const Icon(Icons.more_vert_rounded),
+                          tooltip: 'Opsi Anggota & Ekspor',
+                          onSelected: (val) {
+                            if (val == 'excel') _pickAndImportExcel();
+                            if (val == 'pdf') _handlePrintPdf();
+                          },
+                          itemBuilder: (_) => const [
+                            PopupMenuItem(value: 'excel', child: Text('Impor Excel')),
+                            PopupMenuItem(value: 'pdf', child: Text('Cetak Anggota PDF')),
+                          ],
+                        ),
                       ],
-                    ),
-                    const SizedBox(height: 8),
-
-                    // Tombol Aksi Impor & Cetak PDF Scrollable (Mencegah Overflow)
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      child: Row(
-                        children: [
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.upload_file_rounded, size: 15, color: NusantaraColors.gold),
-                            label: const Text('Impor Excel', style: TextStyle(fontSize: 11.5)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1)),
-                            ),
-                            onPressed: _pickAndImportExcel,
-                          ),
-                          const SizedBox(width: 8),
-                          OutlinedButton.icon(
-                            icon: const Icon(Icons.picture_as_pdf_rounded, size: 15, color: Colors.redAccent),
-                            label: const Text('Cetak Anggota PDF', style: TextStyle(fontSize: 11.5, color: Colors.redAccent)),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              side: BorderSide(color: Colors.redAccent.withAlpha(120)),
-                            ),
-                            onPressed: _handlePrintPdf,
-                          ),
-                        ],
-                      ),
                     ),
                   ],
                 ),

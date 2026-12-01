@@ -259,16 +259,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
             ],
           ),
         ),
@@ -280,7 +270,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildProkerChartCard(ThemeData theme, bool isDark, Color primary) {
     final total = _prokerList.length;
     final selesai = _prokerSelesai;
-    final proses = _prokerBerjalan;
 
     // Hitung data per bulan (Jan - Des: 1..12)
     final rencanaPerBulan = List<double>.filled(12, 0);
@@ -542,42 +531,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 14),
-
-          // Metric Badges Footer
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildProgressMetric('Total Target', '$total Proker', const Color(0xFF38BDF8), isDark),
-              _buildProgressMetric('Sedang Jalan', '$proses Proker', const Color(0xFFF59E0B), isDark),
-              _buildProgressMetric('Telah Selesai', '$selesai Proker', const Color(0xFF34D399), isDark),
-            ],
-          ),
         ],
       ),
-    );
-  }
-
-  Widget _buildProgressMetric(String label, String value, Color color, bool isDark) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10.5,
-            color: isDark ? Colors.white60 : Colors.black54,
-          ),
-        ),
-      ],
     );
   }
 
